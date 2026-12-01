@@ -1221,7 +1221,16 @@ export async function executeTool(
           'whoami', 'date', 'uname', 'stat', 'file',
         ])
         const isSafeGitRead = program === 'git' && /^(status|log|diff|branch|show|rev-parse)$/.test(argv[1] ?? '')
-        const isSafeReadOnly = SAFE_READONLY_CMDS.has(program) || isSafeGitRead
+        // Read-only commands run without a prompt only while every operand stays inside the workspace;
+        // absolute, drive, UNC, home or '..' operands (e.g. `cat ~/.ssh/id_rsa`) need workspace_shell approval.
+        const workspaceRoot = path.resolve(WORKSPACE_DIR)
+        const escapesWorkspace = argv.slice(1).some((arg) => {
+          if (arg.startsWith('-')) return false
+          if (/^(~|[A-Za-z]:|[\\/])/.test(arg) || /(^|[\\/])\.\.([\\/]|$)/.test(arg)) return true
+          const resolved = path.resolve(workspaceRoot, arg)
+          return resolved !== workspaceRoot && !resolved.startsWith(workspaceRoot + path.sep)
+        })
+        const isSafeReadOnly = (SAFE_READONLY_CMDS.has(program) || isSafeGitRead) && !escapesWorkspace
         const DESTRUCTIVE_CMDS = new Set(['rm', 'rmdir', 'chmod', 'chown'])
         const isDestructive =
           DESTRUCTIVE_CMDS.has(program) ||

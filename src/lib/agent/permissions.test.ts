@@ -335,6 +335,13 @@ describe('Tool sandbox, SSRF, and privilege escalation boundaries', () => {
     const safeWhoami = await executeTool('computer_use', { action: 'shell', command: 'whoami' }, '', null)
     assert.equal(safeWhoami.ok, true)
     assert.match(safeWhoami.summary, /exited 0 \[read\]/)
+
+    // Read-only commands may not reach outside the workspace without approval (no UI client -> fail closed).
+    for (const command of ['cat ../package.json', 'cat /etc/passwd', 'type C:\\Windows\\win.ini', 'head ~/.ssh/id_rsa']) {
+      const escaped = await executeTool('computer_use', { action: 'shell', command }, '', null)
+      assert.equal(escaped.ok, false, command)
+      assert.doesNotMatch(escaped.summary, /\[read\]/, command)
+    }
   })
 
   it('blocks SSRF against loopback, private IPs, metadata endpoints, and file:// URLs', async () => {
