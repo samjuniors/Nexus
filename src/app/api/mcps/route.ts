@@ -1,3 +1,4 @@
+import { redactConfigRow } from '@/lib/agent/config-secrets'
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 import { ensureSeeded } from '@/lib/agent/seed'
@@ -18,7 +19,7 @@ export async function GET() {
   try {
     await ensureSeeded()
     const servers = await db.mcpServer.findMany({ orderBy: { name: 'asc' } })
-    return NextResponse.json({ ok: true, servers })
+    return NextResponse.json({ ok: true, servers: servers.map(redactConfigRow) })
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e)
     return NextResponse.json({ ok: false, error: msg }, { status: 500 })
@@ -65,7 +66,7 @@ export async function POST(request: Request) {
         enabled: true,
       },
     })
-    return NextResponse.json({ ok: true, server })
+    return NextResponse.json({ ok: true, server: redactConfigRow(server) })
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e)
     return NextResponse.json({ ok: false, error: msg }, { status: 500 })
@@ -80,7 +81,7 @@ export async function PATCH(request: Request) {
     if (typeof body.enabled === 'boolean') data.enabled = body.enabled
     if (body.status === 'connected' || body.status === 'disconnected') data.status = body.status
     const server = await db.mcpServer.update({ where: { id: body.id }, data })
-    return NextResponse.json({ ok: true, server })
+    return NextResponse.json({ ok: true, server: redactConfigRow(server) })
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e)
     return NextResponse.json({ ok: false, error: msg }, { status: 500 })

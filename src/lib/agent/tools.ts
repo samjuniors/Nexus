@@ -23,6 +23,7 @@ import { recallMemories } from '@brain/index'
 import { buildAppGraph } from '@/lib/agent/graph-source'
 import { renderQueryResult } from '@brain/index'
 import {
+  ensureWorkspace,
   listWorkspaceFiles,
   safeWorkspacePath,
   saveWorkspaceFile,
@@ -1220,7 +1221,16 @@ export async function executeTool(
           'whoami', 'date', 'uname', 'stat', 'file',
         ])
         const isSafeGitRead = program === 'git' && /^(status|log|diff|branch|show|rev-parse)$/.test(argv[1] ?? '')
-        const isSafeReadOnly = SAFE_READONLY_CMDS.has(program) || isSafeGitRead
+        // Read-only commands run without a prompt only while every operand stays inside the workspace;
+        // absolute, drive, UNC, home or '..' operands (e.g. `cat ~/.ssh/id_rsa`) need workspace_shell approval.
+        const workspaceRoot = path.resolve(WORKSPACE_DIR)
+        const escapesWorkspace = argv.slice(1).some((arg) => {
+          if (arg.startsWith('-')) return false
+          if (/^(~|[A-Za-z]:|[\\/])/.test(arg) || /(^|[\\/])\.\.([\\/]|$)/.test(arg)) return true
+          const resolved = path.resolve(workspaceRoot, arg)
+          return resolved !== workspaceRoot && !resolved.startsWith(workspaceRoot + path.sep)
+        })
+        const isSafeReadOnly = (SAFE_READONLY_CMDS.has(program) || isSafeGitRead) && !escapesWorkspace
         const DESTRUCTIVE_CMDS = new Set(['rm', 'rmdir', 'chmod', 'chown'])
         const isDestructive =
           DESTRUCTIVE_CMDS.has(program) ||
@@ -1250,6 +1260,7 @@ export async function executeTool(
         }
 
         // execute with shell:false → no injection, hard timeout, capped output
+        await ensureWorkspace() // fresh checkouts have no agent-workspace; a missing cwd makes spawn fail with ENOENT
         const { spawn } = await import('child_process')
         const result = await new Promise<{ code: number; stdout: string; stderr: string; timedOut: boolean }>((resolve) => {
           const child = spawn(argv[0], argv.slice(1), {

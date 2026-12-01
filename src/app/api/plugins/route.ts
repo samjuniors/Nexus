@@ -1,3 +1,4 @@
+import { redactConfigRow } from '@/lib/agent/config-secrets'
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 import { ensureSeeded } from '@/lib/agent/seed'
@@ -47,7 +48,7 @@ export async function GET() {
   try {
     await ensureSeeded()
     const plugins = await db.plugin.findMany({ orderBy: [{ installed: 'desc' }, { name: 'asc' }] })
-    return NextResponse.json({ ok: true, plugins })
+    return NextResponse.json({ ok: true, plugins: plugins.map(redactConfigRow) })
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e)
     return NextResponse.json({ ok: false, error: msg }, { status: 500 })
@@ -86,7 +87,7 @@ export async function PATCH(request: Request) {
       await db.tool.deleteMany({ where: { slug: plugin.toolSlug, source: `plugin:${plugin.slug}` } })
     }
 
-    return NextResponse.json({ ok: true, plugin: updated })
+    return NextResponse.json({ ok: true, plugin: redactConfigRow(updated) })
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e)
     return NextResponse.json({ ok: false, error: msg }, { status: 500 })
@@ -159,7 +160,7 @@ export async function POST(request: Request) {
       `${plugin.description} Args: ${config.inputHint ?? '{"input": string}'}`
     )
 
-    return NextResponse.json({ ok: true, plugin })
+    return NextResponse.json({ ok: true, plugin: redactConfigRow(plugin) })
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e)
     return NextResponse.json({ ok: false, error: msg }, { status: 500 })

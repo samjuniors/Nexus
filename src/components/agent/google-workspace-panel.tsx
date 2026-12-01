@@ -4,10 +4,13 @@ import { useCallback, useEffect, useState } from 'react'
 import {
   AlertTriangle,
   Calendar,
+  CheckCircle2,
+  Circle,
   ExternalLink,
   FilePlus2,
   FileText,
   FolderOpen,
+  ListTodo,
   Loader2,
   LogOut,
   Mail,
@@ -16,6 +19,7 @@ import {
   Search,
   Send,
   Sparkles,
+  Trash2,
   X,
 } from 'lucide-react'
 import {
@@ -54,10 +58,28 @@ interface CalendarEventItem {
   end?: { dateTime?: string; date?: string }
 }
 
+interface GoogleTaskListItem {
+  id: string
+  title: string
+  updated?: string
+}
+
+interface GoogleTaskItem {
+  id: string
+  title: string
+  notes?: string
+  status: 'needsAction' | 'completed'
+  due?: string | null
+  updated?: string | null
+}
+
 type PendingMutation =
   | { kind: 'gmail_send'; to: string; subject: string; body: string }
   | { kind: 'docs_create'; title: string; content: string }
   | { kind: 'calendar_create'; summary: string; startIso: string; endIso: string; description: string }
+  | { kind: 'tasks_create'; tasklistId: string; tasklistTitle: string; title: string; notes: string; due: string }
+  | { kind: 'tasks_toggle'; tasklistId: string; taskId: string; title: string; nextStatus: 'completed' | 'needsAction' }
+  | { kind: 'tasks_delete'; tasklistId: string; taskId: string; title: string }
 
 /** Official Google "G" emblem required by Google Sign-In branding guidelines. */
 function GoogleBrandMark() {
@@ -93,7 +115,7 @@ export function GoogleWorkspacePanel() {
   const [authBusy, setAuthBusy] = useState(false)
   const [authError, setAuthError] = useState<string | null>(null)
 
-  const [tab, setTab] = useState<'gmail' | 'drive' | 'calendar'>('gmail')
+  const [tab, setTab] = useState<'gmail' | 'drive' | 'calendar' | 'tasks'>('gmail')
   const [loading, setLoading] = useState(false)
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
   const [statusNotice, setStatusNotice] = useState<string | null>(null)
@@ -123,6 +145,15 @@ export function GoogleWorkspacePanel() {
   const [eventStartTime, setEventStartTime] = useState('10:00')
   const [eventEndTime, setEventEndTime] = useState('10:30')
   const [eventDesc, setEventDesc] = useState('')
+
+  // Google Tasks state
+  const [taskLists, setTaskLists] = useState<GoogleTaskListItem[]>([])
+  const [selectedTaskListId, setSelectedTaskListId] = useState<string>('@default')
+  const [tasks, setTasks] = useState<GoogleTaskItem[]>([])
+  const [taskFormOpen, setTaskFormOpen] = useState(false)
+  const [taskTitle, setTaskTitle] = useState('')
+  const [taskNotes, setTaskNotes] = useState('')
+  const [taskDue, setTaskDue] = useState('')
 
   // Explicit Confirmation Modal for all mutating Workspace API calls
   const [pendingMutation, setPendingMutation] = useState<PendingMutation | null>(null)
@@ -171,8 +202,42 @@ export function GoogleWorkspacePanel() {
     [accessToken]
   )
 
+  const callTasksApi = useCallback(
+    async (
+      method: 'GET' | 'POST' | 'PATCH' | 'DELETE',
+      options?: { query?: string; body?: Record<string, unknown> }
+    ) => {
+      const token = accessToken || getGoogleWorkspaceToken()
+      if (!token) {
+        setAccessToken(null)
+        throw new Error('Please sign in with Google to access Google Tasks.')
+      }
+      const url = options?.query ? `/api/google/tasks?${options.query}` : '/api/google/tasks'
+      const res = await fetch(url, {
+        method,
+        headers: {
+          Authorization: `Bearer ${token}`,
+          ...(options?.body ? { 'Content-Type': 'application/json' } : {}),
+        },
+        ...(options?.body ? { body: JSON.stringify(options.body) } : {}),
+      })
+      const data = (await res.json()) as Record<string, unknown>
+      if (res.status === 401 || data.needsAuth) {
+        setAccessToken(null)
+        throw new Error(
+          'Your Google session expired or needs Google Tasks permission. Sign in with Google again to grant Tasks access.'
+        )
+      }
+      if (!res.ok || data.error) {
+        throw new Error(String(data.error || 'Google Tasks request failed'))
+      }
+      return data
+    },
+    [accessToken]
+  )
+
   const loadActiveTab = useCallback(
-    async (targetTab: 'gmail' | 'drive' | 'calendar') => {
+    async (targetTab: 'gmail' | 'drive' | 'calendar' | 'tasks', taskListOverride?: string) => {
       if (!accessToken) return
       setLoading(true)
       setErrorMsg(null)
@@ -183,9 +248,16 @@ export function GoogleWorkspacePanel() {
         } else if (targetTab === 'drive') {
           const data = await callWorkspaceApi({ action: 'drive_list', query: driveQuery, pageSize: 12 })
           setFiles(Array.isArray(data.files) ? (data.files as DriveFileItem[]) : [])
-        } else {
+        } else if (targetTab === 'calendar') {
           const data = await callWorkspaceApi({ action: 'calendar_list', maxResults: 12 })
           setEvents(Array.isArray(data.events) ? (data.events as CalendarEventItem[]) : [])
+        } else {
+          const listId = taskListOverride ?? selectedTaskListId
+          const data = await callTasksApi('GET', {
+            query: `tasklistId=${encodeURIComponent(listId)}`,
+          })
+          setTaskLists(Array.isArray(data.taskLists) ? (data.taskLists as GoogleTaskListItem[]) : [])
+          setTasks(Array.isArray(data.tasks) ? (data.tasks as GoogleTaskItem[]) : [])
         }
       } catch (e) {
         setErrorMsg(e instanceof Error ? e.message : String(e))
@@ -193,7 +265,7 @@ export function GoogleWorkspacePanel() {
         setLoading(false)
       }
     },
-    [accessToken, callWorkspaceApi, driveQuery, gmailQuery]
+    [accessToken, callTasksApi, callWorkspaceApi, driveQuery, gmailQuery, selectedTaskListId]
   )
 
   useEffect(() => {
@@ -225,6 +297,9 @@ export function GoogleWorkspacePanel() {
       setMessages([])
       setFiles([])
       setEvents([])
+      setTaskLists([])
+      setTasks([])
+      setSelectedTaskListId('@default')
       setSummaryMap({})
       setStatusNotice(null)
     } finally {
@@ -295,6 +370,44 @@ export function GoogleWorkspacePanel() {
         setEventTitle('')
         setEventDesc('')
         void loadActiveTab('calendar')
+      } else if (pendingMutation.kind === 'tasks_create') {
+        await callTasksApi('POST', {
+          body: {
+            tasklistId: pendingMutation.tasklistId,
+            title: pendingMutation.title,
+            notes: pendingMutation.notes,
+            due: pendingMutation.due,
+          },
+        })
+        setStatusNotice(`Added task "${pendingMutation.title}" to Google Tasks`)
+        setTaskFormOpen(false)
+        setTaskTitle('')
+        setTaskNotes('')
+        setTaskDue('')
+        void loadActiveTab('tasks', pendingMutation.tasklistId)
+      } else if (pendingMutation.kind === 'tasks_toggle') {
+        await callTasksApi('PATCH', {
+          body: {
+            tasklistId: pendingMutation.tasklistId,
+            taskId: pendingMutation.taskId,
+            status: pendingMutation.nextStatus,
+          },
+        })
+        setStatusNotice(
+          pendingMutation.nextStatus === 'completed'
+            ? `Marked "${pendingMutation.title}" complete in Google Tasks`
+            : `Reopened "${pendingMutation.title}" in Google Tasks`
+        )
+        void loadActiveTab('tasks', pendingMutation.tasklistId)
+      } else if (pendingMutation.kind === 'tasks_delete') {
+        await callTasksApi('DELETE', {
+          body: {
+            tasklistId: pendingMutation.tasklistId,
+            taskId: pendingMutation.taskId,
+          },
+        })
+        setStatusNotice(`Deleted "${pendingMutation.title}" from Google Tasks`)
+        void loadActiveTab('tasks', pendingMutation.tasklistId)
       }
       setPendingMutation(null)
     } catch (e) {
@@ -315,7 +428,7 @@ export function GoogleWorkspacePanel() {
         <div>
           <h2 className="text-sm font-semibold text-foreground">Google Workspace</h2>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            Direct Gmail, Google Drive, Docs, and Calendar access. Every email, document creation, or event requires your explicit confirmation.
+            Direct Gmail, Google Drive, Docs, Calendar, and Google Tasks access. Every email, document creation, event, or task change requires your explicit confirmation.
           </p>
         </div>
         {accessToken && user && (
@@ -341,7 +454,7 @@ export function GoogleWorkspacePanel() {
             Connect Google Workspace
           </h3>
           <p className="mt-1 max-w-sm text-xs leading-relaxed text-muted-foreground">
-            Sign in with your Google account to read &amp; compose Gmail threads, summarize Drive documents, create Google Docs, and schedule Calendar events. Tokens stay strictly in memory.
+            Sign in with your Google account to read &amp; compose Gmail threads, summarize Drive documents, create Google Docs, schedule Calendar events, and manage Google Tasks. Tokens stay strictly in memory.
           </p>
           {authError && (
             <div className="mt-3 max-w-sm rounded-md border border-destructive/35 bg-destructive/10 px-3 py-2 text-xs text-destructive">
@@ -366,12 +479,13 @@ export function GoogleWorkspacePanel() {
         <>
           {/* Connected account strip & tabs */}
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-            <div className="inline-flex overflow-hidden rounded-md border border-border bg-card/40">
+            <div className="inline-flex flex-wrap overflow-hidden rounded-md border border-border bg-card/40">
               {(
                 [
                   { id: 'gmail', label: 'Gmail', icon: Mail },
                   { id: 'drive', label: 'Drive & Docs', icon: FolderOpen },
                   { id: 'calendar', label: 'Calendar', icon: Calendar },
+                  { id: 'tasks', label: 'Tasks', icon: ListTodo },
                 ] as const
               ).map(({ id, label, icon: Icon }) => (
                 <button
@@ -813,6 +927,181 @@ export function GoogleWorkspacePanel() {
               )}
             </div>
           )}
+          {/* GOOGLE TASKS TAB */}
+          {tab === 'tasks' && (
+            <div className="mt-3 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="font-mono text-[10.5px] uppercase tracking-wider text-muted-foreground">
+                    Task List
+                  </span>
+                  <select
+                    aria-label="Select Google Task list"
+                    value={selectedTaskListId}
+                    onChange={(e) => {
+                      const nextId = e.target.value
+                      setSelectedTaskListId(nextId)
+                      void loadActiveTab('tasks', nextId)
+                    }}
+                    className="h-8 rounded-md border border-border bg-background px-2 text-xs text-foreground outline-none focus:border-primary/50"
+                  >
+                    <option value="@default">Primary Task List</option>
+                    {taskLists.map((list) => (
+                      <option key={list.id} value={list.id}>
+                        {list.title}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setTaskFormOpen((o) => !o)}
+                  className="inline-flex h-8 items-center gap-1.5 rounded-md border border-primary/35 bg-primary/10 px-3 text-xs font-medium text-primary hover:bg-primary/20"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  New Task
+                </button>
+              </div>
+
+              {taskFormOpen && (
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault()
+                    if (!taskTitle.trim()) return
+                    const currentListTitle =
+                      taskLists.find((l) => l.id === selectedTaskListId)?.title ?? 'Primary Task List'
+                    setPendingMutation({
+                      kind: 'tasks_create',
+                      tasklistId: selectedTaskListId,
+                      tasklistTitle: currentListTitle,
+                      title: taskTitle.trim(),
+                      notes: taskNotes.trim(),
+                      due: taskDue.trim(),
+                    })
+                  }}
+                  className="space-y-2 rounded-lg border border-border bg-card/50 p-3"
+                >
+                  <div className="text-xs font-semibold text-foreground">Create Google Task</div>
+                  <input
+                    type="text"
+                    required
+                    value={taskTitle}
+                    onChange={(e) => setTaskTitle(e.target.value)}
+                    placeholder="Task title"
+                    className="h-8 w-full rounded-md border border-border bg-background px-2.5 text-xs outline-none focus:border-primary/50"
+                  />
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    <input
+                      type="date"
+                      value={taskDue}
+                      onChange={(e) => setTaskDue(e.target.value)}
+                      aria-label="Due date"
+                      className="h-8 rounded-md border border-border bg-background px-2 font-mono text-xs"
+                    />
+                    <input
+                      type="text"
+                      value={taskNotes}
+                      onChange={(e) => setTaskNotes(e.target.value)}
+                      placeholder="Notes (optional)"
+                      className="h-8 rounded-md border border-border bg-background px-2.5 text-xs outline-none focus:border-primary/50"
+                    />
+                  </div>
+                  <div className="flex justify-end gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setTaskFormOpen(false)}
+                      className="h-7 rounded-md border border-border px-2.5 text-xs text-muted-foreground hover:bg-muted"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      className="inline-flex h-7 items-center gap-1 rounded-md border border-primary/40 bg-primary/15 px-3 text-xs font-medium text-primary hover:bg-primary/25"
+                    >
+                      Review &amp; Add Task
+                    </button>
+                  </div>
+                </form>
+              )}
+
+              {loading && tasks.length === 0 ? (
+                <div className="flex items-center justify-center py-8 text-xs text-muted-foreground">
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Loading Google Tasks…
+                </div>
+              ) : tasks.length === 0 ? (
+                <div className="rounded-lg border border-dashed border-border p-6 text-center text-xs text-muted-foreground">
+                  No tasks found in this Google Tasks list.
+                </div>
+              ) : (
+                <div className="divide-y divide-border rounded-lg border border-border bg-card/40">
+                  {tasks.map((task) => {
+                    const isDone = task.status === 'completed'
+                    return (
+                      <div key={task.id} className="flex items-start justify-between gap-2.5 p-3">
+                        <div className="flex min-w-0 items-start gap-2.5">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setPendingMutation({
+                                kind: 'tasks_toggle',
+                                tasklistId: selectedTaskListId,
+                                taskId: task.id,
+                                title: task.title,
+                                nextStatus: isDone ? 'needsAction' : 'completed',
+                              })
+                            }
+                            aria-label={isDone ? `Reopen ${task.title}` : `Complete ${task.title}`}
+                            className="mt-0.5 shrink-0 text-muted-foreground transition-colors hover:text-primary"
+                          >
+                            {isDone ? (
+                              <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                            ) : (
+                              <Circle className="h-4 w-4" />
+                            )}
+                          </button>
+                          <div className="min-w-0">
+                            <div
+                              className={cn(
+                                'text-xs font-semibold',
+                                isDone ? 'text-muted-foreground line-through' : 'text-foreground'
+                              )}
+                            >
+                              {task.title}
+                            </div>
+                            {task.notes && (
+                              <p className="mt-0.5 line-clamp-2 text-[11px] text-muted-foreground">
+                                {task.notes}
+                              </p>
+                            )}
+                            {task.due && (
+                              <div className="mt-0.5 font-mono text-[10px] tabular-nums text-muted-foreground">
+                                Due {new Date(task.due).toLocaleDateString()}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setPendingMutation({
+                              kind: 'tasks_delete',
+                              tasklistId: selectedTaskListId,
+                              taskId: task.id,
+                              title: task.title,
+                            })
+                          }
+                          aria-label={`Delete ${task.title}`}
+                          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-border bg-background text-muted-foreground hover:border-destructive/40 hover:bg-destructive/10 hover:text-destructive"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    )
+                  })}
+                </div>
+              )}
+            </div>
+          )}
         </>
       )}
 
@@ -833,7 +1122,15 @@ export function GoogleWorkspacePanel() {
                     ? 'Confirm Sending Email'
                     : pendingMutation.kind === 'docs_create'
                       ? 'Confirm Creating Google Doc'
-                      : 'Confirm Scheduling Calendar Event'}
+                      : pendingMutation.kind === 'calendar_create'
+                        ? 'Confirm Scheduling Calendar Event'
+                        : pendingMutation.kind === 'tasks_create'
+                          ? 'Confirm Creating Google Task'
+                          : pendingMutation.kind === 'tasks_toggle'
+                            ? pendingMutation.nextStatus === 'completed'
+                              ? 'Confirm Completing Google Task'
+                              : 'Confirm Reopening Google Task'
+                            : 'Confirm Deleting Google Task'}
                 </h3>
                 <p className="mt-1 text-xs text-muted-foreground">
                   Review these exact details before Eva writes to your Google Workspace account.
@@ -883,6 +1180,51 @@ export function GoogleWorkspacePanel() {
                       {pendingMutation.description}
                     </div>
                   )}
+                </>
+              )}
+              {pendingMutation.kind === 'tasks_create' && (
+                <>
+                  <div>
+                    <span className="font-mono text-muted-foreground">List: </span>
+                    <span className="font-medium text-foreground">{pendingMutation.tasklistTitle}</span>
+                  </div>
+                  <div>
+                    <span className="font-mono text-muted-foreground">Task: </span>
+                    <span className="font-medium text-foreground">{pendingMutation.title}</span>
+                  </div>
+                  {pendingMutation.due && (
+                    <div className="font-mono text-[11px] text-muted-foreground">
+                      Due: {pendingMutation.due}
+                    </div>
+                  )}
+                  {pendingMutation.notes && (
+                    <div className="mt-1 border-t border-border pt-1 whitespace-pre-wrap text-muted-foreground">
+                      {pendingMutation.notes}
+                    </div>
+                  )}
+                </>
+              )}
+              {pendingMutation.kind === 'tasks_toggle' && (
+                <>
+                  <div>
+                    <span className="font-mono text-muted-foreground">Task: </span>
+                    <span className="font-medium text-foreground">{pendingMutation.title}</span>
+                  </div>
+                  <div className="font-mono text-[11px] text-muted-foreground">
+                    New Status:{' '}
+                    {pendingMutation.nextStatus === 'completed' ? 'Completed' : 'Needs Action'}
+                  </div>
+                </>
+              )}
+              {pendingMutation.kind === 'tasks_delete' && (
+                <>
+                  <div>
+                    <span className="font-mono text-muted-foreground">Delete Task: </span>
+                    <span className="font-medium text-foreground">{pendingMutation.title}</span>
+                  </div>
+                  <div className="text-[11px] text-destructive">
+                    This permanently removes the task from your Google Tasks list.
+                  </div>
                 </>
               )}
             </div>

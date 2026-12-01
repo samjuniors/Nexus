@@ -1,3 +1,4 @@
+import { maskSecret } from '@/lib/agent/config-secrets'
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 import { ensureSeeded } from '@/lib/agent/seed'
@@ -40,13 +41,6 @@ function slugify(s: string): string {
       .replace(/^-+|-+$/g, '')
       .slice(0, 40) || 'service'
   )
-}
-
-function maskSecret(secret: string | undefined): string | null {
-  const clean = (secret ?? '').trim()
-  if (!clean) return null
-  if (clean.length <= 4) return '••••'
-  return `••••••${clean.slice(-4)}`
 }
 
 function parseJsonSafe<T>(raw: string | undefined | null, fallback: T): T {

@@ -502,9 +502,12 @@ class RealTerminalManager {
     this.target = 'host'
     this.deviceId = null
     this.deviceName = null
+    // Non-Windows hosts only expose PowerShell as `pwsh`; honour an explicit PowerShell request there.
+    const requestedShell: TerminalShellKind | undefined =
+      params.shell === 'powershell' && !this.hostShellInfo.available.includes('powershell') ? 'pwsh' : params.shell
     const chosenShell: TerminalShellKind =
-      params.shell && this.hostShellInfo.available.includes(params.shell)
-        ? params.shell
+      requestedShell && this.hostShellInfo.available.includes(requestedShell)
+        ? requestedShell
         : (params.target === 'windows_pc' || this.hostShellInfo.defaultShell === 'powershell' || process.platform === 'win32') &&
             this.hostShellInfo.available.includes('powershell')
           ? 'powershell'

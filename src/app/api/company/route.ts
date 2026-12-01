@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 import {
+  addCompanyLocation,
   addSourceToProduct,
   approveCompanyTicket,
   attachProductToCompany,
@@ -13,6 +14,7 @@ import {
   decideHiringProposal,
   decideSpendRequest,
   deleteCompany,
+  deleteCompanyLocation,
   deleteCompanyTicket,
   deleteProductFromCompany,
   generateCeoExecutiveBriefing,
@@ -27,6 +29,7 @@ import {
   updateAgentPaperclipConfig,
   updateCompanyTicket,
   type CompanyDepartment,
+  type CompanyLocationKind,
   type CompanyStage,
   type ProductKind,
   type ProductSource,
@@ -247,6 +250,41 @@ export async function POST(req: NextRequest) {
       if (!productId) return NextResponse.json({ error: 'productId is required' }, { status: 400 })
       const ok = deleteProductFromCompany(company.id, productId)
       if (!ok) return NextResponse.json({ error: 'Product not found' }, { status: 404 })
+      return NextResponse.json({ ok: true, snapshot: await getCompanySnapshot() })
+    }
+
+    if (action === 'add_location') {
+      const company = getCompanyRecord(targetCompanyId)
+      const label = String(body.label ?? '').trim()
+      const address = String(body.address ?? '').trim()
+      const lat = Number(body.lat)
+      const lng = Number(body.lng)
+      if (!label) {
+        return NextResponse.json({ error: 'Location label is required' }, { status: 400 })
+      }
+      if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
+        return NextResponse.json({ error: 'Valid latitude and longitude are required' }, { status: 400 })
+      }
+      const location = addCompanyLocation(company.id, {
+        label,
+        kind: (body.kind as CompanyLocationKind) ?? 'office',
+        address,
+        lat,
+        lng,
+        placeId: typeof body.placeId === 'string' ? body.placeId : null,
+        notes: typeof body.notes === 'string' ? body.notes : '',
+      })
+      return NextResponse.json({ location, snapshot: await getCompanySnapshot() })
+    }
+
+    if (action === 'delete_location') {
+      const company = getCompanyRecord(targetCompanyId)
+      const locationId = String(body.locationId ?? '').trim()
+      if (!locationId) {
+        return NextResponse.json({ error: 'locationId is required' }, { status: 400 })
+      }
+      const ok = deleteCompanyLocation(company.id, locationId)
+      if (!ok) return NextResponse.json({ error: 'Location not found' }, { status: 404 })
       return NextResponse.json({ ok: true, snapshot: await getCompanySnapshot() })
     }
 
