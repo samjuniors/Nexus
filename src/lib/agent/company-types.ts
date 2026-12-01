@@ -108,6 +108,21 @@ export interface ExecutiveBriefing {
   createdAt: string
 }
 
+export type CompanyLocationKind = 'hq' | 'office' | 'warehouse' | 'client_hub' | 'market'
+
+export interface CompanyLocation {
+  id: string
+  companyId: string
+  label: string
+  kind: CompanyLocationKind
+  address: string
+  lat: number
+  lng: number
+  placeId?: string | null
+  notes?: string
+  createdAt: string
+}
+
 export interface PaperclipAgentConfig {
   agentId: string
   monthlyBudgetUsd: number
@@ -189,6 +204,7 @@ export interface CompanyRecord extends PaperclipCompanyState {
   hiringProposals: HiringProposal[]
   spendRequests: SpendApprovalRequest[]
   briefings: ExecutiveBriefing[]
+  locations: CompanyLocation[]
   employeeIds: string[]
   createdAt: string
 }
@@ -344,6 +360,7 @@ export interface CompanyHqSnapshotDTO {
   hiringProposals: HiringProposal[]
   spendRequests: SpendApprovalRequest[]
   briefings: ExecutiveBriefing[]
+  locations: CompanyLocation[]
   departments: {
     name: CompanyDepartment
     headcount: number
@@ -364,6 +381,7 @@ export interface CompanyHqSnapshotDTO {
     activeAgents: number
     byoaAgents: number
     productCount: number
+    locationCount: number
   }
   agentConfigs: Record<string, PaperclipAgentConfig>
   tickets: PaperclipTicket[]

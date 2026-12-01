@@ -1,3 +1,4 @@
+import { redactConfigRow } from '@/lib/agent/config-secrets'
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 import { ensureSeeded, DEFAULT_SKILLS } from '@/lib/agent/seed'
@@ -1009,7 +1010,7 @@ export async function POST(request: Request) {
           enabled: true,
         },
       })
-      return NextResponse.json({ ok: true, kind: 'mcp', server })
+      return NextResponse.json({ ok: true, kind: 'mcp', server: redactConfigRow(server) })
     }
 
     // ---- Plugin ----
@@ -1044,7 +1045,7 @@ export async function POST(request: Request) {
         update: { name: p.name, description: toolDesc, source: `plugin:${slug}`, enabled: true },
         create: { slug: toolSlug, name: p.name, description: toolDesc, source: `plugin:${slug}`, enabled: true },
       })
-      return NextResponse.json({ ok: true, kind: 'plugin', plugin })
+      return NextResponse.json({ ok: true, kind: 'plugin', plugin: redactConfigRow(plugin) })
     }
 
     // ---- Skill ----
@@ -1097,7 +1098,7 @@ export async function POST(request: Request) {
           enabled: true,
         },
       })
-      return NextResponse.json({ ok: true, kind: 'mcp', server })
+      return NextResponse.json({ ok: true, kind: 'mcp', server: redactConfigRow(server) })
     }
 
     // ---- Smithery MCP import (fetch real tools from the registry) ----
@@ -1132,7 +1133,7 @@ export async function POST(request: Request) {
           enabled: true,
         },
       })
-      return NextResponse.json({ ok: true, kind: 'mcp', server })
+      return NextResponse.json({ ok: true, kind: 'mcp', server: redactConfigRow(server) })
     }
 
     // ---- npm package import (data from the npm search result; meta is best-effort) ----
@@ -1199,7 +1200,7 @@ export async function POST(request: Request) {
             enabled: true,
           },
         })
-        return NextResponse.json({ ok: true, kind: 'mcp', server })
+        return NextResponse.json({ ok: true, kind: 'mcp', server: redactConfigRow(server) })
       }
 
       // knowledge skill about a library

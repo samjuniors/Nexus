@@ -16,6 +16,7 @@ import {
   Layers,
   ListTodo,
   Loader2,
+  MapPin,
   Play,
   Plus,
   RefreshCw,
@@ -35,6 +36,7 @@ import {
   AttachProductDialog,
   NewCompanyDialog,
 } from '@/components/agent/company-hq-modals'
+import { CompanyLocationsMap } from '@/components/agent/company-locations-map'
 import {
   PaperclipHeartbeatsBudgets,
   type CompanySnapshotDTO,
@@ -54,13 +56,14 @@ import type { AiEmployeeDTO } from '@/lib/agent/client'
 import { useToast } from '@/hooks/use-toast'
 import { cn } from '@/lib/utils'
 
-type HqTab = 'overview' | 'products' | 'departments' | 'workstreams' | 'heartbeats'
+type HqTab = 'overview' | 'products' | 'departments' | 'workstreams' | 'locations' | 'heartbeats'
 
 const HQ_TABS: { id: HqTab; label: string; icon: typeof Building2 }[] = [
   { id: 'overview', label: 'Founder Inbox & CEO', icon: Crown },
   { id: 'products', label: 'Products & Sources', icon: Layers },
   { id: 'departments', label: 'Departments & Org', icon: Users },
   { id: 'workstreams', label: 'Workstreams', icon: ListTodo },
+  { id: 'locations', label: 'Locations & Map', icon: MapPin },
   { id: 'heartbeats', label: 'Heartbeats & Budgets', icon: Activity },
 ]
 
@@ -425,7 +428,9 @@ export function CompanyHqView() {
                     ? snapshot.metrics.openTickets
                     : id === 'departments'
                       ? snapshot.metrics.activeAgents
-                      : undefined
+                      : id === 'locations'
+                        ? snapshot.metrics.locationCount
+                        : undefined
             return (
               <button
                 key={id}
@@ -1664,7 +1669,28 @@ export function CompanyHqView() {
             </div>
           )}
 
-          {/* ===================== TAB 5: HEARTBEATS & BUDGETS ===================== */}
+          {/* ===================== TAB 5: LOCATIONS & GOOGLE MAP ===================== */}
+          {hqTab === 'locations' && (
+            <CompanyLocationsMap
+              companyName={snapshot.company.companyName}
+              locations={snapshot.locations ?? []}
+              busy={busy}
+              onAddLocation={(payload) =>
+                dispatchAction(
+                  { action: 'add_location', ...payload },
+                  `Pinned "${payload.label}" to ${snapshot.company.companyName}`
+                )
+              }
+              onDeleteLocation={(locationId) =>
+                dispatchAction(
+                  { action: 'delete_location', locationId },
+                  'Removed location from company map'
+                )
+              }
+            />
+          )}
+
+          {/* ===================== TAB 6: HEARTBEATS & BUDGETS ===================== */}
           {hqTab === 'heartbeats' && (
             <div className="space-y-4">
               {/* Company Charter & Budget Cap Editor */}
