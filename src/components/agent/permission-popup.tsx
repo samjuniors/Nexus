@@ -87,7 +87,7 @@ export function PermissionPopup() {
         <div className="mt-1 font-mono text-[10px] text-muted-foreground" title={current.actionHash}>Action SHA-256: {current.actionHash?.slice(0, 16)}</div>
       </div>
 
-      <div className={cn('mt-3.5 grid gap-2', requiresSingleUseApproval(current.capability) ? 'grid-cols-2' : 'grid-cols-3')}>
+      <div className={cn('mt-3.5 grid gap-2', requiresSingleUseApproval(current.capability) ? 'grid-cols-2' : 'grid-cols-1 min-[360px]:grid-cols-3')}>
         {!requiresSingleUseApproval(current.capability) && <button
           type="button"
           disabled={submitting}
