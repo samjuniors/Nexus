@@ -88,3 +88,144 @@ Not app defects: the blue dot at bottom-right in the screenshots is a `<settings
 3. The 10–11px monospace micro-labels need a typographic scale pass (minimum about 11px, sans for prose metadata).
 4. `tailwind.config.ts` is a leftover v3 config with wrong `content` paths. Tailwind v4 ignores it, and it should be removed once confirmed unused by `components.json` tooling.
 5. The permission popup can cover the bottom composer and Eva's mic on phones. This is deliberate for security prompts, but a bottom-sheet variant with a drag handle would fit mobile better.
+
+Phase 2 (below) resolves items 1–3.
+
+---
+
+# Phase 2 — Design System Completion (2026-12-01)
+
+Branch: `feat/ui-design-system-phase2`, stacked on `feat/ui-ux-audit-polish` @ `62693d5` (PR #4), which is stacked on PR #3 @ `3923f1e`.
+
+- PR #4 has no CI run, because the workflow only triggers on PRs into `main`.
+- PR #3's CI fails in two host-executor tests on the Linux runner: "executes real shell/PowerShell script on local host" and "blocks Windows shell escapes…". Those tests pass locally on Windows, and they are outside this UI scope.
+
+No API, database schema, permission/security logic or Nerve Core changes.
+
+## What changed
+
+### 1. Semantic status tokens instead of hard-coded hues
+New Tailwind v4 colours, defined separately for each theme in `globals.css`:
+
+| Token | Meaning | Light | Dark |
+|-------|---------|-------|------|
+| `info` (= `nx-accent`) | live, selected, links, focus | `216 76% 40%` | `212 80% 70%` |
+| `success` | done, connected, approved | `158 74% 22%` | `158 50% 56%` |
+| `warning` | pending approval, budget, caution | `28 94% 26%` | `38 84% 62%` |
+| `danger` | failed, deny, destructive | `0 72% 40%` | `0 72% 68%` |
+| `eva` | reasoning, inferred, Eva persona | `262 56% 50%` | `262 80% 78%` |
+| `status-foreground` | text on a solid status fill | white | graphite |
+| `scrim` | modal / sheet overlay | graphite 45% | near-black 70% |
+
+The light values were tuned until axe reported no AA contrast failures for status text on its own tinted chip (`bg-*/10–18`).
+
+A one-off codemod migrated every hard-coded hue utility in `src/components` and `src/app`:
+- sky/blue/cyan → `info`
+- emerald/green/teal → `success`
+- amber/yellow/orange → `warning`
+- red/rose → `danger`
+- violet/indigo/purple → `eva`
+
+Shades were mapped deliberately. Very dark (`*-900/950`) and pastel (`*-50/200`) tints become soft token tints. Solid fills stay solid, and their white text becomes `text-status-foreground`. Duplicated `dark:` variants that now equal the base utility were removed.
+
+| Inventory (components + app) | Before | After |
+|---|---|---|
+| Hard-coded status-hue utilities (`sky/emerald/amber/red/violet/indigo/yellow/rose-*`) | **992** | **0** |
+| Translucent neutral literals (`border-white/*`, `bg-white/*`, `bg-black/*`, `text-zinc-*`, `bg-zinc-*`) | ~900 | 22, all intentional: overlays on photos/video, switch thumbs, Google sign-in button |
+| Light-mode compatibility shim rule groups (`html:not(.dark) …`) | 11 | **0** |
+
+Neutral mapping:
+- `border-white/x` → `border-foreground/x` and `bg-white/x` → `bg-foreground/x`. These are symmetric between themes: a light hairline in dark mode, a dark hairline in light mode.
+- Dark insets `bg-black/15–60` → `bg-nx-deep/*`.
+- Zinc text → `foreground`, `foreground/85` or `muted-foreground`.
+
+Controls that sit on photos or video keep real black/white, because the media decides the background there.
+
+SVG and d3 colours:
+- In the GBrain graph, knowledge-graph section, mission progress bar, mission inspector and voice captions, the hex selection, flow, inferred and status colours (`#38bdf8`, `#a78bfa`, `#10b981`, `#ef4444`, slate) now use `hsl(var(--nx-*))` and `var(--muted-foreground)`.
+- `MISSION_STATUS_META` (`src/lib/agent/gbrain-mission-graph.ts`) uses the same tokens; its 8 tests pass.
+
+Intentionally kept:
+- The categorical data palettes. GBrain node types (`graph-section.tsx` `TYPE_COLORS`), GBrain categories and Eva emotions each need more distinct hues than five status tokens. Their library files already define light and dark text classes.
+- The Google "G" logo colours.
+- The window dots on code blocks.
+
+### 2. Compatibility styling removed
+The 11 `html:not(.dark)` shim rule groups in `globals.css` are deleted. They remapped dark-only utilities such as `.bg-black/20`, `.text-zinc-300`, `.text-sky-300` and `svg text` in light mode. Both themes now come directly from tokens. The `svg text` shim had also been overriding graph label fills; those now render as authored.
+
+### 3. Marketplace and catalogue views
+Catalogue cards in Marketplace, Plugins, MCP Servers, Memory and Automations were grey insets (`bg-black/20`, remapped to grey in light mode). They are now real card surfaces: `bg-card` and `border-border`. That means white cards on porcelain in light mode and raised graphite in dark mode. Chips and metadata follow the new type scale and contrast fixes.
+
+### 4. Typography scale
+New tokens: `text-micro` = 11px / 16px line height, the floor for metadata and mono labels, and `text-ui` = 13px / 20px.
+
+| Size usage | Before | After |
+|---|---|---|
+| Sub-11px text (`8px`, `8.5px`, `9px`, `9.5px`, `10px`, `10.5px`) | 430 | **0** |
+| `text-[11px]` | 350 | → `text-micro` (775 uses in total) |
+| `11.5px` / `12px` | 136 | → `text-xs` |
+| `12.5px` / `13px` / `13.5px` | 88 | → `text-ui` (88 uses) |
+| Remaining arbitrary sizes | — | 7 display sizes ≥15px (Brain titles, voice stage), intentional |
+
+Faded metadata (`text-muted-foreground/40–90`, `text-{status}/70–90`, and one `opacity-75` label) is now full-strength, because that fading was the largest source of AA failures. Information density is unchanged: no labels were removed, and the mono uppercase `terminal-label` style is kept at 11px.
+
+**Bug found and fixed:** `tailwind-merge` (inside `cn()`) treated the new `text-micro` / `text-ui` sizes as colours. It silently dropped the real text colour, for example a primary button rendered silver-on-silver in Company HQ → Workstreams. `src/lib/utils.ts` now registers the sizes with `extendTailwindMerge`. The regression test is `src/lib/utils.test.ts`.
+
+### 5. Other fixes
+- Team & Org: `role="tablist"` wrapped a non-tab button, an axe *critical* `aria-required-children` violation. The tablist role moved to the inner group.
+- Android & Mobile Control: the phone mock's clock and app titles used `text-white` on a now-themed screen, which was invisible in light mode. They now use `text-foreground`.
+- Modal scrims (shadcn dialog, alert-dialog, sheet and drawer, plus the settings modal, command palette, bottom sheet, screen-awareness HUD and Google panel) use one `bg-scrim` token instead of a light surface in light mode.
+
+## Verification method (extended `scripts/ui-audit-screenshots.mjs`)
+- **axe-core 4.14.1**, injected from the copy already installed by `eslint-plugin-jsx-a11y` (no new dependency):
+  - `cat.color` contrast on every view, feature state, split panel and settings tab, in both themes, on desktop and mobile;
+  - a full `wcag2a/2aa/21aa/22aa` run on every desktop view (dark).
+- **Feature states:**
+  - Company HQ: Products & Sources, Departments & Org, Workstreams, Heartbeats & Budgets;
+  - Marketplace: Official MCP, GitHub;
+  - the GBrain graph overlay;
+  - split panels: Reasoning Chain, Self-Heal Studio, Permissions Vault, Connected Computers, Android & Mobile Control;
+  - settings tabs: Connect, Voice & Ear, Companion, Brain & Safety;
+  - the mobile nav drawer;
+  - the first-paint loading state.
+- **Keyboard:** 40 Tab stops on the desktop workspace in each theme, checking that every focused element shows an outline or focus ring.
+- **Reduced motion:** with `reducedMotion: 'reduce'`, it counts infinite animations still running on the Voice and Workspace screens.
+- Screenshots are kept local and gitignored (public repo, local runtime data):
+  - `.ui-audit/p2-before/`: 138 screenshots of PR #4's UI;
+  - `.ui-audit/p2-after/`: 138 screenshots after this change.
+
+## Results
+
+| Check | Before (PR #4 UI) | After |
+|---|---|---|
+| WCAG AA `color-contrast` failing nodes — dark | 133 | **0** |
+| WCAG AA `color-contrast` failing nodes — light | 258 | **0** |
+| Other WCAG 2.2 A/AA violations (desktop, all views) | 1 critical (`aria-required-children`) | **0** |
+| Focus stops without a visible indicator (40 per theme) | 0 | 0 |
+| Infinite animations running under reduced motion | 0 | 0 |
+| Unnamed controls / off-screen controls | 0 / 0 | 0 / 0 |
+| Uncaught page errors | 0 | 0 |
+
+axe also reports AAA `color-contrast-enhanced` (7:1) cases, mostly muted 11px metadata at 6.3–7.0:1. AAA was not the target, and these are left as information.
+
+| Command | Result |
+|---|---|
+| `npm run typecheck` | pass |
+| `npm run lint` | pass |
+| `npm run test:security` | pass: 19/19 + 61/61 |
+| `node --import tsx --test src/lib/agent/voice-state.test.ts src/lib/utils.test.ts` | pass: 6/6 |
+| `npm run build` | pass (exit 0); the same 15 Turbopack "dynamic filesystem access" warnings as before, all in server code |
+
+## NOT VERIFIED (physical devices / live sessions)
+- **Windows Electron desktop app** (`npm run desktop`): window chrome, the media-permission prompts and the OS high-contrast mode.
+- **Android APK / WebView on a physical phone**: safe areas, back gesture, haptics, foreground voice service and real touch targets. Only a 390×844 viewport in desktop Edge was tested.
+- Live mic/camera/screen-share sessions, and a voice session in progress (the Eva Live bar, its listening and speaking states).
+- Screen readers (NVDA, TalkBack). axe checks ARIA structure but not the spoken experience.
+- The Next.js dev overlay shows "16 Issues" in both the before and after runs. It is pre-existing, dev-only and was not investigated here.
+
+## Remaining issues
+1. Some `bg-nx-deep/*` insets nested inside cards (Brain, Org, mission blocks) were kept as insets. Review whether any should be `bg-card` or `bg-muted`.
+2. Categorical palettes (GBrain node types, Eva emotions) still use raw hex/Tailwind hues. A contrast-checked categorical `--chart-*` scale would complete the token story.
+3. AAA (7:1) for 11px metadata would need muted text roughly 3–4% further from the background in each theme. Treat that as a product decision.
+4. PR #3's failing CI (Linux host-executor tests) blocks this stack from going green against `main`.
+5. At the 11px floor, the sidebar company subtitle ("All products · 3 pending") truncates at the 224px rail width. Consider dropping "All products" or wrapping it onto two lines.

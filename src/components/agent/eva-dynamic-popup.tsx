@@ -59,7 +59,7 @@ export function EvaDynamicPopup() {
             <MochiEyes expression="wake" archetype="eva" size="xs" trackGaze={false} />
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-sky-500 dark:text-sky-300">
+                <span className="inline-flex items-center gap-1 font-mono text-micro uppercase tracking-wider text-info ">
                   <Sparkles className="h-2.5 w-2.5" /> Eva · {popup.kind}
                 </span>
                 <button
@@ -96,7 +96,7 @@ export function EvaDynamicPopup() {
                         }
                         dismissPopup(popup.id)
                       }}
-                      className="inline-flex items-center gap-1 rounded-md border border-border bg-secondary px-2.5 py-1 text-[11px] font-medium text-secondary-foreground transition-colors hover:bg-accent"
+                      className="inline-flex items-center gap-1 rounded-md border border-border bg-secondary px-2.5 py-1 text-micro font-medium text-secondary-foreground transition-colors hover:bg-accent"
                     >
                       {act.label}
                       <ArrowUpRight className="h-3 w-3" />

@@ -105,7 +105,7 @@ export function PaperclipTaskBoard({
         className="grid gap-3 rounded-xl border border-border bg-card/50 p-4 md:grid-cols-12"
       >
         <div className="space-y-1.5 md:col-span-5">
-          <Label htmlFor="pc-ticket-title" className="text-[11px] text-muted-foreground">
+          <Label htmlFor="pc-ticket-title" className="text-micro text-muted-foreground">
             New Machine Ticket
           </Label>
           <Input
@@ -117,7 +117,7 @@ export function PaperclipTaskBoard({
           />
         </div>
         <div className="space-y-1.5 md:col-span-3">
-          <Label htmlFor="pc-ticket-assignee" className="text-[11px] text-muted-foreground">
+          <Label htmlFor="pc-ticket-assignee" className="text-micro text-muted-foreground">
             Assignee
           </Label>
           <select
@@ -135,7 +135,7 @@ export function PaperclipTaskBoard({
           </select>
         </div>
         <div className="space-y-1.5 md:col-span-2">
-          <Label htmlFor="pc-ticket-prio" className="text-[11px] text-muted-foreground">
+          <Label htmlFor="pc-ticket-prio" className="text-micro text-muted-foreground">
             Priority
           </Label>
           <select
@@ -191,13 +191,13 @@ export function PaperclipTaskBoard({
             >
               <div className="mb-2.5 flex items-center justify-between border-b border-border/70 pb-2">
                 <span className="text-xs font-semibold text-foreground">{col.label}</span>
-                <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
+                <span className="font-mono text-micro tabular-nums text-muted-foreground">
                   {colTickets.length}
                 </span>
               </div>
               <div className="space-y-2.5">
                 {colTickets.length === 0 ? (
-                  <p className="py-6 text-center text-[11px] text-muted-foreground/70">No tickets</p>
+                  <p className="py-6 text-center text-micro text-muted-foreground">No tickets</p>
                 ) : (
                   colTickets.map((t) => (
                     <div
@@ -205,10 +205,10 @@ export function PaperclipTaskBoard({
                       className="space-y-2 rounded-lg border border-border/80 bg-background/80 p-2.5"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-[10.5px] font-semibold text-sky-600 dark:text-sky-400">
+                        <span className="font-mono text-micro font-semibold text-info ">
                           {t.key}
                         </span>
-                        <span className="font-mono text-[10px] uppercase text-muted-foreground">
+                        <span className="font-mono text-micro uppercase text-muted-foreground">
                           {t.priority}
                         </span>
                       </div>
@@ -216,11 +216,11 @@ export function PaperclipTaskBoard({
                         {t.title}
                       </div>
                       {t.outputSummary && (
-                        <p className="line-clamp-3 rounded border border-border/60 bg-muted/40 p-1.5 text-[11px] leading-relaxed text-muted-foreground">
+                        <p className="line-clamp-3 rounded border border-border/60 bg-muted/40 p-1.5 text-micro leading-relaxed text-muted-foreground">
                           {t.outputSummary}
                         </p>
                       )}
-                      <div className="flex items-center justify-between gap-1 pt-1 text-[10.5px] text-muted-foreground">
+                      <div className="flex items-center justify-between gap-1 pt-1 text-micro text-muted-foreground">
                         <span className="truncate">{t.assigneeName}</span>
                         <span className="shrink-0 font-mono tabular-nums">
                           ${t.costUsd.toFixed(4)}
@@ -237,7 +237,7 @@ export function PaperclipTaskBoard({
                                 `Approved ${t.key}`
                               )
                             }
-                            className="inline-flex items-center gap-1 rounded-md border border-emerald-500/40 bg-emerald-500/12 px-2 py-1 text-[11px] font-medium text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300"
+                            className="inline-flex items-center gap-1 rounded-md border border-success/40 bg-success/12 px-2 py-1 text-micro font-medium text-success hover:bg-success/20"
                           >
                             <CheckCircle2 className="h-3 w-3" />
                             Approve
@@ -252,13 +252,13 @@ export function PaperclipTaskBoard({
                                 `Heartbeat triggered for ${t.assigneeName}`
                               )
                             }
-                            className="inline-flex items-center gap-1 rounded-md border border-border bg-muted/40 px-2 py-1 text-[11px] font-medium text-foreground hover:bg-muted"
+                            className="inline-flex items-center gap-1 rounded-md border border-border bg-muted/40 px-2 py-1 text-micro font-medium text-foreground hover:bg-muted"
                           >
                             <Play className="h-3 w-3" />
                             Wake Agent
                           </button>
                         ) : (
-                          <span className="text-[10.5px] text-muted-foreground">
+                          <span className="text-micro text-muted-foreground">
                             {t.requiresApproval ? 'Governed' : 'Autonomous'}
                           </span>
                         )}
@@ -305,7 +305,7 @@ export function PaperclipHeartbeatsBudgets({
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card/50 p-4">
         <div className="space-y-0.5">
           <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-            <CircleDollarSign className="h-4 w-4 text-sky-500" />
+            <CircleDollarSign className="h-4 w-4 text-info" />
             Company Budget Ceiling &amp; Heartbeat Dispatcher
           </div>
           <p className="text-xs text-muted-foreground">
@@ -314,7 +314,7 @@ export function PaperclipHeartbeatsBudgets({
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex items-center gap-1.5 rounded-lg border border-border bg-background px-2 py-1">
-            <span className="font-mono text-[11px] text-muted-foreground">Cap USD</span>
+            <span className="font-mono text-micro text-muted-foreground">Cap USD</span>
             <input
               type="number"
               min={0}
@@ -333,7 +333,7 @@ export function PaperclipHeartbeatsBudgets({
                   'Updated company monthly budget cap'
                 )
               }
-              className="rounded border border-border bg-muted/60 px-2 py-0.5 text-[11px] font-medium hover:bg-muted"
+              className="rounded border border-border bg-muted/60 px-2 py-0.5 text-micro font-medium hover:bg-muted"
             >
               Save
             </button>
@@ -355,7 +355,7 @@ export function PaperclipHeartbeatsBudgets({
       {/* Per-agent budget & heartbeat table */}
       <div className="overflow-x-auto rounded-xl border border-border bg-card/40">
         <table className="w-full text-left text-xs">
-          <thead className="border-b border-border bg-muted/30 font-mono text-[10.5px] uppercase tracking-wider text-muted-foreground">
+          <thead className="border-b border-border bg-muted/30 font-mono text-micro uppercase tracking-wider text-muted-foreground">
             <tr>
               <th className="px-3.5 py-2.5">Agent</th>
               <th className="px-3.5 py-2.5">Runtime</th>
@@ -375,20 +375,20 @@ export function PaperclipHeartbeatsBudgets({
                 <tr key={emp.id} className="hover:bg-muted/20">
                   <td className="px-3.5 py-2.5">
                     <div className="font-medium text-foreground">{emp.name}</div>
-                    <div className="text-[11px] text-muted-foreground">
+                    <div className="text-micro text-muted-foreground">
                       {emp.title} · {emp.department}
                     </div>
                   </td>
-                  <td className="px-3.5 py-2.5 font-mono text-[11px] text-muted-foreground">
+                  <td className="px-3.5 py-2.5 font-mono text-micro text-muted-foreground">
                     {cfg?.byoaWebhookUrl ? cfg.byoaProvider || 'BYOA HTTP' : 'Gemini Native'}
                   </td>
-                  <td className="px-3.5 py-2.5 font-mono text-[11px] tabular-nums text-muted-foreground">
+                  <td className="px-3.5 py-2.5 font-mono text-micro tabular-nums text-muted-foreground">
                     Every {cfg?.heartbeatIntervalMin ?? 30}m
                   </td>
-                  <td className="px-3.5 py-2.5 text-right font-mono text-[11px] tabular-nums text-foreground">
+                  <td className="px-3.5 py-2.5 text-right font-mono text-micro tabular-nums text-foreground">
                     {(cfg?.tokensUsed ?? 0).toLocaleString()}
                   </td>
-                  <td className="px-3.5 py-2.5 text-right font-mono text-[11px] tabular-nums">
+                  <td className="px-3.5 py-2.5 text-right font-mono text-micro tabular-nums">
                     <span className={cn(pct >= 90 ? 'text-destructive' : 'text-foreground')}>
                       ${spent.toFixed(4)}
                     </span>
@@ -404,7 +404,7 @@ export function PaperclipHeartbeatsBudgets({
                           `Heartbeat completed for ${emp.name}`
                         )
                       }
-                      className="inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-border bg-background px-2.5 py-1 text-[11px] font-medium text-foreground hover:bg-muted disabled:opacity-40"
+                      className="inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-border bg-background px-2.5 py-1 text-micro font-medium text-foreground hover:bg-muted disabled:opacity-40"
                     >
                       <Play className="h-3 w-3" />
                       Pulse
@@ -428,7 +428,7 @@ export function PaperclipHeartbeatsBudgets({
       <div className="rounded-xl border border-border bg-card/40 p-4">
         <div className="mb-2.5 flex items-center justify-between">
           <h3 className="text-xs font-semibold text-foreground">Recent Heartbeat Ledger</h3>
-          <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
+          <span className="font-mono text-micro tabular-nums text-muted-foreground">
             {snapshot.heartbeats.length} runs
           </span>
         </div>
@@ -444,15 +444,15 @@ export function PaperclipHeartbeatsBudgets({
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-medium text-foreground">{hb.agentName}</span>
                     {hb.ticketKey && (
-                      <span className="font-mono text-[10.5px] text-sky-600 dark:text-sky-400">
+                      <span className="font-mono text-micro text-info ">
                         {hb.ticketKey}
                       </span>
                     )}
                     <span
                       className={cn(
-                        'font-mono text-[10px] uppercase',
+                        'font-mono text-micro uppercase',
                         hb.status === 'ok'
-                          ? 'text-emerald-600 dark:text-emerald-400'
+                          ? 'text-success'
                           : hb.status === 'throttled' || hb.status === 'error'
                             ? 'text-destructive'
                             : 'text-muted-foreground'
@@ -461,11 +461,11 @@ export function PaperclipHeartbeatsBudgets({
                       {hb.status} · {hb.via}
                     </span>
                   </div>
-                  <p className="mt-0.5 text-[11.5px] leading-relaxed text-muted-foreground">
+                  <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
                     {hb.summary}
                   </p>
                 </div>
-                <div className="shrink-0 text-right font-mono text-[10.5px] tabular-nums text-muted-foreground">
+                <div className="shrink-0 text-right font-mono text-micro tabular-nums text-muted-foreground">
                   <div>{hb.tokensUsed.toLocaleString()} tok</div>
                   <div>${hb.costUsd.toFixed(4)}</div>
                 </div>
@@ -532,7 +532,7 @@ export function PaperclipByoaAndAutoHire({
         <div className="flex items-start justify-between gap-2">
           <div>
             <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-              <Sparkles className="h-4 w-4 text-sky-500" />
+              <Sparkles className="h-4 w-4 text-info" />
               Eva Autonomous Auto-Hire
             </div>
             <p className="mt-0.5 text-xs text-muted-foreground">
@@ -550,9 +550,9 @@ export function PaperclipByoaAndAutoHire({
               )
             }
             className={cn(
-              'shrink-0 whitespace-nowrap rounded-lg border px-2.5 py-1 text-[11px] font-medium transition-colors',
+              'shrink-0 whitespace-nowrap rounded-lg border px-2.5 py-1 text-micro font-medium transition-colors',
               snapshot.company.autoHireEnabled
-                ? 'border-emerald-500/40 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
+                ? 'border-success/40 bg-success/12 text-success'
                 : 'border-border bg-muted/40 text-muted-foreground'
             )}
           >
@@ -588,14 +588,14 @@ export function PaperclipByoaAndAutoHire({
         <div>
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-              <Webhook className="h-4 w-4 text-emerald-500" />
+              <Webhook className="h-4 w-4 text-success" />
               Bring Your Own Agent (BYOA)
             </div>
             <a
               href="https://github.com/paperclipai/paperclip"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 font-mono text-[10.5px] text-muted-foreground hover:text-foreground"
+              className="inline-flex items-center gap-1 font-mono text-micro text-muted-foreground hover:text-foreground"
             >
               Paperclip spec
               <ExternalLink className="h-3 w-3" />
@@ -608,7 +608,7 @@ export function PaperclipByoaAndAutoHire({
 
         <div className="grid gap-2.5 sm:grid-cols-2">
           <div className="space-y-1">
-            <Label htmlFor="byoa-name" className="text-[11px] text-muted-foreground">
+            <Label htmlFor="byoa-name" className="text-micro text-muted-foreground">
               Agent Name
             </Label>
             <Input
@@ -620,7 +620,7 @@ export function PaperclipByoaAndAutoHire({
             />
           </div>
           <div className="space-y-1">
-            <Label htmlFor="byoa-provider" className="text-[11px] text-muted-foreground">
+            <Label htmlFor="byoa-provider" className="text-micro text-muted-foreground">
               Runtime / Provider
             </Label>
             <Input
@@ -631,7 +631,7 @@ export function PaperclipByoaAndAutoHire({
             />
           </div>
           <div className="space-y-1 sm:col-span-2">
-            <Label htmlFor="byoa-url" className="text-[11px] text-muted-foreground">
+            <Label htmlFor="byoa-url" className="text-micro text-muted-foreground">
               Heartbeat Webhook URL
             </Label>
             <Input
@@ -643,7 +643,7 @@ export function PaperclipByoaAndAutoHire({
             />
           </div>
           <div className="space-y-1">
-            <Label htmlFor="byoa-dept" className="text-[11px] text-muted-foreground">
+            <Label htmlFor="byoa-dept" className="text-micro text-muted-foreground">
               Department
             </Label>
             <Input
@@ -654,7 +654,7 @@ export function PaperclipByoaAndAutoHire({
             />
           </div>
           <div className="space-y-1">
-            <Label htmlFor="byoa-budget" className="text-[11px] text-muted-foreground">
+            <Label htmlFor="byoa-budget" className="text-micro text-muted-foreground">
               Monthly Cap (USD)
             </Label>
             <Input

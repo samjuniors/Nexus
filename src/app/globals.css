@@ -53,6 +53,22 @@
   --color-nx-green: hsl(var(--nx-green));
   --color-nx-amber: hsl(var(--nx-amber));
   --color-nx-red: hsl(var(--nx-red));
+  --color-nx-violet: hsl(var(--nx-violet));
+
+  /* Semantic status colours — designed per theme, AA on background and card */
+  --color-info: hsl(var(--nx-accent));
+  --color-success: hsl(var(--nx-green));
+  --color-warning: hsl(var(--nx-amber));
+  --color-danger: hsl(var(--nx-red));
+  --color-eva: hsl(var(--nx-violet));
+  --color-status-foreground: var(--status-foreground);
+  --color-scrim: var(--scrim);
+
+  /* Typography scale: 11px floor for metadata, 13px UI body */
+  --text-micro: 0.6875rem;
+  --text-micro--line-height: 1rem;
+  --text-ui: 0.8125rem;
+  --text-ui--line-height: 1.25rem;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -82,14 +98,14 @@
   --secondary: hsl(220 12% 93.5%);
   --secondary-foreground: hsl(220 14% 14%);
   --muted: hsl(220 12% 94%);
-  --muted-foreground: hsl(220 9% 39%);
+  --muted-foreground: hsl(220 9% 35%);
   --accent: hsl(220 12% 92%);
   --accent-foreground: hsl(220 14% 10%);
-  --destructive: hsl(0 72% 48%);
+  --destructive: hsl(0 72% 42%);
   --destructive-foreground: hsl(0 0% 98%);
   --border: hsl(220 10% 87%);
   --input: hsl(220 10% 85%);
-  --ring: hsl(214 72% 46%);
+  --ring: hsl(216 76% 40%);
   --chart-1: hsl(214 60% 46%);
   --chart-2: hsl(158 48% 36%);
   --chart-3: hsl(36 80% 44%);
@@ -102,13 +118,13 @@
   --sidebar-accent: hsl(220 12% 91%);
   --sidebar-accent-foreground: hsl(220 14% 10%);
   --sidebar-border: hsl(220 10% 87%);
-  --sidebar-ring: hsl(214 72% 46%);
+  --sidebar-ring: hsl(216 76% 40%);
 
   /* Nexus raw HSL channels (light) */
-  --nx-accent: 214 72% 46%;
+  --nx-accent: 216 76% 40%;
   --nx-accent-glow: 212 80% 58%;
   --nx-accent-deep: 216 70% 38%;
-  --nx-accent-rgb: 33, 102, 202;
+  --nx-accent-rgb: 24, 87, 180;
   --nx-dark: 220 14% 97.5%;
   --nx-deep: 220 12% 95%;
   --nx-panel: 220 14% 95.5%;
@@ -118,9 +134,12 @@
   --nx-border: 220 10% 87%;
   --nx-line: hsl(220 14% 14% / 8%);
   --nx-line-hi: hsl(220 14% 14% / 15%);
-  --nx-green: 158 52% 34%;
-  --nx-amber: 36 86% 42%;
-  --nx-red: 0 72% 48%;
+  --nx-green: 158 74% 22%;
+  --nx-amber: 28 94% 26%;
+  --nx-red: 0 72% 40%;
+  --nx-violet: 262 56% 50%;
+  --status-foreground: hsl(0 0% 100%);
+  --scrim: hsl(220 14% 10% / 45%);
   --hx-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -175,7 +194,10 @@
   --nx-line-hi: hsl(220 8% 85% / 15%);
   --nx-green: 158 50% 56%;
   --nx-amber: 38 84% 62%;
-  --nx-red: 0 72% 66%;
+  --nx-red: 0 72% 68%;
+  --nx-violet: 262 80% 78%;
+  --status-foreground: hsl(220 8% 9%);
+  --scrim: hsl(220 10% 3% / 70%);
   --hx-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -393,41 +415,6 @@
   border: 1px solid var(--border);
   padding: 0.4em 0.65em;
   text-align: left;
-}
-
-/* Harmonize dark-alpha surface & text utilities when Light Mode is active */
-html:not(.dark) :is(.bg-black\/15, .bg-black\/20, .bg-black\/25, .bg-black\/30, .bg-black\/35, .bg-black\/40, .bg-black\/50, .bg-black\/60) {
-  background-color: hsl(220 22% 94% / 88%);
-}
-html:not(.dark) :is(.bg-white\/4, .bg-white\/5, .bg-white\/6, .bg-white\/10, .bg-white\/\[0\.01\], .bg-white\/\[0\.02\], .bg-white\/\[0\.025\], .bg-white\/\[0\.03\], .bg-white\/\[0\.04\], .bg-white\/\[0\.05\], .bg-white\/\[0\.06\], .bg-white\/\[0\.07\], .bg-white\/\[0\.08\], .bg-white\/\[0\.1\]) {
-  background-color: hsl(0 0% 100% / 94%);
-}
-html:not(.dark) :is(.border-white\/4, .border-white\/5, .border-white\/6, .border-white\/8, .border-white\/10, .border-white\/12, .border-white\/15, .border-white\/20, .border-white\/25, .border-white\/30, .border-white\/\[0\.05\], .border-white\/\[0\.06\], .border-white\/\[0\.07\], .border-white\/\[0\.08\], .border-white\/\[0\.09\], .border-white\/\[0\.1\], .border-white\/\[0\.12\], .border-white\/\[0\.16\]) {
-  border-color: hsl(220 18% 87%);
-}
-html:not(.dark) :is(.text-zinc-50, .text-zinc-100, .text-zinc-200) {
-  color: hsl(222 32% 11%);
-}
-html:not(.dark) :is(.text-zinc-300, .text-zinc-300\/80) {
-  color: hsl(220 20% 28%);
-}
-html:not(.dark) :is(.text-zinc-400, .text-zinc-500) {
-  color: hsl(218 16% 42%);
-}
-html:not(.dark) :is(.text-amber-100\/80, .text-amber-100\/90, .text-amber-200, .text-amber-200\/90, .text-amber-300, .text-amber-300\/80, .text-amber-300\/90) {
-  color: hsl(34 86% 36%);
-}
-html:not(.dark) :is(.text-emerald-200, .text-emerald-200\/80, .text-emerald-300, .text-emerald-300\/80, .text-emerald-300\/90) {
-  color: hsl(152 62% 32%);
-}
-html:not(.dark) :is(.text-sky-100, .text-sky-100\/90, .text-sky-200, .text-sky-200\/70, .text-sky-200\/80, .text-sky-200\/90, .text-sky-300, .text-sky-300\/70, .text-sky-300\/80) {
-  color: hsl(var(--nx-accent));
-}
-html:not(.dark) :is(.text-violet-100\/90, .text-violet-200\/70, .text-violet-300\/80, .text-violet-300\/90) {
-  color: hsl(256 68% 48%);
-}
-html:not(.dark) svg text {
-  fill: hsl(222 28% 18%);
 }
 
 /* ---- Android & Material 3 touch ergonomics ---- */

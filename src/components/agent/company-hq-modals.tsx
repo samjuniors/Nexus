@@ -146,7 +146,7 @@ export function NewCompanyDialog({
               <div className="text-xs font-medium text-foreground">
                 Founder Approves Hires &amp; Spend
               </div>
-              <div className="text-[11px] text-muted-foreground">
+              <div className="text-micro text-muted-foreground">
                 Eva runs departments autonomously but queues AI hiring proposals and spend requests for your approval.
               </div>
             </div>
@@ -364,7 +364,7 @@ export function AttachProductDialog({
                 <FileText className="h-3.5 w-3.5 text-primary" />
                 3. Documents / Specs / Pricing Sheet (Optional)
               </Label>
-              <label className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-border bg-background px-2 py-1 text-[11px] font-medium text-foreground hover:bg-muted">
+              <label className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-border bg-background px-2 py-1 text-micro font-medium text-foreground hover:bg-muted">
                 <Upload className="h-3 w-3" />
                 Load .md / .txt
                 <input
@@ -409,7 +409,7 @@ export function AttachProductDialog({
               <div className="text-xs font-medium text-foreground">
                 Have Eva CEO plan departments &amp; propose hires immediately
               </div>
-              <div className="text-[11px] text-muted-foreground">
+              <div className="text-micro text-muted-foreground">
                 Creates starter workstreams across Sales, Marketing, Product, Support &amp; Finance and queues AI hire proposals for your approval.
               </div>
             </div>

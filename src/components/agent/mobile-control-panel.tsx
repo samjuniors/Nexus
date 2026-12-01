@@ -47,14 +47,14 @@ const AUTOPILOT_PRESETS = [
 ] as const
 
 const APP_ICONS: Record<string, { icon: typeof Phone; bg: string; fg: string }> = {
-  phone: { icon: Phone, bg: 'bg-emerald-500/18 border-emerald-500/30', fg: 'text-emerald-400' },
-  messages: { icon: MessageSquare, bg: 'bg-sky-500/18 border-sky-500/30', fg: 'text-sky-400' },
-  chrome: { icon: Globe, bg: 'bg-amber-500/18 border-amber-500/30', fg: 'text-amber-400' },
-  camera: { icon: Camera, bg: 'bg-zinc-500/20 border-zinc-400/30', fg: 'text-zinc-200' },
-  settings: { icon: Settings, bg: 'bg-slate-500/20 border-slate-400/30', fg: 'text-slate-200' },
-  notes: { icon: StickyNote, bg: 'bg-yellow-500/18 border-yellow-500/30', fg: 'text-yellow-300' },
-  maps: { icon: MapPin, bg: 'bg-rose-500/18 border-rose-500/30', fg: 'text-rose-400' },
-  calendar: { icon: Calendar, bg: 'bg-indigo-500/18 border-indigo-500/30', fg: 'text-indigo-400' },
+  phone: { icon: Phone, bg: 'bg-success/18 border-success/30', fg: 'text-success' },
+  messages: { icon: MessageSquare, bg: 'bg-info/18 border-info/30', fg: 'text-info' },
+  chrome: { icon: Globe, bg: 'bg-warning/18 border-warning/30', fg: 'text-warning' },
+  camera: { icon: Camera, bg: 'bg-muted-foreground/20 border-border/30', fg: 'text-foreground' },
+  settings: { icon: Settings, bg: 'bg-muted-foreground/15 border-muted-foreground/30', fg: 'text-foreground/85' },
+  notes: { icon: StickyNote, bg: 'bg-warning/18 border-warning/30', fg: 'text-warning' },
+  maps: { icon: MapPin, bg: 'bg-danger/18 border-danger/30', fg: 'text-danger' },
+  calendar: { icon: Calendar, bg: 'bg-eva/18 border-eva/30', fg: 'text-eva' },
 }
 
 const DIAL_KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#']
@@ -163,12 +163,12 @@ export function MobileControlPanel() {
       {/* Target Device Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-card/50 px-3 py-2">
         <div className="flex min-w-0 items-center gap-2">
-          <Smartphone className="h-4 w-4 shrink-0 text-emerald-500" />
+          <Smartphone className="h-4 w-4 shrink-0 text-success" />
           <select
             aria-label="Target Android or mobile device"
             value={frame?.deviceId ?? 'live_emulator'}
             onChange={(e) => void runAction({ action: 'select_device', deviceId: e.target.value })}
-            className="h-8 max-w-[210px] truncate rounded-md border border-border bg-background px-2 text-xs font-medium text-foreground outline-none focus:border-emerald-500/60"
+            className="h-8 max-w-[210px] truncate rounded-md border border-border bg-background px-2 text-xs font-medium text-foreground outline-none focus:border-success/60"
           >
             <option value="live_emulator">Pixel 9 Pro · Live Android</option>
             {mobileDevices.map((d) => (
@@ -188,7 +188,7 @@ export function MobileControlPanel() {
             className={cn(
               'inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-md border px-2.5 text-xs font-medium transition-colors',
               pairOpen
-                ? 'border-emerald-500/45 bg-emerald-500/12 text-emerald-600 dark:text-emerald-300'
+                ? 'border-success/45 bg-success/12 text-success'
                 : 'border-border bg-background text-foreground hover:bg-muted'
             )}
           >
@@ -218,14 +218,14 @@ export function MobileControlPanel() {
           <div className="flex items-start justify-between gap-2">
             <div>
               <div className="font-semibold text-foreground">Connect Real Android Phone (ADB Bridge)</div>
-              <p className="mt-0.5 text-[11px] text-muted-foreground">
+              <p className="mt-0.5 text-micro text-muted-foreground">
                 Enable USB or Wireless Debugging on your Android phone, pair a token below, and run the bridge so Eva controls your physical phone live.
               </p>
             </div>
             <a
               href="/api/devices/mobile-runner"
               download="nexus-android-bridge.mjs"
-              className="inline-flex h-7 shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-border bg-background px-2 font-mono text-[10.5px] text-foreground hover:bg-muted"
+              className="inline-flex h-7 shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-border bg-background px-2 font-mono text-micro text-foreground hover:bg-muted"
             >
               <Download className="h-3 w-3" />
               Bridge
@@ -239,12 +239,12 @@ export function MobileControlPanel() {
               onChange={(e) => setPhoneName(e.target.value)}
               placeholder="e.g. Pixel 9 Pro or Galaxy S25"
               aria-label="Android phone name"
-              className="h-8 min-w-0 flex-1 rounded-md border border-border bg-background px-2.5 text-xs outline-none focus:border-emerald-500/60"
+              className="h-8 min-w-0 flex-1 rounded-md border border-border bg-background px-2.5 text-xs outline-none focus:border-success/60"
             />
             <button
               type="submit"
               disabled={pairing}
-              className="inline-flex h-8 shrink-0 items-center gap-1 rounded-md border border-emerald-500/40 bg-emerald-500/15 px-3 text-xs font-medium text-emerald-700 hover:bg-emerald-500/25 disabled:opacity-50 dark:text-emerald-300"
+              className="inline-flex h-8 shrink-0 items-center gap-1 rounded-md border border-success/40 bg-success/15 px-3 text-xs font-medium text-success hover:bg-success/25 disabled:opacity-50 "
             >
               {pairing ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Plus className="h-3.5 w-3.5" />}
               Generate Token
@@ -252,9 +252,9 @@ export function MobileControlPanel() {
           </form>
 
           {freshToken && (
-            <div className="space-y-1.5 rounded-lg border border-emerald-500/35 bg-emerald-500/8 p-2.5">
+            <div className="space-y-1.5 rounded-lg border border-success/35 bg-success/8 p-2.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[10.5px] font-semibold text-emerald-600 dark:text-emerald-300">
+                <span className="font-mono text-micro font-semibold text-success ">
                   Paired: {freshToken.name}
                 </span>
                 <button
@@ -264,13 +264,13 @@ export function MobileControlPanel() {
                     setCopied(true)
                     setTimeout(() => setCopied(false), 1800)
                   }}
-                  className="inline-flex items-center gap-1 rounded border border-border bg-background px-2 py-0.5 font-mono text-[10px] hover:bg-muted"
+                  className="inline-flex items-center gap-1 rounded border border-border bg-background px-2 py-0.5 font-mono text-micro hover:bg-muted"
                 >
-                  {copied ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
+                  {copied ? <Check className="h-3 w-3 text-success" /> : <Copy className="h-3 w-3" />}
                   {copied ? 'Copied' : 'Copy ADB Command'}
                 </button>
               </div>
-              <pre className="nice-scroll overflow-x-auto rounded border border-border bg-background p-2 font-mono text-[10px] text-foreground">
+              <pre className="nice-scroll overflow-x-auto rounded border border-border bg-background p-2 font-mono text-micro text-foreground">
                 {adbCommand}
               </pre>
             </div>
@@ -283,7 +283,7 @@ export function MobileControlPanel() {
         onSubmit={handleAutopilot}
         className="flex items-center gap-1.5 border-b border-border bg-card/30 px-3 py-2"
       >
-        <Sparkles className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+        <Sparkles className="h-3.5 w-3.5 shrink-0 text-success" />
         <input
           type="text"
           data-mobile-autopilot-input="1"
@@ -291,13 +291,13 @@ export function MobileControlPanel() {
           onChange={(e) => setGoalInput(e.target.value)}
           placeholder='Eva Android Takeover (e.g. "Open Settings and enable Do Not Disturb")…'
           aria-label="Eva Android autopilot command"
-          className="h-7 min-w-0 flex-1 bg-transparent text-xs text-foreground outline-none placeholder:text-muted-foreground/70"
+          className="h-7 min-w-0 flex-1 bg-transparent text-xs text-foreground outline-none placeholder:text-muted-foreground"
         />
         <button
           type="submit"
           data-mobile-autopilot-run="1"
           disabled={busy || !goalInput.trim()}
-          className="inline-flex h-7 shrink-0 items-center gap-1 rounded-md border border-emerald-500/40 bg-emerald-500/15 px-2.5 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-500/25 disabled:opacity-40 dark:text-emerald-300"
+          className="inline-flex h-7 shrink-0 items-center gap-1 rounded-md border border-success/40 bg-success/15 px-2.5 text-xs font-medium text-success transition-colors hover:bg-success/25 disabled:opacity-40 "
         >
           {busy ? <Loader2 className="h-3 w-3 animate-spin" /> : <Play className="h-3 w-3" />}
           <span>Run</span>
@@ -312,7 +312,7 @@ export function MobileControlPanel() {
             type="button"
             disabled={busy}
             onClick={() => void runAction({ action: 'autopilot', goal: preset.goal })}
-            className="inline-flex h-7 shrink-0 items-center rounded-md border border-border bg-card/70 px-2.5 text-[11px] font-medium whitespace-nowrap text-muted-foreground transition-colors hover:border-emerald-500/40 hover:bg-muted hover:text-foreground disabled:opacity-40"
+            className="inline-flex h-7 shrink-0 items-center rounded-md border border-border bg-card/70 px-2.5 text-micro font-medium whitespace-nowrap text-muted-foreground transition-colors hover:border-success/40 hover:bg-muted hover:text-foreground disabled:opacity-40"
           >
             {preset.label}
           </button>
@@ -334,23 +334,23 @@ export function MobileControlPanel() {
               data-android-app={frame.currentApp}
               data-android-dnd={frame.quickSettings.dnd ? 'on' : 'off'}
               onClick={handleViewportTap}
-              className="relative flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-[28px] border-2 border-zinc-700/80 bg-zinc-950 text-zinc-100 shadow-2xl select-none"
+              className="relative flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-[28px] border-2 border-border/80 bg-nx-deep text-foreground shadow-2xl select-none"
             >
               {/* Status Bar (Tap to toggle Notification Shade) */}
               <button
                 type="button"
                 onClick={() => void runAction({ action: 'notifications' })}
                 aria-label="Toggle Android notification shade"
-                className="relative z-20 flex h-8 w-full shrink-0 items-center justify-between px-4 text-[11px] font-medium text-zinc-200 hover:bg-white/5"
+                className="relative z-20 flex h-8 w-full shrink-0 items-center justify-between px-4 text-micro font-medium text-foreground hover:bg-foreground/5"
               >
                 <span className="font-mono tabular-nums">{frame.timeLabel}</span>
-                <span className="h-3 w-3 rounded-full bg-zinc-800 ring-1 ring-zinc-700" aria-hidden />
+                <span className="h-3 w-3 rounded-full bg-secondary ring-1 ring-border" aria-hidden />
                 <span className="flex items-center gap-1.5">
-                  {frame.quickSettings.airplane && <Plane className="h-3 w-3 text-amber-400" />}
-                  {frame.quickSettings.dnd && <Moon className="h-3 w-3 text-violet-400" />}
-                  {frame.quickSettings.wifi && <Wifi className="h-3 w-3 text-zinc-200" />}
-                  <Battery className="h-3.5 w-3.5 text-emerald-400" />
-                  <span className="font-mono text-[10px] tabular-nums">{frame.battery}%</span>
+                  {frame.quickSettings.airplane && <Plane className="h-3 w-3 text-warning" />}
+                  {frame.quickSettings.dnd && <Moon className="h-3 w-3 text-eva" />}
+                  {frame.quickSettings.wifi && <Wifi className="h-3 w-3 text-foreground" />}
+                  <Battery className="h-3.5 w-3.5 text-success" />
+                  <span className="font-mono text-micro tabular-nums">{frame.battery}%</span>
                 </span>
               </button>
 
@@ -368,10 +368,10 @@ export function MobileControlPanel() {
                     {frame.currentApp === 'home' && (
                       <div className="flex flex-1 flex-col justify-between py-2">
                         <div className="pt-2 text-center">
-                          <div className="font-mono text-3xl font-light tracking-tight tabular-nums text-white">
+                          <div className="font-mono text-3xl font-light tracking-tight tabular-nums text-foreground">
                             {frame.timeLabel}
                           </div>
-                          <div className="mt-0.5 text-[11px] text-zinc-400">
+                          <div className="mt-0.5 text-micro text-muted-foreground">
                             {frame.osVersion} · Eva Takeover Ready
                           </div>
                         </div>
@@ -395,14 +395,14 @@ export function MobileControlPanel() {
                                 >
                                   <Icon className={cn('h-5 w-5', spec.fg)} />
                                 </span>
-                                <span className="text-[10px] capitalize text-zinc-300">{appId}</span>
+                                <span className="text-micro capitalize text-foreground/85">{appId}</span>
                               </button>
                             )
                           })}
                         </div>
 
                         {/* Bottom Android Launcher Dock */}
-                        <div className="grid grid-cols-4 gap-2 rounded-2xl border border-white/10 bg-white/[0.05] p-2">
+                        <div className="grid grid-cols-4 gap-2 rounded-2xl border border-foreground/10 bg-foreground/5 p-2">
                           {(['phone', 'messages', 'chrome', 'camera'] as const).map((appId) => {
                             const spec = APP_ICONS[appId]
                             const Icon = spec.icon
@@ -422,7 +422,7 @@ export function MobileControlPanel() {
                                 >
                                   <Icon className={cn('h-4 w-4', spec.fg)} />
                                 </span>
-                                <span className="text-[9.5px] capitalize text-zinc-300">{appId}</span>
+                                <span className="text-micro capitalize text-foreground/85">{appId}</span>
                               </button>
                             )
                           })}
@@ -433,7 +433,7 @@ export function MobileControlPanel() {
                     {/* ANDROID SETTINGS */}
                     {frame.currentApp === 'settings' && (
                       <div className="space-y-2 py-1">
-                        <div className="pb-1 text-base font-semibold text-white">Settings</div>
+                        <div className="pb-1 text-base font-semibold text-foreground">Settings</div>
                         {(
                           [
                             { key: 'wifi', label: 'Wi-Fi', sub: frame.quickSettings.wifi ? 'Connected' : 'Off', icon: Wifi },
@@ -451,19 +451,19 @@ export function MobileControlPanel() {
                               data-android-setting={key}
                               aria-pressed={on}
                               onClick={() => void runAction({ action: 'toggle_setting', setting: key })}
-                              className="flex w-full items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-left transition-colors hover:bg-white/[0.08]"
+                              className="flex w-full items-center justify-between rounded-xl border border-foreground/10 bg-foreground/4 px-3 py-2.5 text-left transition-colors hover:bg-foreground/8"
                             >
                               <div className="flex items-center gap-2.5">
-                                <Icon className={cn('h-4 w-4', on ? 'text-emerald-400' : 'text-zinc-500')} />
+                                <Icon className={cn('h-4 w-4', on ? 'text-success' : 'text-muted-foreground')} />
                                 <div>
-                                  <div className="text-xs font-medium text-zinc-100">{label}</div>
-                                  <div className="text-[10px] text-zinc-400">{sub}</div>
+                                  <div className="text-xs font-medium text-foreground">{label}</div>
+                                  <div className="text-micro text-muted-foreground">{sub}</div>
                                 </div>
                               </div>
                               <span
                                 className={cn(
                                   'flex h-5 w-9 items-center rounded-full p-0.5 transition-colors',
-                                  on ? 'justify-end bg-emerald-500' : 'justify-start bg-zinc-700'
+                                  on ? 'justify-end bg-success' : 'justify-start bg-secondary'
                                 )}
                               >
                                 <span className="h-4 w-4 rounded-full bg-white" />
@@ -478,7 +478,7 @@ export function MobileControlPanel() {
                     {frame.currentApp === 'messages' && (
                       <div className="flex flex-1 flex-col gap-2 py-1">
                         <div className="flex items-center justify-between">
-                          <span className="text-sm font-semibold text-white">Messages</span>
+                          <span className="text-sm font-semibold text-foreground">Messages</span>
                           <div className="flex gap-1">
                             {frame.threads.map((t) => (
                               <button
@@ -486,10 +486,10 @@ export function MobileControlPanel() {
                                 type="button"
                                 onClick={() => void runAction({ action: 'tap', target: t.contact })}
                                 className={cn(
-                                  'rounded-md border px-2 py-0.5 text-[10px] font-medium transition-colors',
+                                  'rounded-md border px-2 py-0.5 text-micro font-medium transition-colors',
                                   activeThread?.id === t.id
-                                    ? 'border-sky-500/50 bg-sky-500/20 text-sky-200'
-                                    : 'border-white/10 text-zinc-400 hover:text-zinc-200'
+                                    ? 'border-info/50 bg-info/20 text-info'
+                                    : 'border-foreground/10 text-muted-foreground hover:text-foreground'
                                 )}
                               >
                                 {t.contact.split(' ')[0]}
@@ -499,8 +499,8 @@ export function MobileControlPanel() {
                         </div>
 
                         {activeThread && (
-                          <div className="flex flex-1 flex-col justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-2.5">
-                            <div className="border-b border-white/10 pb-1.5 text-[11px] font-medium text-zinc-200">
+                          <div className="flex flex-1 flex-col justify-between gap-2 rounded-xl border border-foreground/10 bg-foreground/3 p-2.5">
+                            <div className="border-b border-foreground/10 pb-1.5 text-micro font-medium text-foreground">
                               {activeThread.contact}
                             </div>
                             <div className="nice-scroll flex-1 space-y-2 overflow-y-auto py-1">
@@ -508,17 +508,17 @@ export function MobileControlPanel() {
                                 <div
                                   key={idx}
                                   className={cn(
-                                    'max-w-[85%] rounded-xl px-2.5 py-1.5 text-[11px] leading-relaxed',
+                                    'max-w-[85%] rounded-xl px-2.5 py-1.5 text-micro leading-relaxed',
                                     m.from === 'me'
-                                      ? 'ml-auto bg-sky-500/25 text-sky-100'
-                                      : 'bg-zinc-800 text-zinc-200'
+                                      ? 'ml-auto bg-info/25 text-info'
+                                      : 'bg-secondary text-foreground'
                                   )}
                                 >
                                   {m.text}
                                 </div>
                               ))}
                             </div>
-                            <div className="text-[10px] text-zinc-500">
+                            <div className="text-micro text-muted-foreground">
                               Type below to reply as {frame.deviceName.split('·')[0].trim()}
                             </div>
                           </div>
@@ -529,11 +529,11 @@ export function MobileControlPanel() {
                     {/* ANDROID PHONE DIALER */}
                     {frame.currentApp === 'phone' && (
                       <div className="flex flex-1 flex-col justify-between py-1">
-                        <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-3 text-center">
-                          <div className="font-mono text-lg tracking-wider text-white">
+                        <div className="rounded-xl border border-foreground/10 bg-foreground/4 px-3 py-3 text-center">
+                          <div className="font-mono text-lg tracking-wider text-foreground">
                             {frame.dialerNumber || 'Dial number'}
                           </div>
-                          <div className="mt-0.5 text-[10.5px] text-emerald-400">
+                          <div className="mt-0.5 text-micro text-success">
                             {frame.callState === 'calling' ? 'Calling…' : 'Ready'}
                           </div>
                         </div>
@@ -544,7 +544,7 @@ export function MobileControlPanel() {
                               key={k}
                               type="button"
                               onClick={() => void runAction({ action: 'type', text: k })}
-                              className="flex h-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] font-mono text-sm font-medium text-white active:scale-95"
+                              className="flex h-10 items-center justify-center rounded-xl border border-foreground/10 bg-foreground/5 font-mono text-sm font-medium text-foreground active:scale-95"
                             >
                               {k}
                             </button>
@@ -555,10 +555,10 @@ export function MobileControlPanel() {
                           type="button"
                           onClick={() => void runAction({ action: 'tap', target: 'call' })}
                           className={cn(
-                            'mx-auto flex h-11 w-28 items-center justify-center gap-1.5 rounded-full text-xs font-semibold text-white transition-colors',
+                            'mx-auto flex h-11 w-28 items-center justify-center gap-1.5 rounded-full text-xs font-semibold text-status-foreground transition-colors',
                             frame.callState === 'calling'
-                              ? 'bg-red-500 hover:bg-red-600'
-                              : 'bg-emerald-500 hover:bg-emerald-600'
+                              ? 'bg-danger hover:bg-danger'
+                              : 'bg-success hover:bg-success'
                           )}
                         >
                           {frame.callState === 'calling' ? (
@@ -577,27 +577,27 @@ export function MobileControlPanel() {
                     {/* ANDROID CHROME MOBILE */}
                     {frame.currentApp === 'chrome' && (
                       <div className="flex flex-1 flex-col gap-2.5 py-1">
-                        <div className="flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-[11px] text-zinc-200">
-                          <Globe className="h-3.5 w-3.5 shrink-0 text-sky-400" />
+                        <div className="flex items-center gap-2 rounded-full border border-foreground/15 bg-foreground/6 px-3 py-1.5 text-micro text-foreground">
+                          <Globe className="h-3.5 w-3.5 shrink-0 text-info" />
                           <span className="truncate font-mono">{frame.url}</span>
                         </div>
-                        <div className="flex-1 rounded-xl border border-white/10 bg-white/[0.03] p-3">
-                          <div className="text-xs font-semibold text-white">{frame.chromeTitle}</div>
-                          <p className="mt-1.5 text-[11px] leading-relaxed text-zinc-400">
+                        <div className="flex-1 rounded-xl border border-foreground/10 bg-foreground/3 p-3">
+                          <div className="text-xs font-semibold text-foreground">{frame.chromeTitle}</div>
+                          <p className="mt-1.5 text-micro leading-relaxed text-muted-foreground">
                             {frame.chromeSnippet}
                           </p>
                           <div className="mt-3 flex flex-wrap gap-1.5">
                             <button
                               type="button"
                               onClick={() => void runAction({ action: 'open_url', url: 'https://news.ycombinator.com' })}
-                              className="rounded-md border border-white/10 bg-white/[0.05] px-2 py-1 text-[10.5px] text-zinc-200 hover:bg-white/10"
+                              className="rounded-md border border-foreground/10 bg-foreground/5 px-2 py-1 text-micro text-foreground hover:bg-foreground/10"
                             >
                               Hacker News
                             </button>
                             <button
                               type="button"
                               onClick={() => void runAction({ action: 'open_url', url: 'https://en.wikipedia.org' })}
-                              className="rounded-md border border-white/10 bg-white/[0.05] px-2 py-1 text-[10.5px] text-zinc-200 hover:bg-white/10"
+                              className="rounded-md border border-foreground/10 bg-foreground/5 px-2 py-1 text-micro text-foreground hover:bg-foreground/10"
                             >
                               Wikipedia
                             </button>
@@ -609,14 +609,14 @@ export function MobileControlPanel() {
                     {/* ANDROID NOTES */}
                     {frame.currentApp === 'notes' && (
                       <div className="space-y-2 py-1">
-                        <div className="text-sm font-semibold text-white">Notes</div>
+                        <div className="text-sm font-semibold text-foreground">Notes</div>
                         {frame.notes.map((n) => (
                           <div
                             key={n.id}
-                            className="rounded-xl border border-yellow-500/20 bg-yellow-500/8 p-2.5"
+                            className="rounded-xl border border-warning/20 bg-warning/8 p-2.5"
                           >
-                            <div className="text-xs font-medium text-yellow-100">{n.title}</div>
-                            <p className="mt-1 whitespace-pre-line text-[10.5px] leading-relaxed text-zinc-300">
+                            <div className="text-xs font-medium text-warning">{n.title}</div>
+                            <p className="mt-1 whitespace-pre-line text-micro leading-relaxed text-foreground/85">
                               {n.body}
                             </p>
                           </div>
@@ -629,8 +629,8 @@ export function MobileControlPanel() {
                       frame.currentApp === 'maps' ||
                       frame.currentApp === 'calendar') && (
                       <div className="my-auto flex flex-col items-center justify-center gap-2 py-8 text-center">
-                        <div className="text-sm font-semibold capitalize text-white">{frame.currentApp}</div>
-                        <p className="max-w-[210px] text-[11px] text-zinc-400">
+                        <div className="text-sm font-semibold capitalize text-foreground">{frame.currentApp}</div>
+                        <p className="max-w-[210px] text-micro text-muted-foreground">
                           Active Android viewport. Use Eva Autopilot or tap controls below to operate this app.
                         </p>
                       </div>
@@ -645,7 +645,7 @@ export function MobileControlPanel() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.18 }}
                     data-android-shade="1"
-                    className="absolute inset-0 z-10 flex flex-col gap-3 bg-zinc-950/95 p-3 backdrop-blur-md"
+                    className="absolute inset-0 z-10 flex flex-col gap-3 bg-nx-deep/95 p-3 backdrop-blur-md"
                   >
                     <div className="grid grid-cols-3 gap-1.5">
                       {(
@@ -664,10 +664,10 @@ export function MobileControlPanel() {
                             type="button"
                             onClick={() => void runAction({ action: 'toggle_setting', setting: key })}
                             className={cn(
-                              'flex flex-col items-center gap-1 rounded-xl border py-2 text-[10px] font-medium transition-colors',
+                              'flex flex-col items-center gap-1 rounded-xl border py-2 text-micro font-medium transition-colors',
                               on
-                                ? 'border-emerald-500/45 bg-emerald-500/20 text-emerald-200'
-                                : 'border-white/10 bg-white/[0.04] text-zinc-400'
+                                ? 'border-success/45 bg-success/20 text-success'
+                                : 'border-foreground/10 bg-foreground/4 text-muted-foreground'
                             )}
                           >
                             <Icon className="h-3.5 w-3.5" />
@@ -678,20 +678,20 @@ export function MobileControlPanel() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <div className="text-[10px] font-medium uppercase tracking-wider text-zinc-400">
+                      <div className="text-micro font-medium uppercase tracking-wider text-muted-foreground">
                         Notifications
                       </div>
                       {frame.notifications.map((n) => (
                         <div
                           key={n.id}
-                          className="rounded-xl border border-white/10 bg-white/[0.05] p-2.5 text-left"
+                          className="rounded-xl border border-foreground/10 bg-foreground/5 p-2.5 text-left"
                         >
-                          <div className="flex items-center justify-between text-[10px] text-zinc-400">
-                            <span className="font-medium text-zinc-200">{n.app}</span>
+                          <div className="flex items-center justify-between text-micro text-muted-foreground">
+                            <span className="font-medium text-foreground">{n.app}</span>
                             <span>{n.time}</span>
                           </div>
-                          <div className="mt-0.5 text-[11px] font-medium text-white">{n.title}</div>
-                          <div className="truncate text-[10.5px] text-zinc-400">{n.body}</div>
+                          <div className="mt-0.5 text-micro font-medium text-foreground">{n.title}</div>
+                          <div className="truncate text-micro text-muted-foreground">{n.body}</div>
                         </div>
                       ))}
                     </div>
@@ -699,7 +699,7 @@ export function MobileControlPanel() {
                     <button
                       type="button"
                       onClick={() => void runAction({ action: 'notifications', open: false })}
-                      className="mt-auto rounded-lg border border-white/10 bg-white/[0.06] py-1.5 text-[11px] font-medium text-zinc-200 hover:bg-white/10"
+                      className="mt-auto rounded-lg border border-foreground/10 bg-foreground/6 py-1.5 text-micro font-medium text-foreground hover:bg-foreground/10"
                     >
                       Close Shade
                     </button>
@@ -708,15 +708,15 @@ export function MobileControlPanel() {
 
                 {/* RECENTS APP SWITCHER OVERLAY */}
                 {frame.recentsOpen && (
-                  <div className="absolute inset-0 z-10 flex flex-col gap-2 bg-zinc-950/92 p-3 backdrop-blur-md">
-                    <div className="text-xs font-semibold text-white">Recent Apps</div>
+                  <div className="absolute inset-0 z-10 flex flex-col gap-2 bg-nx-deep/92 p-3 backdrop-blur-md">
+                    <div className="text-xs font-semibold text-foreground">Recent Apps</div>
                     <div className="grid grid-cols-2 gap-2">
                       {(['settings', 'messages', 'chrome', 'notes'] as const).map((appId) => (
                         <button
                           key={appId}
                           type="button"
                           onClick={() => void runAction({ action: 'open_app', app: appId })}
-                          className="rounded-xl border border-white/15 bg-white/[0.05] p-3 text-left text-xs font-medium capitalize text-zinc-200 hover:bg-white/10"
+                          className="rounded-xl border border-foreground/15 bg-foreground/5 p-3 text-left text-xs font-medium capitalize text-foreground hover:bg-foreground/10"
                         >
                           {appId}
                         </button>
@@ -733,7 +733,7 @@ export function MobileControlPanel() {
                     initial={{ scale: 0.4, opacity: 0.95 }}
                     animate={{ scale: 1.35, opacity: 0.25 }}
                     transition={{ duration: 0.45 }}
-                    className="pointer-events-none absolute z-30 h-7 w-7 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-emerald-400 bg-emerald-400/25"
+                    className="pointer-events-none absolute z-30 h-7 w-7 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-success bg-success/25"
                     style={{
                       left: `${(frame.touchX / Math.max(1, frame.width)) * 100}%`,
                       top: `${(frame.touchY / Math.max(1, frame.height)) * 100}%`,
@@ -753,7 +753,7 @@ export function MobileControlPanel() {
                       y1={frame.swipeVector.fromY}
                       x2={frame.swipeVector.toX}
                       y2={frame.swipeVector.toY}
-                      stroke="#34d399"
+                      stroke="hsl(var(--nx-green))"
                       strokeWidth="22"
                       strokeLinecap="round"
                       strokeDasharray="36 24"
@@ -764,13 +764,13 @@ export function MobileControlPanel() {
               </div>
 
               {/* Android Bottom Navigation Bar */}
-              <div className="relative z-20 flex h-10 shrink-0 items-center justify-around border-t border-white/10 bg-zinc-950/95 px-4">
+              <div className="relative z-20 flex h-10 shrink-0 items-center justify-around border-t border-foreground/10 bg-nx-deep/95 px-4">
                 <button
                   type="button"
                   disabled={busy}
                   onClick={() => void runAction({ action: 'press_key', key: 'back' })}
                   aria-label="Android Back"
-                  className="flex h-8 w-10 items-center justify-center rounded-md text-zinc-400 hover:bg-white/10 hover:text-white"
+                  className="flex h-8 w-10 items-center justify-center rounded-md text-muted-foreground hover:bg-foreground/10 hover:text-foreground"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -779,7 +779,7 @@ export function MobileControlPanel() {
                   disabled={busy}
                   onClick={() => void runAction({ action: 'press_key', key: 'home' })}
                   aria-label="Android Home"
-                  className="flex h-8 w-10 items-center justify-center rounded-md text-zinc-400 hover:bg-white/10 hover:text-white"
+                  className="flex h-8 w-10 items-center justify-center rounded-md text-muted-foreground hover:bg-foreground/10 hover:text-foreground"
                 >
                   <Circle className="h-3.5 w-3.5" />
                 </button>
@@ -788,7 +788,7 @@ export function MobileControlPanel() {
                   disabled={busy}
                   onClick={() => void runAction({ action: 'press_key', key: 'recents' })}
                   aria-label="Android Recents"
-                  className="flex h-8 w-10 items-center justify-center rounded-md text-zinc-400 hover:bg-white/10 hover:text-white"
+                  className="flex h-8 w-10 items-center justify-center rounded-md text-muted-foreground hover:bg-foreground/10 hover:text-foreground"
                 >
                   <Square className="h-3 w-3" />
                 </button>
@@ -796,7 +796,7 @@ export function MobileControlPanel() {
             </div>
 
             {/* Hardware Gesture & Status Strip */}
-            <div className="flex w-full items-center justify-between gap-2 text-[11px] text-muted-foreground">
+            <div className="flex w-full items-center justify-between gap-2 text-micro text-muted-foreground">
               <span className="truncate font-mono" data-mobile-last-action="1">
                 {statusNote || frame.lastAction}
               </span>
@@ -806,7 +806,7 @@ export function MobileControlPanel() {
                   disabled={busy}
                   onClick={() => void runAction({ action: 'notifications' })}
                   aria-label="Toggle notification shade"
-                  className="inline-flex h-7 items-center gap-1 rounded border border-border bg-card px-2 font-mono text-[10px] hover:bg-muted"
+                  className="inline-flex h-7 items-center gap-1 rounded border border-border bg-card px-2 font-mono text-micro hover:bg-muted"
                 >
                   <Bell className="h-3 w-3" />
                 </button>
@@ -815,7 +815,7 @@ export function MobileControlPanel() {
                   disabled={busy}
                   onClick={() => void runAction({ action: 'swipe', direction: 'up' })}
                   aria-label="Swipe up on phone"
-                  className="inline-flex h-7 items-center gap-1 rounded border border-border bg-card px-2 font-mono text-[10px] hover:bg-muted"
+                  className="inline-flex h-7 items-center gap-1 rounded border border-border bg-card px-2 font-mono text-micro hover:bg-muted"
                 >
                   <ArrowUp className="h-3 w-3" />
                 </button>
@@ -824,7 +824,7 @@ export function MobileControlPanel() {
                   disabled={busy}
                   onClick={() => void runAction({ action: 'swipe', direction: 'down' })}
                   aria-label="Swipe down on phone"
-                  className="inline-flex h-7 items-center gap-1 rounded border border-border bg-card px-2 font-mono text-[10px] hover:bg-muted"
+                  className="inline-flex h-7 items-center gap-1 rounded border border-border bg-card px-2 font-mono text-micro hover:bg-muted"
                 >
                   <ArrowDown className="h-3 w-3" />
                 </button>
@@ -845,7 +845,7 @@ export function MobileControlPanel() {
           onChange={(e) => setTypeInput(e.target.value)}
           placeholder="Type into active Android app (SMS, URL, note, dial)…"
           aria-label="Type text into active mobile app"
-          className="h-8 min-w-0 flex-1 rounded-md border border-border bg-background px-2.5 text-xs text-foreground outline-none focus:border-emerald-500/60"
+          className="h-8 min-w-0 flex-1 rounded-md border border-border bg-background px-2.5 text-xs text-foreground outline-none focus:border-success/60"
         />
         <button
           type="submit"

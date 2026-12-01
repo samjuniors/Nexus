@@ -62,14 +62,14 @@ export class ViewErrorBoundary extends Component<ViewErrorBoundaryProps, ViewErr
         <div className="grid-bg flex h-full min-h-0 flex-1 items-center justify-center p-6">
           <div
             role="alert"
-            className="w-full max-w-md rounded-xl border border-red-400/25 bg-card p-6"
+            className="w-full max-w-md rounded-xl border border-danger/25 bg-card p-6"
           >
             <div className="flex items-start gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-red-400/30 bg-red-400/10 text-red-400">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-danger/30 bg-danger/10 text-danger">
                 <AlertTriangle className="h-4.5 w-4.5" />
               </div>
               <div className="min-w-0 flex-1">
-                <div className="terminal-label text-[9px] text-red-400/90">module isolated</div>
+                <div className="terminal-label text-micro text-danger">module isolated</div>
                 <h2 className="mt-1 text-sm font-semibold text-foreground">
                   {this.props.viewName} failed to render
                 </h2>
@@ -79,7 +79,7 @@ export class ViewErrorBoundary extends Component<ViewErrorBoundaryProps, ViewErr
               </div>
             </div>
 
-            <div className="mt-4 rounded-lg border border-border bg-muted/40 px-3 py-2 font-mono text-[11px] leading-relaxed text-red-600 dark:text-red-300 break-words">
+            <div className="mt-4 rounded-lg border border-border bg-muted/40 px-3 py-2 font-mono text-micro leading-relaxed text-danger break-words">
               {message}
             </div>
 

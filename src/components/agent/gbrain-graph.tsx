@@ -93,13 +93,13 @@ const MISSION_STATUS_KEYS: MissionTaskStatus[] = ['done', 'running', 'failed', '
 function MissionRailStatusIcon({ status }: { status: MissionTaskStatus }) {
   switch (status) {
     case 'done':
-      return <CheckCircle2 className="h-3 w-3 shrink-0 text-emerald-500" />
+      return <CheckCircle2 className="h-3 w-3 shrink-0 text-success" />
     case 'running':
-      return <Loader2 className="h-3 w-3 shrink-0 motion-safe:animate-spin text-sky-500" />
+      return <Loader2 className="h-3 w-3 shrink-0 motion-safe:animate-spin text-info" />
     case 'failed':
-      return <XCircle className="h-3 w-3 shrink-0 text-red-500" />
+      return <XCircle className="h-3 w-3 shrink-0 text-danger" />
     case 'blocked':
-      return <Lock className="h-3 w-3 shrink-0 text-amber-500" />
+      return <Lock className="h-3 w-3 shrink-0 text-warning" />
     case 'pending':
       return <Circle className="h-3 w-3 shrink-0 text-muted-foreground" />
   }
@@ -926,13 +926,13 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
           >
             <PanelLeft className="h-3.5 w-3.5" />
           </button>
-          <Network className="h-4 w-4 text-sky-500" />
+          <Network className="h-4 w-4 text-info" />
           <h2 className="text-sm font-semibold tracking-tight whitespace-nowrap">GBrain Knowledge Graph</h2>
         </div>
 
         {/* Clean tabular stats */}
         {graph && (
-          <div className="hidden items-center gap-1.5 font-mono text-[11px] tabular-nums text-muted-foreground 2xl:flex">
+          <div className="hidden items-center gap-1.5 font-mono text-micro tabular-nums text-muted-foreground 2xl:flex">
             <span>
               {visibleNodes.length}/{graph.stats.nodes} nodes
             </span>
@@ -949,11 +949,11 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
               </>
             )}
             <span>·</span>
-            <span className="text-emerald-600 dark:text-emerald-400">
+            <span className="text-success ">
               {graph.stats.extracted} extracted
             </span>
             <span>·</span>
-            <span className="text-violet-600 dark:text-violet-400">
+            <span className="text-eva ">
               {graph.stats.inferred} inferred
             </span>
           </div>
@@ -975,7 +975,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                 onClick={() => setLayoutMode(id)}
                 aria-pressed={active}
                 className={cn(
-                  'inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[11px] font-medium whitespace-nowrap transition-colors',
+                  'inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-micro font-medium whitespace-nowrap transition-colors',
                   active
                     ? 'bg-foreground text-background'
                     : 'text-muted-foreground hover:text-foreground'
@@ -995,7 +995,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
             data-gbrain-open-packs="1"
             className={cn(
               'h-8 gap-1.5 text-xs',
-              activePackNames.length > 0 && 'border-sky-500/40 text-sky-600 dark:text-sky-400'
+              activePackNames.length > 0 && 'border-info/40 text-info'
             )}
             onClick={() => {
               if (rightPanel === 'packs') setRightPanel('inspector')
@@ -1025,10 +1025,10 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
               }
             }}
           >
-            <ShieldAlert className="h-3.5 w-3.5 text-amber-500" />
+            <ShieldAlert className="h-3.5 w-3.5 text-warning" />
             <span>Truth Audit</span>
             {auditReport && auditReport.counts.total > 0 && (
-              <span className="font-mono text-[10px] tabular-nums text-amber-600 dark:text-amber-400">
+              <span className="font-mono text-micro tabular-nums text-warning ">
                 {auditReport.counts.total}
               </span>
             )}
@@ -1121,7 +1121,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
               onClick={() => setOriginFilter(id)}
               aria-pressed={originFilter === id}
               className={cn(
-                'rounded-md px-2 py-1 text-[11px] font-medium whitespace-nowrap transition-colors',
+                'rounded-md px-2 py-1 text-micro font-medium whitespace-nowrap transition-colors',
                 originFilter === id
                   ? 'bg-muted text-foreground'
                   : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'
@@ -1149,7 +1149,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
               onClick={() => setEdgeFilter(id)}
               aria-pressed={edgeFilter === id}
               className={cn(
-                'rounded-md px-2 py-1 font-mono text-[10.5px] whitespace-nowrap transition-colors',
+                'rounded-md px-2 py-1 font-mono text-micro whitespace-nowrap transition-colors',
                 edgeFilter === id
                   ? 'bg-muted text-foreground'
                   : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'
@@ -1180,22 +1180,22 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
               : 'No active mission yet — run a task with Eva'
           }
           className={cn(
-            'inline-flex shrink-0 items-center gap-1.5 rounded-md border px-2 py-1 text-[11px] font-medium whitespace-nowrap transition-colors',
+            'inline-flex shrink-0 items-center gap-1.5 rounded-md border px-2 py-1 text-micro font-medium whitespace-nowrap transition-colors',
             showMissionOnCanvas
-              ? 'border-sky-500/40 bg-sky-500/10 text-sky-600 dark:text-sky-400'
+              ? 'border-info/40 bg-info/10 text-info'
               : 'border-border text-muted-foreground hover:bg-muted/60 hover:text-foreground'
           )}
         >
           <Target className="h-3 w-3 shrink-0" />
           <span>Mission Path</span>
-          <span className="font-mono text-[10px] tabular-nums opacity-80">
+          <span className="font-mono text-micro tabular-nums">
             {missionGraph.hasMission ? `${missionGraph.completed}/${missionGraph.total}` : 'Idle'}
           </span>
         </button>
 
         {/* Zoom & Fit Controls */}
         <div className="ml-auto flex items-center gap-1">
-          <span className="mr-1 font-mono text-[10.5px] tabular-nums text-muted-foreground">
+          <span className="mr-1 font-mono text-micro tabular-nums text-muted-foreground">
             {Math.round(view.scale * 100)}%
           </span>
           <button
@@ -1221,7 +1221,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
             onClick={fitToView}
             aria-label="Fit graph to view"
             title="Fit graph (0)"
-            className="inline-flex h-7 items-center gap-1 rounded-md border border-border px-2 text-[11px] text-muted-foreground hover:bg-muted hover:text-foreground"
+            className="inline-flex h-7 items-center gap-1 rounded-md border border-border px-2 text-micro text-muted-foreground hover:bg-muted hover:text-foreground"
           >
             <Scan className="h-3 w-3" />
             <span>Fit</span>
@@ -1235,7 +1235,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
               }}
               aria-label="Reset dragged positions"
               title="Reset layout positions"
-              className="inline-flex h-7 items-center gap-1 rounded-md border border-border px-2 text-[11px] text-muted-foreground hover:bg-muted hover:text-foreground"
+              className="inline-flex h-7 items-center gap-1 rounded-md border border-border px-2 text-micro text-muted-foreground hover:bg-muted hover:text-foreground"
             >
               <RotateCcw className="h-3 w-3" />
               <span>Reset</span>
@@ -1250,8 +1250,8 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
           className={cn(
             'flex shrink-0 items-center justify-between border-b px-4 py-1.5 text-xs',
             message.kind === 'ok'
-              ? 'border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
-              : 'border-amber-500/25 bg-amber-500/10 text-amber-700 dark:text-amber-300'
+              ? 'border-success/25 bg-success/10 text-success'
+              : 'border-warning/25 bg-warning/10 text-warning'
           )}
         >
           <span>{message.text}</span>
@@ -1278,15 +1278,15 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
             {/* Active Mission Sub-Goal Navigator */}
             <div data-gbrain-mission-rail="1" className="border-b border-border/70 px-3 py-2.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="flex items-center gap-1.5 text-[11px] font-semibold text-foreground">
-                  <Target className="h-3.5 w-3.5 text-sky-500" />
+                <span className="flex items-center gap-1.5 text-micro font-semibold text-foreground">
+                  <Target className="h-3.5 w-3.5 text-info" />
                   <span>Active Mission</span>
                 </span>
                 {missionGraph.hasMission && (
                   <button
                     type="button"
                     onClick={() => setLayoutMode(layoutMode === 'mission' ? 'clustered' : 'mission')}
-                    className="font-mono text-[10px] text-sky-600 hover:underline dark:text-sky-400"
+                    className="font-mono text-micro text-info hover:underline "
                   >
                     {layoutMode === 'mission' ? 'All Graph' : 'Focus'}
                   </button>
@@ -1294,13 +1294,13 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
               </div>
 
               {!missionGraph.hasMission ? (
-                <p className="mt-1.5 text-[10.5px] leading-relaxed text-muted-foreground">
+                <p className="mt-1.5 text-micro leading-relaxed text-muted-foreground">
                   No active mission yet — run a task with Eva to trace live sub-goals here.
                 </p>
               ) : (
                 <div className="mt-2 space-y-2">
                   <div>
-                    <div className="flex items-center justify-between gap-1.5 text-[10.5px]">
+                    <div className="flex items-center justify-between gap-1.5 text-micro">
                       <span
                         className={cn(
                           'font-medium',
@@ -1338,17 +1338,17 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                           focusNode(mn.id)
                         }}
                         className={cn(
-                          'flex w-full items-center justify-between gap-1.5 rounded-md border px-2 py-1 text-left text-[11px] transition-colors',
+                          'flex w-full items-center justify-between gap-1.5 rounded-md border px-2 py-1 text-left text-micro transition-colors',
                           selected === mn.id
-                            ? 'border-sky-500/35 bg-sky-500/12 font-medium text-sky-600 dark:text-sky-400'
+                            ? 'border-info/35 bg-info/12 font-medium text-info'
                             : isRunningNode
-                              ? 'border-sky-500/30 bg-sky-500/8 font-medium text-foreground'
+                              ? 'border-info/30 bg-info/8 font-medium text-foreground'
                               : 'border-transparent text-muted-foreground hover:bg-muted/50 hover:text-foreground'
                         )}
                       >
                         <span className="flex min-w-0 items-center gap-1.5">
                           {mn.nodeKind === 'mission_root' ? (
-                            <Target className="h-3 w-3 shrink-0 text-sky-500" />
+                            <Target className="h-3 w-3 shrink-0 text-info" />
                           ) : (
                             <MissionRailStatusIcon status={mn.status} />
                           )}
@@ -1360,7 +1360,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                         </span>
                         <span
                           className={cn(
-                            'shrink-0 font-mono text-[9.5px]',
+                            'shrink-0 font-mono text-micro',
                             MISSION_STATUS_META[mn.status].textClass
                           )}
                         >
@@ -1375,8 +1375,8 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
             </div>
 
             <div className="border-b border-border/60 px-3.5 py-2.5">
-              <div className="text-[11px] font-semibold text-foreground">Categories</div>
-              <p className="mt-0.5 text-[10.5px] text-muted-foreground">
+              <div className="text-micro font-semibold text-foreground">Categories</div>
+              <p className="mt-0.5 text-micro text-muted-foreground">
                 Filter clusters or jump straight to a node
               </p>
             </div>
@@ -1395,7 +1395,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                 )}
               >
                 <span>All Categories</span>
-                <span className="font-mono text-[10.5px] tabular-nums">{categorizedNodes.length}</span>
+                <span className="font-mono text-micro tabular-nums">{categorizedNodes.length}</span>
               </button>
 
               {directoryGroups.map(({ meta, items }) => {
@@ -1441,7 +1441,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                             {meta.label}
                           </span>
                         </span>
-                        <span className="font-mono text-[10.5px] tabular-nums opacity-80">
+                        <span className="font-mono text-micro tabular-nums">
                           {items.length}
                         </span>
                       </button>
@@ -1463,14 +1463,14 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                               focusNode(item.id)
                             }}
                             className={cn(
-                              'flex w-full items-center justify-between gap-2 rounded-md px-2 py-1 text-left text-[11px] transition-colors',
+                              'flex w-full items-center justify-between gap-2 rounded-md px-2 py-1 text-left text-micro transition-colors',
                               selected === item.id
-                                ? 'bg-sky-500/12 font-medium text-sky-600 dark:text-sky-400'
+                                ? 'bg-info/12 font-medium text-info'
                                 : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
                             )}
                           >
                             <span className="truncate">{item.name}</span>
-                            <span className="shrink-0 font-mono text-[9.5px] tabular-nums opacity-70">
+                            <span className="shrink-0 font-mono text-micro tabular-nums opacity-70">
                               {item.degree}
                             </span>
                           </button>
@@ -1538,7 +1538,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                 autoFocus
               />
               <div>
-                <label className="mb-1 block text-[10.5px] text-muted-foreground">Category</label>
+                <label className="mb-1 block text-micro text-muted-foreground">Category</label>
                 <div className="grid grid-cols-2 gap-1">
                   {GBRAIN_CATEGORIES.map((cat) => (
                     <button
@@ -1546,7 +1546,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                       type="button"
                       onClick={() => setNewCategory(cat.id)}
                       className={cn(
-                        'flex items-center gap-1.5 rounded-md border px-2 py-1 text-left text-[11px] transition-colors',
+                        'flex items-center gap-1.5 rounded-md border px-2 py-1 text-left text-micro transition-colors',
                         newCategory === cat.id
                           ? 'border-foreground/30 bg-muted font-medium text-foreground'
                           : 'border-border text-muted-foreground hover:bg-muted/50'
@@ -1584,9 +1584,9 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
             </div>
           ) : layoutMode === 'mission' && !missionGraph.hasMission ? (
             <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 text-center">
-              <Target className="h-7 w-7 text-muted-foreground/50" />
+              <Target className="h-7 w-7 text-muted-foreground" />
               <p className="text-xs font-medium text-foreground">No active mission path yet</p>
-              <p className="max-w-sm text-[11.5px] leading-relaxed text-muted-foreground">
+              <p className="max-w-sm text-xs leading-relaxed text-muted-foreground">
                 Run an agentic task with Eva to visualize the live mission path, dynamic sub-goal statuses, and task dependencies here.
               </p>
               <Button
@@ -1600,7 +1600,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
             </div>
           ) : canvasLaidNodes.length === 0 && laidMissionNodes.length === 0 ? (
             <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 text-center">
-              <Network className="h-7 w-7 text-muted-foreground/50" />
+              <Network className="h-7 w-7 text-muted-foreground" />
               <p className="text-xs font-medium text-foreground">
                 {graph && graph.nodes.length > 0
                   ? 'No entities match the current category or filter'
@@ -1674,7 +1674,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                   markerHeight="6.5"
                   orient="auto-start-reverse"
                 >
-                  <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#38bdf8" />
+                  <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="hsl(var(--nx-accent))" />
                 </marker>
                 {MISSION_STATUS_KEYS.map((st) => (
                   <marker
@@ -1751,9 +1751,9 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                       width={bridgedZone.width}
                       height={bridgedZone.height}
                       rx={14}
-                      fill="#94a3b8"
+                      fill="var(--muted-foreground)"
                       fillOpacity={0.035}
-                      stroke="#94a3b8"
+                      stroke="var(--muted-foreground)"
                       strokeOpacity={0.26}
                       strokeWidth={1.2 / Math.sqrt(Math.max(0.4, view.scale))}
                       strokeDasharray="6 4"
@@ -1788,8 +1788,8 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                       cluster.category && GBRAIN_CATEGORY_MAP[cluster.category]
                         ? GBRAIN_CATEGORY_MAP[cluster.category].accent
                         : cluster.key === 'core'
-                          ? '#38bdf8'
-                          : '#94a3b8'
+                          ? 'hsl(var(--nx-accent))'
+                          : 'var(--muted-foreground)'
                     if (
                       cluster.x !== undefined &&
                       cluster.y !== undefined &&
@@ -1881,10 +1881,10 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                   const dimmed = activeFocusId !== null && !isHighlighted
 
                   const stroke = isHighlighted
-                    ? '#38bdf8'
+                    ? 'hsl(var(--nx-accent))'
                     : e.kind === 'INFERRED'
-                      ? '#a78bfa'
-                      : '#64748b'
+                      ? 'hsl(var(--nx-violet))'
+                      : 'var(--muted-foreground)'
 
                   const dx = b.x - a.x
                   const dy = b.y - a.y
@@ -1925,7 +1925,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                             height={17}
                             rx={4}
                             fill="var(--background)"
-                            stroke="#38bdf8"
+                            stroke="hsl(var(--nx-accent))"
                             strokeOpacity={0.45}
                             strokeWidth={0.9}
                           />
@@ -1963,7 +1963,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                       const ex = dst.x
                       const ey = dst.y - HALF_H
                       const midY = (sy + ey) / 2
-                      const stroke = isHighlighted || isFlowing ? '#38bdf8' : MISSION_STATUS_META[me.status].accent
+                      const stroke = isHighlighted || isFlowing ? 'hsl(var(--nx-accent))' : MISSION_STATUS_META[me.status].accent
                       const dPath = `M ${sx} ${sy} C ${sx} ${midY}, ${ex} ${midY}, ${ex} ${ey}`
 
                       return (
@@ -1989,7 +1989,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                             <path
                               d={dPath}
                               fill="none"
-                              stroke="#38bdf8"
+                              stroke="hsl(var(--nx-accent))"
                               strokeOpacity={0.92}
                               strokeWidth={2}
                               strokeDasharray="7 5"
@@ -2021,7 +2021,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                       const ex = dst.x - dst.width / 2 - 2
                       const ey = dst.y
                       const dx = Math.max(36, Math.abs(ex - sx) * 0.45)
-                      const stroke = isFlowing ? '#38bdf8' : MISSION_STATUS_META[me.status].accent
+                      const stroke = isFlowing ? 'hsl(var(--nx-accent))' : MISSION_STATUS_META[me.status].accent
                       const mx = (sx + ex) / 2
                       const my = (sy + ey) / 2
                       const dPath = `M ${sx} ${sy} C ${sx + dx} ${sy}, ${ex - dx} ${ey}, ${ex} ${ey}`
@@ -2050,7 +2050,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                             <path
                               d={dPath}
                               fill="none"
-                              stroke="#38bdf8"
+                              stroke="hsl(var(--nx-accent))"
                               strokeOpacity={0.95}
                               strokeWidth={2.2}
                               strokeDasharray="7 5"
@@ -2100,10 +2100,10 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                   const inActivePack = activePackSet.has(l.node.id)
                   const traceColor =
                     traceOp === 'write'
-                      ? '#10b981'
+                      ? 'hsl(var(--nx-green))'
                       : traceOp === 'reason'
-                        ? '#a78bfa'
-                        : '#38bdf8'
+                        ? 'hsl(var(--nx-violet))'
+                        : 'hsl(var(--nx-accent))'
 
                   return (
                     <g
@@ -2144,7 +2144,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                             height={CARD_H + 4}
                             rx={11}
                             fill="none"
-                            stroke="#38bdf8"
+                            stroke="hsl(var(--nx-accent))"
                             strokeWidth={2}
                             className="gbrain-exec-pulse-outer"
                           />
@@ -2155,7 +2155,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                             height={CARD_H + 4}
                             rx={11}
                             fill="none"
-                            stroke="#38bdf8"
+                            stroke="hsl(var(--nx-accent))"
                             strokeWidth={1.5}
                             className="gbrain-exec-pulse-inner"
                           />
@@ -2165,9 +2165,9 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                             width={CARD_W + 7}
                             height={CARD_H + 7}
                             rx={12}
-                            fill="#38bdf8"
+                            fill="hsl(var(--nx-accent))"
                             fillOpacity={0.07}
-                            stroke="#38bdf8"
+                            stroke="hsl(var(--nx-accent))"
                             strokeWidth={1.4}
                             className="gbrain-exec-breathe"
                           />
@@ -2203,7 +2203,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                               textAnchor="middle"
                               fontSize={8.5}
                               fontWeight={600}
-                              fill="#09090b"
+                              fill="var(--background)"
                               className="font-mono"
                             >
                               {traceOp}
@@ -2221,7 +2221,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                           height={CARD_H + 8}
                           rx={12}
                           fill="none"
-                          stroke={isSelected ? '#38bdf8' : cat.accent}
+                          stroke={isSelected ? 'hsl(var(--nx-accent))' : cat.accent}
                           strokeWidth={isSelected ? 2 : 1.4}
                           strokeOpacity={0.85}
                         />
@@ -2237,9 +2237,9 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                         fill="var(--card)"
                         stroke={
                           isSelected || isProcessing
-                            ? '#38bdf8'
+                            ? 'hsl(var(--nx-accent))'
                             : inActivePack
-                              ? '#38bdf8'
+                              ? 'hsl(var(--nx-accent))'
                               : 'var(--border)'
                         }
                         strokeWidth={isSelected || isProcessing || inActivePack ? 1.6 : 1}
@@ -2252,7 +2252,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                         width={CARD_W - 20}
                         height={2.5}
                         rx={1.25}
-                        fill={isProcessing ? '#38bdf8' : cat.accent}
+                        fill={isProcessing ? 'hsl(var(--nx-accent))' : cat.accent}
                         opacity={isSelected || isHovered || inActivePack || isProcessing ? 1 : 0.85}
                       />
 
@@ -2284,7 +2284,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                           cx={HALF_W - 12}
                           cy={-6}
                           r={3}
-                          fill="#38bdf8"
+                          fill="hsl(var(--nx-accent))"
                         />
                       )}
 
@@ -2293,7 +2293,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                         x={-HALF_W + 14}
                         y={14}
                         fontSize={9.5}
-                        fill={isProcessing ? '#38bdf8' : 'var(--muted-foreground)'}
+                        fill={isProcessing ? 'hsl(var(--nx-accent))' : 'var(--muted-foreground)'}
                         className="pointer-events-none select-none font-mono"
                       >
                         {isProcessing
@@ -2412,7 +2412,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                             height={l.height + 8}
                             rx={13}
                             fill="none"
-                            stroke={isSelected ? '#38bdf8' : statusMeta.accent}
+                            stroke={isSelected ? 'hsl(var(--nx-accent))' : statusMeta.accent}
                             strokeWidth={isSelected ? 2 : 1.4}
                             strokeOpacity={0.9}
                           />
@@ -2428,7 +2428,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                           fill="var(--card)"
                           stroke={
                             isSelected
-                              ? '#38bdf8'
+                              ? 'hsl(var(--nx-accent))'
                               : l.node.status === 'failed' || l.node.status === 'running'
                                 ? statusMeta.accent
                                 : 'var(--border)'
@@ -2507,7 +2507,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
           )}
 
           {/* Minimal bottom-left spatial hint */}
-          <div className="pointer-events-none absolute bottom-3 left-3 hidden items-center gap-2 rounded-md border border-border/70 bg-background/85 px-2.5 py-1 text-[10.5px] text-muted-foreground backdrop-blur sm:flex">
+          <div className="pointer-events-none absolute bottom-3 left-3 hidden items-center gap-2 rounded-md border border-border/70 bg-background/85 px-2.5 py-1 text-micro text-muted-foreground backdrop-blur sm:flex">
             <span>Scroll to zoom</span>
             <span>·</span>
             <span>Drag canvas to pan</span>
@@ -2519,10 +2519,10 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
           {latestTrace && (
             <div
               data-gbrain-live-trace="1"
-              className="absolute right-3 bottom-3 z-10 flex max-w-md items-center gap-2 rounded-lg border border-border bg-card/95 px-3 py-1.5 text-[11px] shadow-md backdrop-blur"
+              className="absolute right-3 bottom-3 z-10 flex max-w-md items-center gap-2 rounded-lg border border-border bg-card/95 px-3 py-1.5 text-micro shadow-md backdrop-blur"
             >
-              <Activity className="h-3.5 w-3.5 shrink-0 text-sky-500" />
-              <span className="shrink-0 font-mono text-[10px] font-semibold uppercase text-sky-600 dark:text-sky-400">
+              <Activity className="h-3.5 w-3.5 shrink-0 text-info" />
+              <span className="shrink-0 font-mono text-micro font-semibold uppercase text-info ">
                 {latestTrace.operation}
               </span>
               <span className="min-w-0 truncate text-foreground">
@@ -2532,7 +2532,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                 <button
                   type="button"
                   onClick={() => focusNode(latestTrace.nodeIds[0])}
-                  className="shrink-0 font-mono text-[10px] text-sky-600 hover:underline dark:text-sky-400"
+                  className="shrink-0 font-mono text-micro text-info hover:underline "
                 >
                   Focus
                 </button>
@@ -2544,7 +2544,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                   openReasoningForChain()
                 }}
                 title="Open Eva Reasoning Chain"
-                className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] text-muted-foreground hover:text-foreground"
+                className="inline-flex shrink-0 items-center gap-1 font-mono text-micro text-muted-foreground hover:text-foreground"
               >
                 <GitBranch className="h-3 w-3" />
                 <span>Chain</span>
@@ -2578,14 +2578,14 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
         >
           {!selected ? (
             <div className="flex flex-1 flex-col items-center justify-center px-6 py-8 text-center">
-              <MousePointerClick className="h-5 w-5 text-muted-foreground/60" />
+              <MousePointerClick className="h-5 w-5 text-muted-foreground" />
               <p className="mt-2.5 text-xs font-medium text-foreground">Select any node or task</p>
-              <p className="mt-1 text-[11.5px] leading-relaxed text-muted-foreground">
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                 Inspect Agentic Task status and dependencies, or explore GBrain entity memories and links.
               </p>
               {missionGraph.hasMission && (
                 <div className="mt-5 w-full space-y-1 text-left">
-                  <div className="font-mono text-[10px] tracking-wide text-muted-foreground">
+                  <div className="font-mono text-micro tracking-wide text-muted-foreground">
                     Active mission sub-goals
                   </div>
                   {missionGraph.nodes.slice(0, 5).map((mn) => (
@@ -2600,7 +2600,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                     >
                       <span className="flex min-w-0 items-center gap-2">
                         {mn.nodeKind === 'mission_root' ? (
-                          <Target className="h-3 w-3 shrink-0 text-sky-500" />
+                          <Target className="h-3 w-3 shrink-0 text-info" />
                         ) : (
                           <MissionRailStatusIcon status={mn.status} />
                         )}
@@ -2610,7 +2610,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                       </span>
                       <span
                         className={cn(
-                          'ml-2 shrink-0 font-mono text-[10px]',
+                          'ml-2 shrink-0 font-mono text-micro',
                           MISSION_STATUS_META[mn.status].textClass
                         )}
                       >
@@ -2622,7 +2622,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
               )}
               {canvasLaidNodes.length > 0 && (
                 <div className="mt-5 w-full space-y-1 text-left">
-                  <div className="font-mono text-[10px] tracking-wide text-muted-foreground">
+                  <div className="font-mono text-micro tracking-wide text-muted-foreground">
                     Top connected hubs
                   </div>
                   {canvasLaidNodes
@@ -2645,7 +2645,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                             />
                             <span className="truncate">{l.node.name}</span>
                           </span>
-                          <span className="ml-2 shrink-0 font-mono text-[10px] tabular-nums">
+                          <span className="ml-2 shrink-0 font-mono text-micro tabular-nums">
                             {l.node.degree} links
                           </span>
                         </button>
@@ -2687,11 +2687,11 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                     />
                     <h3 className="truncate text-sm font-semibold">{detail.entity.name}</h3>
                   </div>
-                  <div className="mt-1 flex items-center gap-1.5 font-mono text-[10.5px] text-muted-foreground">
+                  <div className="mt-1 flex items-center gap-1.5 font-mono text-micro text-muted-foreground">
                     {detail.entity.origin === 'manual' ? (
-                      <User className="h-3 w-3 text-sky-500" />
+                      <User className="h-3 w-3 text-info" />
                     ) : (
-                      <Bot className="h-3 w-3 text-emerald-500" />
+                      <Bot className="h-3 w-3 text-success" />
                     )}
                     <span>{GBRAIN_CATEGORY_MAP[activeCategory].label}</span>
                     <span>·</span>
@@ -2724,7 +2724,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
 
               {/* Category Reassignment */}
               <div>
-                <div className="mb-1.5 text-[11px] font-medium text-muted-foreground">Category</div>
+                <div className="mb-1.5 text-micro font-medium text-muted-foreground">Category</div>
                 <div className="grid grid-cols-2 gap-1">
                   {GBRAIN_CATEGORIES.map((cat) => (
                     <button
@@ -2743,7 +2743,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                         })
                       }}
                       className={cn(
-                        'flex items-center gap-1.5 rounded-md border px-2 py-1 text-left text-[11px] transition-colors',
+                        'flex items-center gap-1.5 rounded-md border px-2 py-1 text-left text-micro transition-colors',
                         activeCategory === cat.id
                           ? 'border-foreground/30 bg-muted font-medium text-foreground'
                           : 'border-border/70 text-muted-foreground hover:bg-muted/50 hover:text-foreground'
@@ -2761,15 +2761,15 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
 
               {/* Aliases */}
               <div>
-                <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
+                <div className="mb-1.5 flex items-center gap-1.5 text-micro font-medium text-muted-foreground">
                   <Tag className="h-3 w-3" /> Aliases
                 </div>
-                <div className="flex flex-wrap gap-1.5 text-[11px] text-foreground/85">
+                <div className="flex flex-wrap gap-1.5 text-micro text-foreground/85">
                   {visibleAliases(detail.entity.variants).length === 0 ? (
                     <span className="text-muted-foreground">None</span>
                   ) : (
                     visibleAliases(detail.entity.variants).map((v) => (
-                      <span key={v} className="rounded bg-muted px-1.5 py-0.5 font-mono text-[10.5px]">
+                      <span key={v} className="rounded bg-muted px-1.5 py-0.5 font-mono text-micro">
                         {v}
                       </span>
                     ))
@@ -2831,7 +2831,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
 
               {/* Connect to another node */}
               <div className="border-t border-border/60 pt-3">
-                <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
+                <div className="mb-1.5 flex items-center gap-1.5 text-micro font-medium text-muted-foreground">
                   <Link2 className="h-3 w-3" /> Connect to node
                 </div>
                 <form
@@ -2856,7 +2856,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                     value={linkTargetId}
                     onChange={(e) => setLinkTargetId(e.target.value)}
                     aria-label="Select target entity to link"
-                    className="h-7 w-full rounded-md border border-border bg-background px-2 text-xs text-foreground outline-none focus:ring-1 focus:ring-sky-500"
+                    className="h-7 w-full rounded-md border border-border bg-background px-2 text-xs text-foreground outline-none focus:ring-1 focus:ring-info"
                   >
                     <option value="">Choose target entity…</option>
                     {categorizedNodes
@@ -2889,11 +2889,11 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
 
               {/* Connected Neighbors */}
               <div className="border-t border-border/60 pt-3">
-                <div className="mb-1.5 text-[11px] font-medium text-muted-foreground">
+                <div className="mb-1.5 text-micro font-medium text-muted-foreground">
                   Connected neighbors ({detail.neighbors.length})
                 </div>
                 {detail.neighbors.length === 0 ? (
-                  <p className="text-[11px] text-muted-foreground">No connected neighbors yet.</p>
+                  <p className="text-micro text-muted-foreground">No connected neighbors yet.</p>
                 ) : (
                   <div className="space-y-1">
                     {detail.neighbors.map((nb) => {
@@ -2907,11 +2907,11 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                           key={nb.id}
                           type="button"
                           onClick={() => focusNode(nb.id)}
-                          className="flex w-full items-center justify-between rounded-md border border-border/70 bg-background/60 px-2.5 py-1.5 text-left text-xs transition-colors hover:border-sky-500/40 hover:bg-muted"
+                          className="flex w-full items-center justify-between rounded-md border border-border/70 bg-background/60 px-2.5 py-1.5 text-left text-xs transition-colors hover:border-info/40 hover:bg-muted"
                         >
                           <span className="truncate font-medium text-foreground">{nb.name}</span>
                           {edge && (
-                            <span className="ml-2 shrink-0 font-mono text-[10px] text-muted-foreground">
+                            <span className="ml-2 shrink-0 font-mono text-micro text-muted-foreground">
                               {edge.relation}
                             </span>
                           )}
@@ -2924,24 +2924,24 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
 
               {/* Linked Memories */}
               <div className="border-t border-border/60 pt-3">
-                <div className="mb-1.5 text-[11px] font-medium text-muted-foreground">
+                <div className="mb-1.5 text-micro font-medium text-muted-foreground">
                   Indexed memories ({detail.memories.length})
                 </div>
                 {detail.memories.length === 0 ? (
-                  <p className="text-[11px] text-muted-foreground">No memories linked yet.</p>
+                  <p className="text-micro text-muted-foreground">No memories linked yet.</p>
                 ) : (
                   <ul className="space-y-2">
                     {detail.memories.map((m) => (
                       <li
                         key={m.id}
-                        className="rounded-lg border border-border/70 bg-background/70 p-2.5 text-[11.5px]"
+                        className="rounded-lg border border-border/70 bg-background/70 p-2.5 text-xs"
                       >
-                        <div className="flex items-center justify-between gap-2 font-mono text-[10px] text-muted-foreground">
+                        <div className="flex items-center justify-between gap-2 font-mono text-micro text-muted-foreground">
                           <span>
                             {m.type} · trust {Math.round(m.trust * 100)}%
                           </span>
                           {m.alwaysLoad && (
-                            <span className="inline-flex items-center gap-0.5 text-emerald-600 dark:text-emerald-400">
+                            <span className="inline-flex items-center gap-0.5 text-success ">
                               <BadgeCheck className="h-3 w-3" /> core
                             </span>
                           )}

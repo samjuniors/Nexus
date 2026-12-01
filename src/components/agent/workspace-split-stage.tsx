@@ -111,7 +111,7 @@ export function WorkspaceSplitStage({
                 onClick={() => openSplit(mode)}
                 aria-pressed={active}
                 className={cn(
-                  'relative inline-flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-[11px] font-medium whitespace-nowrap transition-colors',
+                  'relative inline-flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-micro font-medium whitespace-nowrap transition-colors',
                   active
                     ? 'text-primary'
                     : 'text-muted-foreground hover:bg-muted/70 hover:text-foreground'

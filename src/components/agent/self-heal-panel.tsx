@@ -35,40 +35,40 @@ function statusMeta(status: SelfHealStatus): {
     case 'diagnosing':
       return {
         label: 'Diagnosing',
-        className: 'text-sky-600 dark:text-sky-400',
+        className: 'text-info',
         icon: Loader2,
         spinning: true,
       }
     case 'patching':
       return {
         label: 'Patching',
-        className: 'text-violet-600 dark:text-violet-400',
+        className: 'text-eva',
         icon: Loader2,
         spinning: true,
       }
     case 'verifying':
       return {
         label: 'Verifying',
-        className: 'text-amber-600 dark:text-amber-400',
+        className: 'text-warning',
         icon: Loader2,
         spinning: true,
       }
     case 'verified':
       return {
         label: 'Verified',
-        className: 'text-emerald-600 dark:text-emerald-400',
+        className: 'text-success',
         icon: CheckCircle2,
       }
     case 'rolled_back':
       return {
         label: 'Rolled Back',
-        className: 'text-amber-600 dark:text-amber-400',
+        className: 'text-warning',
         icon: RotateCcw,
       }
     case 'failed':
       return {
         label: 'Failed',
-        className: 'text-red-600 dark:text-red-400',
+        className: 'text-danger',
         icon: XCircle,
       }
   }
@@ -89,7 +89,7 @@ function formatTime(iso: string): string {
 function UnifiedDiffViewer({ diff }: { diff: string }) {
   const lines = diff.split('\n')
   return (
-    <pre className="nice-scroll max-h-72 overflow-auto rounded-md border border-border bg-muted/40 p-2.5 font-mono text-[11px] leading-relaxed">
+    <pre className="nice-scroll max-h-72 overflow-auto rounded-md border border-border bg-muted/40 p-2.5 font-mono text-micro leading-relaxed">
       {lines.map((line, i) => {
         const isAdd = line.startsWith('+') && !line.startsWith('+++')
         const isDel = line.startsWith('-') && !line.startsWith('---')
@@ -99,9 +99,9 @@ function UnifiedDiffViewer({ diff }: { diff: string }) {
             key={i}
             className={cn(
               'whitespace-pre px-1.5',
-              isAdd && 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300',
-              isDel && 'bg-red-500/12 text-red-700 dark:text-red-300',
-              isHunk && 'text-sky-600 dark:text-sky-400'
+              isAdd && 'bg-success/12 text-success',
+              isDel && 'bg-danger/12 text-danger',
+              isHunk && 'text-info'
             )}
           >
             {line || ' '}
@@ -135,9 +135,9 @@ function SessionDetail({
               <StatusIcon className={cn('h-3.5 w-3.5 shrink-0', meta.className, meta.spinning && 'animate-spin')} />
               <span className={cn('font-medium', meta.className)}>{meta.label}</span>
               <span className="text-muted-foreground">·</span>
-              <span className="font-mono text-[10.5px] text-muted-foreground">{session.trigger}</span>
+              <span className="font-mono text-micro text-muted-foreground">{session.trigger}</span>
               <span className="text-muted-foreground">·</span>
-              <span className="font-mono text-[10.5px] tabular-nums text-muted-foreground">
+              <span className="font-mono text-micro tabular-nums text-muted-foreground">
                 {formatTime(session.updatedAt)}
               </span>
             </div>
@@ -154,7 +154,7 @@ function SessionDetail({
               disabled={busy}
               onClick={() => onRollback(session.id)}
               data-self-heal-rollback="1"
-              className="h-8 gap-1.5 border-amber-500/35 text-xs text-amber-700 hover:bg-amber-500/10 dark:text-amber-300"
+              className="h-8 gap-1.5 border-warning/35 text-xs text-warning hover:bg-warning/10"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>Rollback Snapshot</span>
@@ -163,17 +163,17 @@ function SessionDetail({
         </div>
 
         {session.errorContext && (
-          <div className="mt-2.5 rounded-md border border-border/80 bg-muted/40 px-2.5 py-2 font-mono text-[11px] leading-relaxed text-muted-foreground break-words">
+          <div className="mt-2.5 rounded-md border border-border/80 bg-muted/40 px-2.5 py-2 font-mono text-micro leading-relaxed text-muted-foreground break-words">
             {session.errorContext}
           </div>
         )}
 
         {(session.brainContext || session.capabilityUpgrade || (session.attemptsUsed ?? 0) > 1) && (
           <div className="mt-2.5 space-y-2 border-t border-border/70 pt-2.5">
-            <div className="flex flex-wrap items-center gap-3 text-[11px] text-muted-foreground">
+            <div className="flex flex-wrap items-center gap-3 text-micro text-muted-foreground">
               {session.brainContext && (
                 <span className="inline-flex items-center gap-1.5 text-foreground/90">
-                  <Brain className="h-3.5 w-3.5 text-sky-500" />
+                  <Brain className="h-3.5 w-3.5 text-info" />
                   <span>
                     Portable Brain: {session.brainContext.recalledCount} recalled
                     {session.brainContext.coreLoaded ? ' · core active' : ''}
@@ -181,7 +181,7 @@ function SessionDetail({
                 </span>
               )}
               {(session.attemptsUsed ?? 0) > 0 && (
-                <span className="inline-flex items-center gap-1 font-mono text-[10.5px] tabular-nums">
+                <span className="inline-flex items-center gap-1 font-mono text-micro tabular-nums">
                   <Cpu className="h-3 w-3 text-muted-foreground" />
                   <span>
                     {session.attemptsUsed} {session.attemptsUsed === 1 ? 'pass' : 'self-corrected passes'}
@@ -191,15 +191,15 @@ function SessionDetail({
             </div>
 
             {session.brainContext?.learnedLesson && (
-              <div className="rounded-md border border-sky-500/25 bg-sky-500/6 px-2.5 py-1.5 text-[11px] leading-relaxed text-foreground/90">
-                <span className="font-semibold text-sky-600 dark:text-sky-400">Saved to Portable Brain: </span>
+              <div className="rounded-md border border-info/25 bg-info/6 px-2.5 py-1.5 text-micro leading-relaxed text-foreground/90">
+                <span className="font-semibold text-info ">Saved to Portable Brain: </span>
                 <span>{session.brainContext.learnedLesson}</span>
               </div>
             )}
 
             {session.capabilityUpgrade && (
-              <div className="rounded-md border border-emerald-500/25 bg-emerald-500/6 px-2.5 py-1.5 text-[11px] leading-relaxed text-foreground/90">
-                <span className="font-semibold text-emerald-600 dark:text-emerald-400">
+              <div className="rounded-md border border-success/25 bg-success/6 px-2.5 py-1.5 text-micro leading-relaxed text-foreground/90">
+                <span className="font-semibold text-success ">
                   {session.capabilityUpgrade.applied ? 'Skill Added: ' : 'Capability Note: '}
                 </span>
                 <span className="font-medium">{session.capabilityUpgrade.name}</span>
@@ -215,25 +215,25 @@ function SessionDetail({
         <div className="rounded-lg border border-border bg-card p-3.5">
           <div className="mb-2.5 flex items-center justify-between">
             <span className="text-xs font-semibold text-foreground">Repair Timeline</span>
-            <span className="font-mono text-[10.5px] tabular-nums text-muted-foreground">
+            <span className="font-mono text-micro tabular-nums text-muted-foreground">
               {session.steps.length} {session.steps.length === 1 ? 'step' : 'steps'}
             </span>
           </div>
           <ol className="space-y-2">
             {session.steps.map((step) => (
               <li key={step.id} className="flex items-start gap-2.5 text-xs">
-                <span className="mt-0.5 shrink-0 font-mono text-[10px] uppercase tracking-wide text-muted-foreground w-16">
+                <span className="mt-0.5 shrink-0 font-mono text-micro uppercase tracking-wide text-muted-foreground w-16">
                   {step.phase}
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="font-medium text-foreground">{step.label}</div>
                   {step.detail && (
-                    <div className="mt-0.5 text-[11px] leading-relaxed text-muted-foreground break-words">
+                    <div className="mt-0.5 text-micro leading-relaxed text-muted-foreground break-words">
                       {step.detail}
                     </div>
                   )}
                 </div>
-                <span className="shrink-0 font-mono text-[10px] tabular-nums text-muted-foreground">
+                <span className="shrink-0 font-mono text-micro tabular-nums text-muted-foreground">
                   {formatTime(step.timestamp)}
                 </span>
               </li>
@@ -247,10 +247,10 @@ function SessionDetail({
         <div className="space-y-2">
           <div className="flex items-center justify-between px-0.5">
             <span className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
-              <FileDiff className="h-3.5 w-3.5 text-sky-500" />
+              <FileDiff className="h-3.5 w-3.5 text-info" />
               <span>Code Patches</span>
             </span>
-            <span className="font-mono text-[10.5px] tabular-nums text-muted-foreground">
+            <span className="font-mono text-micro tabular-nums text-muted-foreground">
               {session.patches.length} {session.patches.length === 1 ? 'file' : 'files'}
             </span>
           </div>
@@ -271,20 +271,20 @@ function SessionDetail({
                     ) : (
                       <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                     )}
-                    <Code2 className="h-3.5 w-3.5 shrink-0 text-sky-500" />
-                    <span className="truncate font-mono text-[11.5px] font-medium text-foreground">
+                    <Code2 className="h-3.5 w-3.5 shrink-0 text-info" />
+                    <span className="truncate font-mono text-xs font-medium text-foreground">
                       {patch.path}
                     </span>
                   </span>
-                  <span className="flex shrink-0 items-center gap-1.5 font-mono text-[10.5px] tabular-nums">
-                    <span className="text-emerald-600 dark:text-emerald-400">+{patch.addedLines}</span>
-                    <span className="text-red-600 dark:text-red-400">-{patch.removedLines}</span>
+                  <span className="flex shrink-0 items-center gap-1.5 font-mono text-micro tabular-nums">
+                    <span className="text-success ">+{patch.addedLines}</span>
+                    <span className="text-danger ">-{patch.removedLines}</span>
                   </span>
                 </button>
                 {open && (
                   <div className="border-t border-border p-2.5">
                     {patch.summary && (
-                      <p className="mb-2 text-[11px] text-muted-foreground">{patch.summary}</p>
+                      <p className="mb-2 text-micro text-muted-foreground">{patch.summary}</p>
                     )}
                     <UnifiedDiffViewer diff={patch.diff} />
                   </div>
@@ -305,10 +305,10 @@ function SessionDetail({
             </span>
             <span
               className={cn(
-                'flex items-center gap-1 font-mono text-[10.5px] tabular-nums',
+                'flex items-center gap-1 font-mono text-micro tabular-nums',
                 session.verification.ok
-                  ? 'text-emerald-600 dark:text-emerald-400'
-                  : 'text-red-600 dark:text-red-400'
+                  ? 'text-success'
+                  : 'text-danger'
               )}
             >
               {session.verification.ok ? (
@@ -321,11 +321,11 @@ function SessionDetail({
               </span>
             </span>
           </div>
-          <div className="mt-1 font-mono text-[10.5px] text-muted-foreground">
+          <div className="mt-1 font-mono text-micro text-muted-foreground">
             {session.verification.command}
           </div>
           {session.verification.output && (
-            <pre className="nice-scroll mt-2 max-h-40 overflow-auto rounded-md border border-border bg-muted/40 p-2 font-mono text-[10.5px] leading-relaxed text-foreground/90">
+            <pre className="nice-scroll mt-2 max-h-40 overflow-auto rounded-md border border-border bg-muted/40 p-2 font-mono text-micro leading-relaxed text-foreground/90">
               {session.verification.output}
             </pre>
           )}
@@ -404,10 +404,10 @@ export function SelfHealPanel() {
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-border bg-sidebar px-4 py-2.5">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <Wrench className="h-4 w-4 text-sky-500" />
+            <Wrench className="h-4 w-4 text-info" />
             <h2 className="text-sm font-semibold tracking-tight">Self-Heal Studio</h2>
           </div>
-          <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
+          <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-micro text-muted-foreground">
             <span>Own-code edit permission:</span>
             <button
               type="button"
@@ -416,12 +416,12 @@ export function SelfHealPanel() {
               }
               title="Toggle one-time Always Allow permission for Eva self-code repair"
               className={cn(
-                'inline-flex items-center gap-1 font-mono text-[10.5px] font-medium underline-offset-2 hover:underline',
+                'inline-flex items-center gap-1 font-mono text-micro font-medium underline-offset-2 hover:underline',
                 policy === 'always'
-                  ? 'text-emerald-600 dark:text-emerald-400'
+                  ? 'text-success'
                   : policy === 'deny'
-                    ? 'text-red-600 dark:text-red-400'
-                    : 'text-amber-600 dark:text-amber-400'
+                    ? 'text-danger'
+                    : 'text-warning'
               )}
             >
               <ShieldCheck className="h-3 w-3" />
@@ -449,7 +449,7 @@ export function SelfHealPanel() {
             data-self-heal-scan-fix="1"
             className="h-8 gap-1.5 text-xs"
           >
-            {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5 text-sky-500" />}
+            {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5 text-info" />}
             <span>Scan &amp; Fix</span>
           </Button>
           <Button
@@ -507,7 +507,7 @@ export function SelfHealPanel() {
           placeholder="Optional target file hint (e.g. src/components/agent/gbrain-graph.tsx)"
           aria-label="Optional target file path hint"
           disabled={busy}
-          className="h-7 font-mono text-[11px]"
+          className="h-7 font-mono text-micro"
         />
       </form>
 
@@ -516,7 +516,7 @@ export function SelfHealPanel() {
         {errorText && (
           <div
             role="alert"
-            className="flex flex-col gap-2 rounded-lg border border-red-500/30 bg-red-500/8 px-3 py-2.5 text-xs text-red-700 dark:text-red-300"
+            className="flex flex-col gap-2 rounded-lg border border-danger/30 bg-danger/8 px-3 py-2.5 text-xs text-danger"
           >
             <div className="flex items-start gap-2">
               <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
@@ -528,7 +528,7 @@ export function SelfHealPanel() {
                   size="sm"
                   variant="outline"
                   onClick={() => void updateGrantPolicy('self_code_edit', 'always')}
-                  className="h-7 gap-1.5 border-amber-500/40 text-[11px]"
+                  className="h-7 gap-1.5 border-warning/40 text-micro"
                 >
                   <ShieldCheck className="h-3 w-3" />
                   <span>Enable Allow Always &amp; Retry</span>
@@ -546,21 +546,21 @@ export function SelfHealPanel() {
             <div className="flex items-center justify-between gap-2 text-xs">
               <span className="flex items-center gap-1.5 font-semibold text-foreground">
                 {verifyResult.ok ? (
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-success" />
                 ) : (
-                  <XCircle className="h-3.5 w-3.5 text-red-500" />
+                  <XCircle className="h-3.5 w-3.5 text-danger" />
                 )}
                 <span>TypeScript Check {verifyResult.ok ? 'Passed' : 'Failed'}</span>
               </span>
-              <span className="font-mono text-[10.5px] tabular-nums text-muted-foreground">
+              <span className="font-mono text-micro tabular-nums text-muted-foreground">
                 {verifyResult.durationMs}ms · {formatTime(verifyResult.checkedAt)}
               </span>
             </div>
-            <div className="mt-1 font-mono text-[10.5px] text-muted-foreground">
+            <div className="mt-1 font-mono text-micro text-muted-foreground">
               {verifyResult.command}
             </div>
             {verifyResult.output && (
-              <pre className="nice-scroll mt-2 max-h-36 overflow-auto rounded-md border border-border bg-muted/40 p-2 font-mono text-[10.5px] leading-relaxed text-foreground/90">
+              <pre className="nice-scroll mt-2 max-h-36 overflow-auto rounded-md border border-border bg-muted/40 p-2 font-mono text-micro leading-relaxed text-foreground/90">
                 {verifyResult.output}
               </pre>
             )}
@@ -570,7 +570,7 @@ export function SelfHealPanel() {
         {/* Session Switcher Strip */}
         {sessions.length > 0 && (
           <div className="space-y-1.5">
-            <div className="flex items-center justify-between text-[11px] font-medium text-muted-foreground">
+            <div className="flex items-center justify-between text-micro font-medium text-muted-foreground">
               <span>Repair Sessions</span>
               <span className="font-mono tabular-nums">{sessions.length}</span>
             </div>
@@ -588,7 +588,7 @@ export function SelfHealPanel() {
                     className={cn(
                       'flex w-full items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left text-xs transition-colors',
                       isSelected
-                        ? 'border-sky-500/40 bg-sky-500/8 text-foreground'
+                        ? 'border-info/40 bg-info/8 text-foreground'
                         : 'border-border bg-card text-muted-foreground hover:bg-muted/50 hover:text-foreground'
                     )}
                   >
@@ -596,7 +596,7 @@ export function SelfHealPanel() {
                       <Icon className={cn('h-3.5 w-3.5 shrink-0', m.className, m.spinning && 'animate-spin')} />
                       <span className="truncate font-medium text-foreground">{s.title}</span>
                     </span>
-                    <span className="shrink-0 font-mono text-[10px] tabular-nums text-muted-foreground">
+                    <span className="shrink-0 font-mono text-micro tabular-nums text-muted-foreground">
                       {s.patches.length}f · {formatTime(s.updatedAt)}
                     </span>
                   </button>
@@ -614,11 +614,11 @@ export function SelfHealPanel() {
           />
         ) : (
           <div className="rounded-lg border border-border bg-card p-5 text-center">
-            <Wrench className="mx-auto h-5 w-5 text-muted-foreground/70" />
+            <Wrench className="mx-auto h-5 w-5 text-muted-foreground" />
             <h3 className="mt-2 text-xs font-semibold text-foreground">
               Autonomous Self-Healing Ready
             </h3>
-            <p className="mt-1 text-[11.5px] leading-relaxed text-muted-foreground">
+            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
               Describe any bug or feature gap above, or ask Eva by voice or chat. Every own-code patch
               creates an automatic snapshot backup, runs TypeScript verification, and rolls back automatically
               if verification fails.

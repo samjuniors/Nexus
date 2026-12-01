@@ -105,7 +105,7 @@ export function MaterialBottomNav() {
                     className={cn(
                       'absolute inset-0 rounded-full',
                       id === 'android'
-                        ? 'bg-emerald-500/18'
+                        ? 'bg-success/18'
                         : 'bg-nx-accent/16'
                     )}
                   />
@@ -115,7 +115,7 @@ export function MaterialBottomNav() {
                     'relative z-10 h-[20px] w-[20px] transition-colors',
                     isActive
                       ? id === 'android'
-                        ? 'text-emerald-500'
+                        ? 'text-success'
                         : 'text-nx-accent'
                       : 'text-muted-foreground group-hover:text-foreground'
                   )}
@@ -123,7 +123,7 @@ export function MaterialBottomNav() {
               </span>
               <span
                 className={cn(
-                  'text-[11px] leading-none tracking-tight transition-colors',
+                  'text-micro leading-none tracking-tight transition-colors',
                   isActive ? 'font-semibold text-foreground' : 'font-medium text-muted-foreground'
                 )}
               >

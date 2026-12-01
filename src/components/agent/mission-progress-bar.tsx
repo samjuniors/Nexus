@@ -13,10 +13,10 @@ import { useEvaControl } from '@/lib/agent/eva-control-store'
 import { cn } from '@/lib/utils'
 
 const STATUS_FILL: Record<SubtaskStatus, string> = {
-  done: '#10b981', // emerald-500
-  running: '#0ea5e9', // sky-500
-  failed: '#ef4444', // red-500
-  pending: '#64748b', // slate-500 (rendered with lower opacity)
+  done: 'hsl(var(--nx-green))', // emerald-500
+  running: 'hsl(var(--nx-accent))', // sky-500
+  failed: 'hsl(var(--nx-red))', // red-500
+  pending: 'var(--muted-foreground)', // slate-500 (rendered with lower opacity)
 }
 
 const STATUS_LABEL: Record<SubtaskStatus, string> = {
@@ -139,7 +139,7 @@ export function MissionProgressBar({
       .attr('y', trackY)
       .attr('height', trackH)
       .attr('rx', 4)
-      .attr('fill', snapshot.phase === 'error' ? '#ef4444' : '#10b981')
+      .attr('fill', snapshot.phase === 'error' ? 'hsl(var(--nx-red))' : 'hsl(var(--nx-green))')
       .attr('fill-opacity', 0.14)
       .style('transition', 'width 260ms ease, fill 220ms ease')
 
@@ -221,11 +221,11 @@ export function MissionProgressBar({
 
   const phaseDotClass =
     snapshot.phase === 'done'
-      ? 'bg-emerald-500'
+      ? 'bg-success'
       : snapshot.phase === 'error'
-        ? 'bg-red-500'
+        ? 'bg-danger'
         : snapshot.phase === 'running' || snapshot.phase === 'planning' || snapshot.phase === 'synthesizing'
-          ? 'bg-sky-500 pulse-dot'
+          ? 'bg-info pulse-dot'
           : 'bg-muted-foreground/45'
 
   return (
@@ -242,11 +242,11 @@ export function MissionProgressBar({
         {/* Left: Status & Mission label */}
         <div className="flex min-w-0 items-center gap-2 sm:w-52 sm:shrink-0">
           <span className={cn('h-2 w-2 shrink-0 rounded-full', phaseDotClass)} aria-hidden />
-          <span className="shrink-0 font-mono text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+          <span className="shrink-0 font-mono text-micro font-semibold uppercase tracking-wider text-muted-foreground">
             Mission
           </span>
           <span
-            className="min-w-0 truncate text-[12px] font-medium text-foreground"
+            className="min-w-0 truncate text-xs font-medium text-foreground"
             title={snapshot.title}
           >
             {snapshot.hasMission ? snapshot.title : 'Ready'}
@@ -274,24 +274,24 @@ export function MissionProgressBar({
               style={{ left: `${hoveredTask.leftPct}%` }}
               className="pointer-events-none absolute top-full z-30 mt-1.5 w-64 -translate-x-1/2 rounded-lg border border-border bg-popover px-2.5 py-2 text-popover-foreground shadow-md"
             >
-              <div className="flex items-center justify-between gap-2 text-[10.5px]">
+              <div className="flex items-center justify-between gap-2 text-micro">
                 <span className="inline-flex items-center gap-1 font-mono font-medium">
                   {hoveredTask.task.status === 'done' ? (
-                    <CheckCircle2 className="h-3 w-3 text-emerald-500" />
+                    <CheckCircle2 className="h-3 w-3 text-success" />
                   ) : hoveredTask.task.status === 'running' ? (
-                    <Loader2 className="h-3 w-3 animate-spin text-sky-500" />
+                    <Loader2 className="h-3 w-3 animate-spin text-info" />
                   ) : hoveredTask.task.status === 'failed' ? (
-                    <XCircle className="h-3 w-3 text-red-500" />
+                    <XCircle className="h-3 w-3 text-danger" />
                   ) : (
                     <CircleDashed className="h-3 w-3 text-muted-foreground" />
                   )}
                   Step {String(hoveredTask.task.index).padStart(2, '0')} · {STATUS_LABEL[hoveredTask.task.status]}
                 </span>
-                <span className="truncate font-mono text-[9.5px] text-muted-foreground">
+                <span className="truncate font-mono text-micro text-muted-foreground">
                   {hoveredTask.task.assignee}
                 </span>
               </div>
-              <p className="mt-1 line-clamp-2 text-[11.5px] leading-snug text-foreground">
+              <p className="mt-1 line-clamp-2 text-xs leading-snug text-foreground">
                 {hoveredTask.task.description}
               </p>
             </div>
@@ -300,7 +300,7 @@ export function MissionProgressBar({
 
         {/* Right: Tabular progress readout + optional Reasoning Chain shortcut */}
         <div className="flex shrink-0 items-center justify-between gap-2.5 sm:justify-end">
-          <div className="flex items-center gap-2 font-mono text-[11px] tabular-nums text-muted-foreground">
+          <div className="flex items-center gap-2 font-mono text-micro tabular-nums text-muted-foreground">
             {snapshot.hasMission ? (
               <>
                 <span className="text-foreground font-medium">
@@ -310,22 +310,22 @@ export function MissionProgressBar({
                 <span
                   className={cn(
                     snapshot.phase === 'done'
-                      ? 'text-emerald-600 dark:text-emerald-400'
+                      ? 'text-success'
                       : snapshot.phase === 'error'
-                        ? 'text-red-600 dark:text-red-400'
+                        ? 'text-danger'
                         : snapshot.phase === 'running' || snapshot.phase === 'planning'
-                          ? 'text-sky-600 dark:text-sky-400'
+                          ? 'text-info'
                           : 'text-muted-foreground'
                   )}
                 >
                   {snapshot.percent}%
                 </span>
-                <span className="hidden text-[10px] text-muted-foreground md:inline">
+                <span className="hidden text-micro text-muted-foreground md:inline">
                   {snapshot.phaseLabel}
                 </span>
               </>
             ) : (
-              <span className="text-[10.5px]">0/0 · Idle</span>
+              <span className="text-micro">0/0 · Idle</span>
             )}
           </div>
 
@@ -334,9 +334,9 @@ export function MissionProgressBar({
               type="button"
               onClick={() => openReasoningForChain(matchingChain.id)}
               title="Inspect Reasoning Chain for this mission"
-              className="inline-flex items-center gap-1 rounded-md border border-border px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="inline-flex items-center gap-1 rounded-md border border-border px-1.5 py-0.5 font-mono text-micro text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
-              <GitBranch className="h-3 w-3 text-sky-500" />
+              <GitBranch className="h-3 w-3 text-info" />
               <span className="hidden lg:inline">Trace</span>
             </button>
           )}

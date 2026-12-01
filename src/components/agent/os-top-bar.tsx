@@ -58,7 +58,7 @@ const SENSE_ICONS: Record<EvaSenseId, typeof Eye> = {
 }
 
 function senseDot(status: SenseStatus): string {
-  if (status === 'active') return 'bg-emerald-400'
+  if (status === 'active') return 'bg-success'
   if (status === 'ready') return 'bg-nx-accent/70'
   return 'bg-muted-foreground/35'
 }
@@ -125,7 +125,7 @@ export function OsTopBar({ onOpenCommandPalette }: { onOpenCommandPalette: () =>
     <header
       data-os-top-bar="1"
       className={cn(
-        'relative z-30 flex h-12 shrink-0 items-center justify-between gap-2 px-2.5 text-[11.5px] select-none lg:h-9 lg:border-b lg:border-border/80 lg:bg-sidebar/90 lg:px-3 lg:backdrop-blur-md',
+        'relative z-30 flex h-12 shrink-0 items-center justify-between gap-2 px-2.5 text-xs select-none lg:h-9 lg:border-b lg:border-border/80 lg:bg-sidebar/90 lg:px-3 lg:backdrop-blur-md',
         isMobileVoiceFocus
           ? 'border-b border-transparent bg-transparent'
           : 'border-b border-border/70 bg-background/95 backdrop-blur-md'
@@ -144,7 +144,7 @@ export function OsTopBar({ onOpenCommandPalette }: { onOpenCommandPalette: () =>
         </button>
 
         <div className="flex min-w-0 items-center gap-2">
-          <span className="truncate text-[14px] font-semibold tracking-tight text-foreground">
+          <span className="truncate text-sm font-semibold tracking-tight text-foreground">
             {isMobileVoiceFocus ? 'Eva' : activeTab === 'agent' ? 'Chat' : WINDOW_TITLES[activeTab]}
           </span>
           {runningRunId && (
@@ -182,7 +182,7 @@ export function OsTopBar({ onOpenCommandPalette }: { onOpenCommandPalette: () =>
 
       {/* Desktop (>= lg): Left Active OS Window, Company Switcher & Live Process indicator */}
       <div className="hidden min-w-0 items-center gap-2 lg:flex">
-        <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+        <span className="font-mono text-micro font-semibold uppercase tracking-wider text-muted-foreground">
           Nexus OS
         </span>
         <span className="text-border">/</span>
@@ -190,7 +190,7 @@ export function OsTopBar({ onOpenCommandPalette }: { onOpenCommandPalette: () =>
         <span className="text-border">/</span>
         <CompanySwitcher variant="topbar" />
         {runningRunId && (
-          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-nx-accent">
+          <span className="inline-flex items-center gap-1.5 font-mono text-micro text-nx-accent">
             <span className="h-1.5 w-1.5 rounded-full bg-nx-accent pulse-dot" />
             Hands executing
           </span>
@@ -217,9 +217,9 @@ export function OsTopBar({ onOpenCommandPalette }: { onOpenCommandPalette: () =>
               title={`${sense.label} (${sense.verb}) — ${sense.detail}`}
               aria-pressed={isActive}
               className={cn(
-                'inline-flex h-6 items-center gap-1.5 whitespace-nowrap rounded-md px-2 text-[11px] font-medium transition-colors',
+                'inline-flex h-6 items-center gap-1.5 whitespace-nowrap rounded-md px-2 text-micro font-medium transition-colors',
                 isActive
-                  ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
+                  ? 'bg-success/12 text-success'
                   : 'text-muted-foreground hover:bg-muted hover:text-foreground'
               )}
             >
@@ -240,7 +240,7 @@ export function OsTopBar({ onOpenCommandPalette }: { onOpenCommandPalette: () =>
           onClick={() => setPanelOpen((v) => !v)}
           title={`Eva is feeling ${emotion.label} — click to open Senses & Feelings Center`}
           className={cn(
-            'inline-flex h-6 items-center gap-1.5 whitespace-nowrap rounded-md border px-2 text-[11px] font-medium transition-colors',
+            'inline-flex h-6 items-center gap-1.5 whitespace-nowrap rounded-md border px-2 text-micro font-medium transition-colors',
             panelOpen
               ? 'border-nx-accent/45 bg-nx-accent/10 text-foreground'
               : 'border-border/70 bg-background/60 text-foreground hover:bg-muted'
@@ -248,7 +248,7 @@ export function OsTopBar({ onOpenCommandPalette }: { onOpenCommandPalette: () =>
         >
           <span className={cn('h-1.5 w-1.5 rounded-full', emotion.dotClass)} />
           <span>{emotion.shortLabel}</span>
-          <span className="hidden font-mono text-[10px] tabular-nums text-muted-foreground sm:inline">
+          <span className="hidden font-mono text-micro tabular-nums text-muted-foreground sm:inline">
             {senses.activeCount}/4
           </span>
         </button>
@@ -259,7 +259,7 @@ export function OsTopBar({ onOpenCommandPalette }: { onOpenCommandPalette: () =>
           aria-pressed={layoutMode === 'focus'}
           title="Toggle Voice Focus Mode"
           className={cn(
-            'hidden h-6 items-center gap-1 whitespace-nowrap rounded-md border px-2 text-[11px] font-medium transition-colors sm:inline-flex',
+            'hidden h-6 items-center gap-1 whitespace-nowrap rounded-md border px-2 text-micro font-medium transition-colors sm:inline-flex',
             layoutMode === 'focus'
               ? 'border-nx-accent/45 bg-nx-accent/12 text-nx-accent'
               : 'border-border/70 bg-background/60 text-muted-foreground hover:bg-muted hover:text-foreground'
@@ -273,14 +273,14 @@ export function OsTopBar({ onOpenCommandPalette }: { onOpenCommandPalette: () =>
           type="button"
           onClick={onOpenCommandPalette}
           title="Open Nexus OS Command Bar (⌘K)"
-          className="inline-flex h-6 items-center gap-1 whitespace-nowrap rounded-md border border-border/70 bg-background/60 px-2 font-mono text-[10.5px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          className="inline-flex h-6 items-center gap-1 whitespace-nowrap rounded-md border border-border/70 bg-background/60 px-2 font-mono text-micro text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
         >
           <Command className="h-3 w-3" />
           <span className="hidden sm:inline">⌘K</span>
         </button>
 
         {clockText && (
-          <span className="hidden pl-1 font-mono text-[10.5px] tabular-nums text-muted-foreground md:inline">
+          <span className="hidden pl-1 font-mono text-micro tabular-nums text-muted-foreground md:inline">
             {clockText}
           </span>
         )}
@@ -300,13 +300,13 @@ export function OsTopBar({ onOpenCommandPalette }: { onOpenCommandPalette: () =>
                   <Heart className={cn('h-3.5 w-3.5 shrink-0', emotion.textClass)} />
                   <span className="text-xs font-semibold text-foreground">{emotion.label}</span>
                   {emotion.isManual && (
-                    <span className="font-mono text-[9.5px] text-muted-foreground">· pinned</span>
+                    <span className="font-mono text-micro text-muted-foreground">· pinned</span>
                   )}
                 </div>
-                <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
+                <p className="mt-1 text-micro leading-relaxed text-muted-foreground">
                   {emotion.feelingLine}
                 </p>
-                <div className="mt-1 font-mono text-[10px] text-muted-foreground/80">
+                <div className="mt-1 font-mono text-micro text-muted-foreground">
                   Trigger: {emotion.reason}
                 </div>
               </div>
@@ -315,7 +315,7 @@ export function OsTopBar({ onOpenCommandPalette }: { onOpenCommandPalette: () =>
                   type="button"
                   onClick={() => setManualEmotion(null)}
                   title="Return to automatic live emotions"
-                  className="inline-flex shrink-0 items-center gap-1 rounded-md border border-border px-1.5 py-0.5 text-[10px] text-muted-foreground hover:bg-muted hover:text-foreground"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-md border border-border px-1.5 py-0.5 text-micro text-muted-foreground hover:bg-muted hover:text-foreground"
                 >
                   <RotateCcw className="h-2.5 w-2.5" />
                   Auto
@@ -325,7 +325,7 @@ export function OsTopBar({ onOpenCommandPalette }: { onOpenCommandPalette: () =>
 
             {/* Emotion / Feeling Resonance Grid */}
             <div className="mt-3">
-              <div className="mb-1.5 flex items-center justify-between text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+              <div className="mb-1.5 flex items-center justify-between text-micro font-medium uppercase tracking-wider text-muted-foreground">
                 <span>Eva Feeling &amp; Mood</span>
                 <Sparkles className="h-3 w-3" />
               </div>
@@ -340,7 +340,7 @@ export function OsTopBar({ onOpenCommandPalette }: { onOpenCommandPalette: () =>
                       data-emotion-option={id}
                       onClick={() => setManualEmotion(manualEmotion === id ? null : id)}
                       className={cn(
-                        'flex items-center gap-1.5 rounded-md border px-2 py-1 text-left text-[11px] font-medium transition-colors',
+                        'flex items-center gap-1.5 rounded-md border px-2 py-1 text-left text-micro font-medium transition-colors',
                         active
                           ? 'border-nx-accent/45 bg-nx-accent/10 text-foreground'
                           : 'border-border/60 bg-background/60 text-muted-foreground hover:bg-muted hover:text-foreground'
@@ -356,7 +356,7 @@ export function OsTopBar({ onOpenCommandPalette }: { onOpenCommandPalette: () =>
 
             {/* 4 Embodied Senses Grid (Eyes, Ears, Mouth, Hands) */}
             <div className="mt-3.5 border-t border-border/70 pt-3">
-              <div className="mb-1.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+              <div className="mb-1.5 text-micro font-medium uppercase tracking-wider text-muted-foreground">
                 Active Senses (Eyes · Ears · Mouth · Hands)
               </div>
               <div className="space-y-1.5">
@@ -372,15 +372,15 @@ export function OsTopBar({ onOpenCommandPalette }: { onOpenCommandPalette: () =>
                         <Icon
                           className={cn(
                             'h-3.5 w-3.5 shrink-0',
-                            isActive ? 'text-emerald-500' : 'text-muted-foreground'
+                            isActive ? 'text-success' : 'text-muted-foreground'
                           )}
                         />
                         <div className="min-w-0">
-                          <div className="text-[11.5px] font-medium text-foreground">
+                          <div className="text-xs font-medium text-foreground">
                             {sense.label}{' '}
                             <span className="font-normal text-muted-foreground">· {sense.verb}</span>
                           </div>
-                          <div className="truncate text-[10px] text-muted-foreground">
+                          <div className="truncate text-micro text-muted-foreground">
                             {sense.detail}
                           </div>
                         </div>
@@ -407,7 +407,7 @@ export function OsTopBar({ onOpenCommandPalette }: { onOpenCommandPalette: () =>
                             className={cn(
                               'flex h-6 w-6 items-center justify-center rounded border transition-colors',
                               vision.screenActive
-                                ? 'border-emerald-500/45 bg-emerald-500/15 text-emerald-500'
+                                ? 'border-success/45 bg-success/15 text-success'
                                 : 'border-border text-muted-foreground hover:bg-muted hover:text-foreground'
                             )}
                           >
@@ -419,9 +419,9 @@ export function OsTopBar({ onOpenCommandPalette }: { onOpenCommandPalette: () =>
                           type="button"
                           onClick={() => toggleSense(sense.id)}
                           className={cn(
-                            'shrink-0 rounded-md border px-2 py-0.5 text-[10.5px] font-medium transition-colors',
+                            'shrink-0 rounded-md border px-2 py-0.5 text-micro font-medium transition-colors',
                             isActive
-                              ? 'border-emerald-500/40 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
+                              ? 'border-success/40 bg-success/12 text-success'
                               : 'border-border bg-muted/40 text-foreground hover:bg-muted'
                           )}
                         >
@@ -435,9 +435,9 @@ export function OsTopBar({ onOpenCommandPalette }: { onOpenCommandPalette: () =>
 
               {/* Physical Hand-Tracking Motion Strip — live indicator + on-demand choreography preview */}
               <div className="mt-2.5 rounded-lg border border-border/70 bg-background/50 p-2">
-                <div className="mb-1.5 flex items-center justify-between text-[10px] text-muted-foreground">
+                <div className="mb-1.5 flex items-center justify-between text-micro text-muted-foreground">
                   <span className="font-medium text-foreground/85">Hand-Tracking Gestures</span>
-                  <span className="font-mono text-[10px]">
+                  <span className="font-mono text-micro">
                     {handTracking.active ? handTracking.shortLabel : 'Auto'}
                   </span>
                 </div>
@@ -456,7 +456,7 @@ export function OsTopBar({ onOpenCommandPalette }: { onOpenCommandPalette: () =>
                         }
                         title={`${meta.label} — click to preview hand-tracking SVG motion`}
                         className={cn(
-                          'flex h-6 items-center justify-center rounded border px-1 text-[10px] font-medium whitespace-nowrap transition-colors',
+                          'flex h-6 items-center justify-center rounded border px-1 text-micro font-medium whitespace-nowrap transition-colors',
                           active
                             ? 'border-nx-accent/45 bg-nx-accent/12 text-foreground'
                             : 'border-border/60 bg-background/70 text-muted-foreground hover:bg-muted hover:text-foreground'

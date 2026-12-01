@@ -48,7 +48,7 @@ export function MaterialBottomSheet({
   return (
     <Drawer.Root open={open} onOpenChange={handleOpenChange}>
       <Drawer.Portal>
-        <Drawer.Overlay className="fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] lg:hidden" />
+        <Drawer.Overlay className="fixed inset-0 z-50 bg-scrim backdrop-blur-[2px] lg:hidden" />
         <Drawer.Content
           data-material-bottom-sheet={dataAttr || '1'}
           aria-label={title}
@@ -66,11 +66,11 @@ export function MaterialBottomSheet({
           {/* Sheet Header */}
           <div className="flex shrink-0 items-center justify-between border-b border-border/60 px-5 pt-1.5 pb-3">
             <div className="min-w-0 pr-3">
-              <Drawer.Title className="truncate text-[16px] font-semibold tracking-tight text-foreground">
+              <Drawer.Title className="truncate text-base font-semibold tracking-tight text-foreground">
                 {title}
               </Drawer.Title>
               {subtitle && (
-                <Drawer.Description className="mt-0.5 truncate text-[12px] text-muted-foreground">
+                <Drawer.Description className="mt-0.5 truncate text-xs text-muted-foreground">
                   {subtitle}
                 </Drawer.Description>
               )}

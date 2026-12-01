@@ -235,11 +235,11 @@ export function AutomationsView() {
             <div className="flex items-center gap-2.5">
               <CalendarClock className="h-5 w-5 text-primary" />
               <h1 className="text-lg font-semibold tracking-tight">Automations &amp; Scheduled Tasks</h1>
-              <Badge variant="outline" className="border-white/15 bg-white/[0.04] font-mono text-[10px]">
+              <Badge variant="outline" className="border-foreground/15 bg-foreground/4 font-mono text-micro">
                 {stats.enabledCount} active
               </Badge>
             </div>
-            <p className="mt-1 text-[13px] text-muted-foreground">
+            <p className="mt-1 text-ui text-muted-foreground">
               Schedule recurring interval, 5-field cron, or one-shot engineering tasks delegated to Eva (Lead Agent) or any AI employee/bot.
             </p>
           </div>
@@ -250,17 +250,17 @@ export function AutomationsView() {
         </header>
 
         <div className="grid grid-cols-3 gap-3">
-          <div className="rounded-xl border border-white/[0.08] bg-black/25 p-3.5">
-            <div className="font-mono text-lg font-semibold tabular-nums text-zinc-100">{stats.total}</div>
-            <div className="text-[11px] text-muted-foreground">Configured Schedules</div>
+          <div className="rounded-xl border border-border bg-card p-3.5">
+            <div className="font-mono text-lg font-semibold tabular-nums text-foreground">{stats.total}</div>
+            <div className="text-micro text-muted-foreground">Configured Schedules</div>
           </div>
-          <div className="rounded-xl border border-white/[0.08] bg-black/25 p-3.5">
-            <div className="font-mono text-lg font-semibold tabular-nums text-zinc-100">{stats.enabledCount}</div>
-            <div className="text-[11px] text-muted-foreground">Active Runners</div>
+          <div className="rounded-xl border border-border bg-card p-3.5">
+            <div className="font-mono text-lg font-semibold tabular-nums text-foreground">{stats.enabledCount}</div>
+            <div className="text-micro text-muted-foreground">Active Runners</div>
           </div>
-          <div className="rounded-xl border border-white/[0.08] bg-black/25 p-3.5">
-            <div className="font-mono text-lg font-semibold tabular-nums text-zinc-100">{stats.totalRuns}</div>
-            <div className="text-[11px] text-muted-foreground">Completed Executions</div>
+          <div className="rounded-xl border border-border bg-card p-3.5">
+            <div className="font-mono text-lg font-semibold tabular-nums text-foreground">{stats.totalRuns}</div>
+            <div className="text-micro text-muted-foreground">Completed Executions</div>
           </div>
         </div>
 
@@ -272,17 +272,17 @@ export function AutomationsView() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Filter automations by name or mission..."
               aria-label="Filter automations"
-              className="h-8 border-white/[0.08] bg-black/30 pl-8 text-xs"
+              className="h-8 border-foreground/8 bg-nx-deep/70 pl-8 text-xs"
             />
           </div>
-          <div className="flex overflow-hidden rounded-lg border border-white/[0.08] bg-black/25">
+          <div className="flex overflow-hidden rounded-lg border border-foreground/8 bg-nx-deep/50">
             {(['all', 'enabled', 'paused'] as const).map((tab) => (
               <button
                 key={tab}
                 type="button"
                 onClick={() => setFilter(tab)}
                 className={cn(
-                  'px-3 py-1.5 text-[11px] font-medium capitalize transition-colors',
+                  'px-3 py-1.5 text-micro font-medium capitalize transition-colors',
                   filter === tab ? 'bg-primary/15 text-primary' : 'text-muted-foreground hover:text-foreground'
                 )}
               >
@@ -293,8 +293,8 @@ export function AutomationsView() {
         </div>
 
         {automations.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-white/[0.1] bg-black/20 p-10 text-center">
-            <Clock className="mx-auto h-8 w-8 text-muted-foreground/60" />
+          <div className="rounded-xl border border-dashed border-foreground/10 bg-nx-deep/50 p-10 text-center">
+            <Clock className="mx-auto h-8 w-8 text-muted-foreground" />
             <h2 className="mt-3 text-sm font-medium">No scheduled automations yet</h2>
             <p className="mx-auto mt-1 max-w-md text-xs text-muted-foreground">
               Automate project indexing, knowledge graph audits, or recurring research briefs hands-free.
@@ -305,7 +305,7 @@ export function AutomationsView() {
             </Button>
           </div>
         ) : filtered.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-white/[0.1] bg-black/20 p-8 text-center">
+          <div className="rounded-xl border border-dashed border-foreground/10 bg-nx-deep/50 p-8 text-center">
             <p className="text-xs text-muted-foreground">No automations match your filter.</p>
           </div>
         ) : (
@@ -314,7 +314,7 @@ export function AutomationsView() {
               const isExpanded = expandedId === a.id
               const isRunning = runningId === a.id || a.lastStatus === 'running'
               return (
-                <div key={a.id} className="overflow-hidden rounded-xl border border-white/[0.08] bg-black/25">
+                <div key={a.id} className="overflow-hidden rounded-xl border border-border bg-card">
                   <div className="flex flex-wrap items-center gap-3 p-4">
                     <Switch
                       checked={a.enabled}
@@ -324,24 +324,24 @@ export function AutomationsView() {
                     />
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="text-[13.5px] font-medium text-zinc-100">{a.name}</h3>
-                        <Badge variant="outline" className="h-4 border-white/15 font-mono text-[9.5px] text-zinc-300">
+                        <h3 className="text-ui font-medium text-foreground">{a.name}</h3>
+                        <Badge variant="outline" className="h-4 border-foreground/15 font-mono text-micro text-foreground/85">
                           {formatScheduleLabel(a)}
                         </Badge>
                         {a.assignee && (
-                          <Badge variant="outline" className="h-4 border-primary/25 bg-primary/10 text-[9.5px] text-primary">
+                          <Badge variant="outline" className="h-4 border-primary/25 bg-primary/10 text-micro text-primary">
                             {a.assignee.name}
                           </Badge>
                         )}
                         <Badge
                           variant="outline"
                           className={cn(
-                            'h-4 font-mono text-[9.5px]',
+                            'h-4 font-mono text-micro',
                             a.lastStatus === 'success'
-                              ? 'border-emerald-400/25 text-emerald-300'
+                              ? 'border-success/25 text-success'
                               : a.lastStatus === 'error'
-                                ? 'border-red-400/25 text-red-300'
-                                : 'border-white/10 text-zinc-400'
+                                ? 'border-danger/25 text-danger'
+                                : 'border-foreground/10 text-muted-foreground'
                           )}
                         >
                           {isRunning ? 'running' : a.lastStatus}
@@ -350,7 +350,7 @@ export function AutomationsView() {
                       <p className="mt-1 line-clamp-1 text-xs text-muted-foreground">
                         {a.description || a.prompt}
                       </p>
-                      <div className="mt-1.5 flex flex-wrap gap-3 font-mono text-[10px] tabular-nums text-muted-foreground/80">
+                      <div className="mt-1.5 flex flex-wrap gap-3 font-mono text-micro tabular-nums text-muted-foreground">
                         <span>Runs: {a.runCount}</span>
                         <span>Last: {formatDateShort(a.lastRunAt)}</span>
                         <span>Next: {a.enabled ? formatDateShort(a.nextRunAt) : 'paused'}</span>
@@ -361,7 +361,7 @@ export function AutomationsView() {
                       <Button
                         size="sm"
                         variant="outline"
-                        className="h-7 gap-1 border-white/15 bg-white/[0.04] px-2.5 text-[11px]"
+                        className="h-7 gap-1 border-foreground/15 bg-foreground/4 px-2.5 text-micro"
                         disabled={isRunning}
                         onClick={() => void handleRunNow(a)}
                       >
@@ -371,7 +371,7 @@ export function AutomationsView() {
                       <Button
                         size="sm"
                         variant="ghost"
-                        className="h-7 w-7 p-0 text-muted-foreground hover:text-zinc-200"
+                        className="h-7 w-7 p-0 text-muted-foreground hover:text-foreground"
                         aria-label="Toggle run history"
                         onClick={() => setExpandedId(isExpanded ? null : a.id)}
                       >
@@ -380,7 +380,7 @@ export function AutomationsView() {
                       <Button
                         size="sm"
                         variant="ghost"
-                        className="h-7 w-7 p-0 text-muted-foreground hover:text-red-400"
+                        className="h-7 w-7 p-0 text-muted-foreground hover:text-danger"
                         aria-label={`Delete ${a.name}`}
                         disabled={busyId === a.id}
                         onClick={() => void handleDelete(a)}
@@ -391,42 +391,42 @@ export function AutomationsView() {
                   </div>
 
                   {isExpanded && (
-                    <div className="space-y-3 border-t border-white/[0.06] bg-black/30 p-4">
+                    <div className="space-y-3 border-t border-foreground/8 bg-nx-deep/70 p-4">
                       <div>
-                        <div className="text-[11px] text-muted-foreground">Task Prompt</div>
-                        <p className="mt-1 rounded-lg border border-white/[0.06] bg-black/40 p-2.5 font-mono text-[11px] text-zinc-300">
+                        <div className="text-micro text-muted-foreground">Task Prompt</div>
+                        <p className="mt-1 rounded-lg border border-foreground/8 bg-nx-deep/70 p-2.5 font-mono text-micro text-foreground/85">
                           {a.prompt}
                         </p>
                       </div>
 
                       <div>
-                        <div className="text-[11px] text-muted-foreground">Recent Execution History</div>
+                        <div className="text-micro text-muted-foreground">Recent Execution History</div>
                         {a.runs && a.runs.length > 0 ? (
                           <div className="mt-1.5 space-y-1.5">
                             {a.runs.map((r) => (
                               <div
                                 key={r.id}
-                                className="flex items-start gap-2 rounded-lg border border-white/[0.06] bg-black/40 px-3 py-2 text-[11.5px]"
+                                className="flex items-start gap-2 rounded-lg border border-foreground/8 bg-nx-deep/70 px-3 py-2 text-xs"
                               >
                                 {r.status === 'success' ? (
-                                  <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                                  <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success" />
                                 ) : r.status === 'error' ? (
-                                  <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-red-400" />
+                                  <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-danger" />
                                 ) : (
-                                  <Loader2 className="mt-0.5 h-3.5 w-3.5 shrink-0 animate-spin text-sky-400" />
+                                  <Loader2 className="mt-0.5 h-3.5 w-3.5 shrink-0 animate-spin text-info" />
                                 )}
                                 <div className="min-w-0 flex-1">
-                                  <div className="flex justify-between gap-2 font-mono text-[10px] text-muted-foreground">
+                                  <div className="flex justify-between gap-2 font-mono text-micro text-muted-foreground">
                                     <span>{r.status}</span>
                                     <span className="tabular-nums">{formatDateShort(r.startedAt)}</span>
                                   </div>
-                                  <p className="mt-0.5 text-zinc-300">{r.summary || r.error || 'Running...'}</p>
+                                  <p className="mt-0.5 text-foreground/85">{r.summary || r.error || 'Running...'}</p>
                                 </div>
                               </div>
                             ))}
                           </div>
                         ) : (
-                          <p className="mt-1 text-xs text-muted-foreground/70">No executions recorded yet.</p>
+                          <p className="mt-1 text-xs text-muted-foreground">No executions recorded yet.</p>
                         )}
                       </div>
                     </div>
@@ -451,14 +451,14 @@ export function AutomationsView() {
           </DialogHeader>
 
           <div className="space-y-1.5">
-            <div className="text-[11px] text-muted-foreground">Starter Templates</div>
+            <div className="text-micro text-muted-foreground">Starter Templates</div>
             <div className="flex flex-wrap gap-1.5">
               {TEMPLATES.map((t) => (
                 <button
                   key={t.label}
                   type="button"
                   onClick={() => applyTemplate(t)}
-                  className="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] text-zinc-300 transition-colors hover:border-primary/40 hover:text-primary"
+                  className="rounded-md border border-foreground/10 bg-foreground/4 px-2.5 py-1 text-micro text-foreground/85 transition-colors hover:border-primary/40 hover:text-primary"
                 >
                   {t.label}
                 </button>
@@ -474,7 +474,7 @@ export function AutomationsView() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Daily Repo Architecture Audit"
-                className="h-8 border-white/10 bg-black/40 text-xs"
+                className="h-8 border-foreground/10 bg-nx-deep/70 text-xs"
               />
             </div>
 
@@ -491,7 +491,7 @@ export function AutomationsView() {
                     if (next === 'cron' && /^\d+$/.test(schedule)) setSchedule('0 9 * * *')
                     if (next === 'once') setSchedule(new Date(Date.now() + 3600_000).toISOString().slice(0, 16))
                   }}
-                  className="h-8 w-full rounded-md border border-white/10 bg-black/40 px-2.5 text-xs text-zinc-200"
+                  className="h-8 w-full rounded-md border border-foreground/10 bg-nx-deep/70 px-2.5 text-xs text-foreground"
                 >
                   <option value="interval">Interval (minutes)</option>
                   <option value="cron">Cron (5-field)</option>
@@ -511,7 +511,7 @@ export function AutomationsView() {
                   value={schedule}
                   onChange={(e) => setSchedule(e.target.value)}
                   placeholder={triggerType === 'cron' ? '0 9 * * *' : '60'}
-                  className="h-8 border-white/10 bg-black/40 font-mono text-xs"
+                  className="h-8 border-foreground/10 bg-nx-deep/70 font-mono text-xs"
                 />
               </div>
             </div>
@@ -522,7 +522,7 @@ export function AutomationsView() {
                 id="auto-assignee"
                 value={assigneeId}
                 onChange={(e) => setAssigneeId(e.target.value)}
-                className="h-8 w-full rounded-md border border-white/10 bg-black/40 px-2.5 text-xs text-zinc-200"
+                className="h-8 w-full rounded-md border border-foreground/10 bg-nx-deep/70 px-2.5 text-xs text-foreground"
               >
                 <option value="">Eva — Lead Agent (Auto-route team)</option>
                 {employees.map((e) => (
@@ -540,7 +540,7 @@ export function AutomationsView() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Short summary of what this schedule maintains"
-                className="h-8 border-white/10 bg-black/40 text-xs"
+                className="h-8 border-foreground/10 bg-nx-deep/70 text-xs"
               />
             </div>
 
@@ -552,7 +552,7 @@ export function AutomationsView() {
                 onChange={(e) => setPrompt(e.target.value)}
                 rows={3}
                 placeholder="Exact task instructions the agent will run on trigger..."
-                className="border-white/10 bg-black/40 text-xs"
+                className="border-foreground/10 bg-nx-deep/70 text-xs"
               />
             </div>
           </div>

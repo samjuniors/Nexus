@@ -26,9 +26,9 @@ import { useEvaControl } from '@/lib/agent/eva-control-store'
 import { cn } from '@/lib/utils'
 
 const TYPE_COLORS: Record<string, string> = {
-  brain: '#38bdf8',
-  employee: '#0ea5e9',
-  bot: '#10b981',
+  brain: 'hsl(var(--nx-accent))',
+  employee: 'hsl(var(--nx-accent))',
+  bot: 'hsl(var(--nx-green))',
   automation: '#f43f5e',
   project: '#f59e0b',
   tool: '#0284c7',
@@ -36,8 +36,8 @@ const TYPE_COLORS: Record<string, string> = {
   plugin: '#14b8a6',
   mcp: '#eab308',
   memory: '#a855f7',
-  conversation: '#64748b',
-  run: '#94a3b8',
+  conversation: 'var(--muted-foreground)',
+  run: 'var(--muted-foreground)',
   artifact: '#fb923c',
 }
 
@@ -264,8 +264,8 @@ export function KnowledgeGraphSection() {
   return (
     <section className="mt-7">
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <Network className="h-3.5 w-3.5 text-sky-500" />
-        <h2 className="text-[12.5px] font-semibold">Knowledge graph</h2>
+        <Network className="h-3.5 w-3.5 text-info" />
+        <h2 className="text-ui font-semibold">Knowledge graph</h2>
         <span className="flex-1" />
         <div className="flex items-center rounded-lg border border-border bg-background p-0.5">
           <button
@@ -276,7 +276,7 @@ export function KnowledgeGraphSection() {
             }}
             aria-pressed={layoutMode === 'orbital'}
             className={cn(
-              'inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10.5px] font-medium transition-colors',
+              'inline-flex items-center gap-1 rounded-md px-2 py-1 text-micro font-medium transition-colors',
               layoutMode === 'orbital' ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground'
             )}
           >
@@ -290,7 +290,7 @@ export function KnowledgeGraphSection() {
             }}
             aria-pressed={layoutMode === 'hierarchy'}
             className={cn(
-              'inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10.5px] font-medium transition-colors',
+              'inline-flex items-center gap-1 rounded-md px-2 py-1 text-micro font-medium transition-colors',
               layoutMode === 'hierarchy' ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground'
             )}
           >
@@ -305,14 +305,14 @@ export function KnowledgeGraphSection() {
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Filter nodes…"
             aria-label="Filter graph nodes"
-            className="h-7 pl-7 text-[11px]"
+            className="h-7 pl-7 text-micro"
           />
         </div>
 
         <Button
           variant="outline"
           size="sm"
-          className="h-7 gap-1 px-2 text-[11px]"
+          className="h-7 gap-1 px-2 text-micro"
           onClick={() => setGbrainGraphOpen(true)}
         >
           <Maximize2 className="h-3 w-3" />
@@ -322,7 +322,7 @@ export function KnowledgeGraphSection() {
         <Button
           variant="outline"
           size="sm"
-          className="h-7 gap-1 px-2 text-[11px]"
+          className="h-7 gap-1 px-2 text-micro"
           onClick={() => void load()}
           disabled={loading}
           aria-label="Refresh knowledge graph"
@@ -336,7 +336,7 @@ export function KnowledgeGraphSection() {
         {graph ? (
           <>
             {/* Stats + interactive type filters */}
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-border px-4 py-2 text-[10.5px]">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-border px-4 py-2 text-micro">
               <span className="font-mono tabular-nums text-muted-foreground">
                 {graph.stats.nodes} nodes · {graph.stats.edges} edges · {graph.stats.extracted} extracted ·{' '}
                 {graph.stats.inferred} inferred
@@ -363,7 +363,7 @@ export function KnowledgeGraphSection() {
                   type="button"
                   onClick={() => setView({ tx: 0, ty: 0, scale: 1 })}
                   aria-label="Reset inline graph zoom"
-                  className="flex h-6 items-center gap-1 rounded border border-border px-1.5 text-[10px] text-muted-foreground hover:bg-muted hover:text-foreground"
+                  className="flex h-6 items-center gap-1 rounded border border-border px-1.5 text-micro text-muted-foreground hover:bg-muted hover:text-foreground"
                 >
                   <Scan className="h-2.5 w-2.5" /> Fit
                 </button>
@@ -376,7 +376,7 @@ export function KnowledgeGraphSection() {
                 <button
                   type="button"
                   onClick={() => setTypeFilter(null)}
-                  className="rounded border border-primary/30 bg-primary/10 px-2 py-0.5 font-mono text-[10px] text-primary"
+                  className="rounded border border-primary/30 bg-primary/10 px-2 py-0.5 font-mono text-micro text-primary"
                 >
                   All types ×
                 </button>
@@ -387,13 +387,13 @@ export function KnowledgeGraphSection() {
                   type="button"
                   onClick={() => setTypeFilter((cur) => (cur === t ? null : t))}
                   className={cn(
-                    'flex items-center gap-1 rounded px-1.5 py-0.5 font-mono text-[10px] tabular-nums transition-colors',
+                    'flex items-center gap-1 rounded px-1.5 py-0.5 font-mono text-micro tabular-nums transition-colors',
                     typeFilter === t
                       ? 'bg-foreground text-background'
                       : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                   )}
                 >
-                  <span className="h-2 w-2 rounded-full" style={{ background: TYPE_COLORS[t] ?? '#64748b' }} />
+                  <span className="h-2 w-2 rounded-full" style={{ background: TYPE_COLORS[t] ?? 'var(--muted-foreground)' }} />
                   {t} {c}
                 </button>
               ))}
@@ -461,7 +461,7 @@ export function KnowledgeGraphSection() {
                       y1={e.y1}
                       x2={e.x2}
                       y2={e.y2}
-                      stroke={highlighted ? '#38bdf8' : e.kind === 'INFERRED' ? '#a78bfa' : '#64748b'}
+                      stroke={highlighted ? 'hsl(var(--nx-accent))' : e.kind === 'INFERRED' ? 'hsl(var(--nx-violet))' : 'var(--muted-foreground)'}
                       strokeOpacity={highlighted ? 0.85 : dimmed ? 0.08 : 0.24}
                       strokeWidth={highlighted ? 1.6 : 0.9}
                       strokeDasharray={
@@ -499,7 +499,7 @@ export function KnowledgeGraphSection() {
                           cy={l.y}
                           r={l.r + 5}
                           fill="none"
-                          stroke="#38bdf8"
+                          stroke="hsl(var(--nx-accent))"
                           strokeOpacity={0.65}
                           strokeDasharray="3 3"
                         />
@@ -508,7 +508,7 @@ export function KnowledgeGraphSection() {
                         cx={l.x}
                         cy={l.y}
                         r={l.r}
-                        fill={TYPE_COLORS[l.node.type] ?? '#64748b'}
+                        fill={TYPE_COLORS[l.node.type] ?? 'var(--muted-foreground)'}
                         fillOpacity={l.node.type === 'brain' || isPinned ? 0.98 : 0.85}
                         stroke="var(--background)"
                         strokeWidth={1.2}
@@ -543,22 +543,22 @@ export function KnowledgeGraphSection() {
                   <div className="flex flex-wrap items-center gap-2 text-xs">
                     <span
                       className="h-2 w-2 shrink-0 rounded-full"
-                      style={{ background: TYPE_COLORS[activeNode.type] ?? '#64748b' }}
+                      style={{ background: TYPE_COLORS[activeNode.type] ?? 'var(--muted-foreground)' }}
                     />
                     <span className="font-mono font-medium text-foreground">{activeNode.label}</span>
-                    <span className="font-mono text-[10px] text-muted-foreground">· {activeNode.type}</span>
+                    <span className="font-mono text-micro text-muted-foreground">· {activeNode.type}</span>
                     {pinned && (
                       <button
                         type="button"
                         onClick={() => setPinned(null)}
-                        className="ml-auto inline-flex items-center gap-1 rounded border border-border px-1.5 py-0.5 text-[10px] text-muted-foreground hover:text-foreground"
+                        className="ml-auto inline-flex items-center gap-1 rounded border border-border px-1.5 py-0.5 text-micro text-muted-foreground hover:text-foreground"
                       >
                         <X className="h-2.5 w-2.5" /> Unpin
                       </button>
                     )}
                   </div>
                   {activeConnections.length > 0 && (
-                    <div className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-[10px] text-muted-foreground">
+                    <div className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-micro text-muted-foreground">
                       {activeConnections.map((c, idx) => (
                         <span key={idx}>
                           {c.relation} → <span className="text-foreground">{c.targetLabel}</span>
@@ -568,7 +568,7 @@ export function KnowledgeGraphSection() {
                   )}
                 </div>
               ) : (
-                <span className="text-[11px] text-muted-foreground">
+                <span className="text-micro text-muted-foreground">
                   Drag to pan, zoom, or click any node to pin and inspect its relationships.
                 </span>
               )}
@@ -591,7 +591,7 @@ export function KnowledgeGraphSection() {
           {report.questions.length > 0 && (
             <div className="rounded-xl border border-border bg-card p-4">
               <div className="flex items-center gap-1.5">
-                <HelpCircle className="h-3.5 w-3.5 text-sky-500" />
+                <HelpCircle className="h-3.5 w-3.5 text-info" />
                 <h3 className="text-xs font-semibold">Ask the graph</h3>
               </div>
               <div className="mt-2.5 space-y-1.5">
@@ -601,7 +601,7 @@ export function KnowledgeGraphSection() {
                     disabled={runningRunId !== null}
                     title={q.why}
                     onClick={() => askGraphQuestion(q.question)}
-                    className="flex w-full items-start gap-2 rounded-lg border border-border/70 bg-background px-2.5 py-2 text-left text-[11.5px] text-foreground/90 transition-colors hover:border-sky-500/40 hover:bg-muted/40 disabled:opacity-50"
+                    className="flex w-full items-start gap-2 rounded-lg border border-border/70 bg-background px-2.5 py-2 text-left text-xs text-foreground/90 transition-colors hover:border-info/40 hover:bg-muted/40 disabled:opacity-50"
                   >
                     <Waypoints className="mt-0.5 h-3 w-3 shrink-0 text-muted-foreground" />
                     <span className="leading-snug">{q.question}</span>
@@ -615,19 +615,19 @@ export function KnowledgeGraphSection() {
             {report.communities.length > 0 && (
               <div className="rounded-xl border border-border bg-card p-4">
                 <div className="flex items-center gap-1.5">
-                  <Sparkles className="h-3.5 w-3.5 text-violet-500" />
+                  <Sparkles className="h-3.5 w-3.5 text-eva" />
                   <h3 className="text-xs font-semibold">Memory clusters</h3>
                 </div>
                 <div className="mt-2.5 space-y-1.5">
                   {report.communities.slice(0, 3).map((c) => (
                     <div key={c.id} className="rounded-lg border border-border/70 bg-background px-2.5 py-2">
                       <div className="flex items-baseline justify-between gap-2">
-                        <span className="truncate font-mono text-[11px] text-foreground">{c.label}</span>
-                        <span className="shrink-0 font-mono text-[10px] tabular-nums text-muted-foreground">
+                        <span className="truncate font-mono text-micro text-foreground">{c.label}</span>
+                        <span className="shrink-0 font-mono text-micro tabular-nums text-muted-foreground">
                           {c.members.length} memories
                         </span>
                       </div>
-                      <p className="mt-0.5 line-clamp-1 text-[10.5px] text-muted-foreground">
+                      <p className="mt-0.5 line-clamp-1 text-micro text-muted-foreground">
                         {c.members.slice(0, 4).map((m) => m.label).join(' · ')}
                       </p>
                     </div>
@@ -637,14 +637,14 @@ export function KnowledgeGraphSection() {
             )}
 
             {report.surprising.length > 0 && (
-              <div className="rounded-xl border border-amber-500/25 bg-amber-500/[0.04] p-4">
+              <div className="rounded-xl border border-warning/25 bg-warning/4 p-4">
                 <div className="flex items-center gap-1.5">
-                  <Sparkles className="h-3.5 w-3.5 text-amber-500" />
+                  <Sparkles className="h-3.5 w-3.5 text-warning" />
                   <h3 className="text-xs font-semibold">Surprising connections</h3>
                 </div>
                 <ul className="mt-2.5 space-y-1.5">
                   {report.surprising.slice(0, 3).map((s, i) => (
-                    <li key={i} className="rounded-lg border border-border/70 bg-background px-2.5 py-2 text-[11px] leading-snug text-foreground/90">
+                    <li key={i} className="rounded-lg border border-border/70 bg-background px-2.5 py-2 text-micro leading-snug text-foreground/90">
                       {s.reason}
                     </li>
                   ))}

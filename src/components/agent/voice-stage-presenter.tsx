@@ -114,7 +114,7 @@ function DateTimeBody({ card }: { card: VoiceStageDateTimeCard }) {
   return (
     <div className="flex flex-col items-center px-5 py-6 text-center sm:px-7 sm:py-8">
       <div className="flex items-center gap-2 text-xs font-medium tracking-wide text-muted-foreground">
-        <Calendar className="h-3.5 w-3.5 text-sky-500" />
+        <Calendar className="h-3.5 w-3.5 text-info" />
         <span>{weekdayText}</span>
       </div>
 
@@ -129,7 +129,7 @@ function DateTimeBody({ card }: { card: VoiceStageDateTimeCard }) {
         {dateText}
       </div>
 
-      <div className="mt-1.5 font-mono text-[11px] text-muted-foreground">
+      <div className="mt-1.5 font-mono text-micro text-muted-foreground">
         {tzDisplay}
       </div>
 
@@ -254,7 +254,7 @@ function GalleryBody({
           />
           {item.caption && (
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent px-2 py-1.5">
-              <p className="truncate text-[11px] font-medium text-white">{item.caption}</p>
+              <p className="truncate text-micro font-medium text-white">{item.caption}</p>
             </div>
           )}
         </button>
@@ -269,7 +269,7 @@ function WeatherBody({ card }: { card: VoiceStageWeatherCard }) {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            <CloudSun className="h-4 w-4 text-sky-500" />
+            <CloudSun className="h-4 w-4 text-info" />
             <span>{card.condition}</span>
           </div>
           {typeof card.temperature === 'number' && (
@@ -286,7 +286,7 @@ function WeatherBody({ card }: { card: VoiceStageWeatherCard }) {
           <div className="flex items-center gap-3">
             {typeof card.humidity === 'number' && (
               <span className="inline-flex items-center gap-1 tabular-nums">
-                <Droplets className="h-3.5 w-3.5 text-sky-500" />
+                <Droplets className="h-3.5 w-3.5 text-info" />
                 {card.humidity}%
               </span>
             )}
@@ -352,7 +352,7 @@ function RichCardBody({
         <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-border/60 pt-3.5">
           {card.highlights.map((h, idx) => (
             <div key={`${card.id}-hl-${idx}`} className="min-w-0">
-              <dt className="truncate text-[11px] text-muted-foreground">{h.label}</dt>
+              <dt className="truncate text-micro text-muted-foreground">{h.label}</dt>
               <dd className="mt-0.5 truncate text-sm font-semibold tabular-nums text-foreground">
                 {h.value}
               </dd>
@@ -400,7 +400,7 @@ function ListBody({ card }: { card: VoiceStageListCard }) {
       <ul className="divide-y divide-border/50">
         {card.items.map((item, idx) => (
           <li key={`${card.id}-li-${idx}`} className="flex items-start gap-3 py-2.5 first:pt-0 last:pb-0">
-            <span className="mt-0.5 shrink-0 text-sky-500">
+            <span className="mt-0.5 shrink-0 text-info">
               {item.checked ? (
                 <CheckCircle2 className="h-4 w-4" />
               ) : (
@@ -443,14 +443,14 @@ function CodeBody({ card }: { card: VoiceStageCodeCard }) {
   return (
     <div className="p-3.5 sm:p-4">
       <div className="relative overflow-hidden rounded-xl border border-border/70 bg-muted/40">
-        <div className="flex items-center justify-between border-b border-border/60 px-3 py-1.5 text-[11px] font-mono text-muted-foreground">
+        <div className="flex items-center justify-between border-b border-border/60 px-3 py-1.5 text-micro font-mono text-muted-foreground">
           <span>{card.language || 'code'}</span>
           <button
             type="button"
             onClick={handleCopy}
             className="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           >
-            {copied ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
+            {copied ? <Check className="h-3.5 w-3.5 text-success" /> : <Copy className="h-3.5 w-3.5" />}
             <span>{copied ? 'Copied' : 'Copy'}</span>
           </button>
         </div>
@@ -461,7 +461,7 @@ function CodeBody({ card }: { card: VoiceStageCodeCard }) {
         )}
         {card.output && (
           <div className="border-t border-border/60 bg-background/60 px-3 py-2.5">
-            <div className="mb-1 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+            <div className="mb-1 font-mono text-micro uppercase tracking-wider text-muted-foreground">
               Output
             </div>
             <pre className="max-h-32 overflow-auto font-mono text-xs leading-relaxed text-foreground/90">
@@ -477,18 +477,18 @@ function CodeBody({ card }: { card: VoiceStageCodeCard }) {
 function KindIcon({ kind }: { kind: VoiceStageCard['kind'] }) {
   switch (kind) {
     case 'date_time':
-      return <Calendar className="h-3.5 w-3.5 text-sky-500" />
+      return <Calendar className="h-3.5 w-3.5 text-info" />
     case 'image':
     case 'gallery':
-      return <Images className="h-3.5 w-3.5 text-sky-500" />
+      return <Images className="h-3.5 w-3.5 text-info" />
     case 'weather':
-      return <CloudSun className="h-3.5 w-3.5 text-sky-500" />
+      return <CloudSun className="h-3.5 w-3.5 text-info" />
     case 'list':
-      return <ListChecks className="h-3.5 w-3.5 text-sky-500" />
+      return <ListChecks className="h-3.5 w-3.5 text-info" />
     case 'code':
-      return <Code2 className="h-3.5 w-3.5 text-sky-500" />
+      return <Code2 className="h-3.5 w-3.5 text-info" />
     default:
-      return <Sparkles className="h-3.5 w-3.5 text-sky-500" />
+      return <Sparkles className="h-3.5 w-3.5 text-info" />
   }
 }
 
@@ -538,7 +538,7 @@ export function VoiceStagePresenter({
             </h2>
             {card.subtitle && (
               <>
-                <span className="text-muted-foreground/50">·</span>
+                <span className="text-muted-foreground">·</span>
                 <span className="hidden truncate text-xs text-muted-foreground sm:inline">
                   {card.subtitle}
                 </span>
@@ -559,7 +559,7 @@ export function VoiceStagePresenter({
               className={cn(
                 'inline-flex h-11 w-11 items-center justify-center rounded-xl transition-colors sm:h-9 sm:w-9',
                 card.pinned
-                  ? 'bg-sky-500/12 text-sky-600 dark:text-sky-400'
+                  ? 'bg-info/12 text-info'
                   : 'text-muted-foreground hover:bg-muted hover:text-foreground'
               )}
             >

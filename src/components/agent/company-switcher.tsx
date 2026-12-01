@@ -99,10 +99,10 @@ export function CompanySwitcher({ variant = 'topbar', collapsed = false }: Compa
           {!collapsed && (
             <>
               <div className="min-w-0 flex-1">
-                <div className="truncate text-[12px] font-medium leading-tight text-foreground">
+                <div className="truncate text-xs font-medium leading-tight text-foreground">
                   {activeCompanyName}
                 </div>
-                <div className="truncate font-mono text-[9.5px] text-muted-foreground">
+                <div className="truncate font-mono text-micro text-muted-foreground">
                   {activeProduct ? activeProduct.name : 'All products'}
                   {pendingApprovals > 0 ? ` · ${pendingApprovals} pending` : ''}
                 </div>
@@ -124,7 +124,7 @@ export function CompanySwitcher({ variant = 'topbar', collapsed = false }: Compa
           aria-haspopup="menu"
           title="Active Company & Product Context"
           className={cn(
-            'inline-flex h-6 max-w-[260px] items-center gap-1.5 whitespace-nowrap rounded-md border px-2 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+            'inline-flex h-6 max-w-[260px] items-center gap-1.5 whitespace-nowrap rounded-md border px-2 text-micro font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
             open
               ? 'border-primary/45 bg-primary/10 text-foreground'
               : 'border-border/70 bg-background/60 text-foreground hover:bg-muted'
@@ -134,12 +134,12 @@ export function CompanySwitcher({ variant = 'topbar', collapsed = false }: Compa
           <span className="truncate">{activeCompanyName}</span>
           {activeProduct && (
             <>
-              <span className="text-muted-foreground/60">·</span>
+              <span className="text-muted-foreground">·</span>
               <span className="truncate text-muted-foreground">{activeProduct.name}</span>
             </>
           )}
           {pendingApprovals > 0 && (
-            <span className="ml-0.5 inline-flex items-center gap-0.5 font-mono text-[10px] tabular-nums text-amber-600 dark:text-amber-400">
+            <span className="ml-0.5 inline-flex items-center gap-0.5 font-mono text-micro tabular-nums text-warning ">
               <ShieldAlert className="h-2.5 w-2.5 shrink-0" />
               {pendingApprovals}
             </span>
@@ -158,13 +158,13 @@ export function CompanySwitcher({ variant = 'topbar', collapsed = false }: Compa
           )}
         >
           <div className="flex items-center justify-between border-b border-border/70 px-2 pb-1.5">
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+            <span className="font-mono text-micro font-semibold uppercase tracking-wider text-muted-foreground">
               Companies ({companies.length})
             </span>
             <button
               type="button"
               onClick={openCompanyHq}
-              className="text-[11px] font-medium text-primary hover:underline"
+              className="text-micro font-medium text-primary hover:underline"
             >
               Open HQ
             </button>
@@ -191,7 +191,7 @@ export function CompanySwitcher({ variant = 'topbar', collapsed = false }: Compa
                   >
                     <div className="min-w-0 flex-1">
                       <div className="truncate font-medium">{c.name}</div>
-                      <div className="truncate font-mono text-[10px] text-muted-foreground">
+                      <div className="truncate font-mono text-micro text-muted-foreground">
                         {c.industry} · {c.productCount} prod
                         {c.pendingApprovalsCount > 0 ? ` · ${c.pendingApprovalsCount} pending` : ''}
                       </div>
@@ -216,7 +216,7 @@ export function CompanySwitcher({ variant = 'topbar', collapsed = false }: Compa
                               setOpen(false)
                             }}
                             className={cn(
-                              'flex w-full items-center justify-between gap-2 rounded-md px-2 py-1 text-left text-[11.5px] transition-colors',
+                              'flex w-full items-center justify-between gap-2 rounded-md px-2 py-1 text-left text-xs transition-colors',
                               isSelectedProduct
                                 ? 'bg-primary/10 font-medium text-primary'
                                 : 'text-muted-foreground hover:bg-muted hover:text-foreground'
@@ -226,7 +226,7 @@ export function CompanySwitcher({ variant = 'topbar', collapsed = false }: Compa
                               <Layers className="h-3 w-3 shrink-0" />
                               <span className="truncate">{p.name}</span>
                             </span>
-                            <span className="shrink-0 font-mono text-[9.5px] uppercase text-muted-foreground">
+                            <span className="shrink-0 font-mono text-micro uppercase text-muted-foreground">
                               {p.stage}
                             </span>
                           </button>

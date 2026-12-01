@@ -725,7 +725,7 @@ export function VoiceFocusStage({
           />
           <span className="font-medium text-foreground">Voice Focus</span>
           <span className="opacity-45">·</span>
-          <span className="truncate font-mono text-[11px]">
+          <span className="truncate font-mono text-micro">
             {emotion.label} · {EYE_EXPRESSION_LABELS[evaExpression]}
             {vision.cameraActive && vision.founderGaze?.present ? ' · Looking at you' : ''}
           </span>
@@ -738,9 +738,9 @@ export function VoiceFocusStage({
             data-eva-target="focus-reasoning"
             aria-pressed={splitOpen && splitMode === 'reasoning'}
             className={cn(
-              'inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md border px-2.5 text-[11.5px] font-medium whitespace-nowrap transition-colors',
+              'inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium whitespace-nowrap transition-colors',
               splitOpen && splitMode === 'reasoning'
-                ? 'border-sky-500/40 bg-sky-500/10 text-sky-600 dark:text-sky-400'
+                ? 'border-info/40 bg-info/10 text-info'
                 : 'border-border text-muted-foreground hover:bg-muted hover:text-foreground'
             )}
           >
@@ -754,9 +754,9 @@ export function VoiceFocusStage({
             data-eva-target="focus-browser"
             aria-pressed={splitOpen && splitMode === 'browser'}
             className={cn(
-              'inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md border px-2.5 text-[11.5px] font-medium whitespace-nowrap transition-colors',
+              'inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium whitespace-nowrap transition-colors',
               splitOpen && splitMode === 'browser'
-                ? 'border-sky-500/40 bg-sky-500/10 text-sky-600 dark:text-sky-400'
+                ? 'border-info/40 bg-info/10 text-info'
                 : 'border-border text-muted-foreground hover:bg-muted hover:text-foreground'
             )}
           >
@@ -769,7 +769,7 @@ export function VoiceFocusStage({
               type="button"
               onClick={() => setGbrainGraphOpen(true)}
               data-eva-target="focus-gbrain"
-              className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md border border-border px-2.5 text-[11.5px] font-medium whitespace-nowrap text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md border border-border px-2.5 text-xs font-medium whitespace-nowrap text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
               <Network className="h-3.5 w-3.5" />
               <span>GBrain</span>
@@ -780,7 +780,7 @@ export function VoiceFocusStage({
             type="button"
             onClick={() => setLayoutMode('standard')}
             data-eva-target="exit-voice-focus"
-            className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md border border-border bg-muted/50 px-2.5 text-[11.5px] font-medium whitespace-nowrap text-foreground transition-colors hover:bg-muted"
+            className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md border border-border bg-muted/50 px-2.5 text-xs font-medium whitespace-nowrap text-foreground transition-colors hover:bg-muted"
           >
             <LayoutGrid className="h-3.5 w-3.5" />
             <span>Workspace</span>
@@ -817,7 +817,7 @@ export function VoiceFocusStage({
                         : 'Mute microphone'
                       : 'Tap to talk to Eva'
                 }
-                className="relative flex h-[76px] w-[76px] cursor-pointer items-center justify-center rounded-2xl border border-border/60 bg-card/75 shadow-md backdrop-blur-md transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/60 sm:h-[84px] sm:w-[84px]"
+                className="relative flex h-[76px] w-[76px] cursor-pointer items-center justify-center rounded-2xl border border-border/60 bg-card/75 shadow-md backdrop-blur-md transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-info/60 sm:h-[84px] sm:w-[84px]"
               >
                 <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-75">
                   <VoiceVisualizerAura
@@ -855,7 +855,7 @@ export function VoiceFocusStage({
               </button>
               <div className="hidden flex-col text-left sm:flex">
                 <span className="text-xs font-semibold text-foreground">Eva</span>
-                <span className="font-mono text-[10.5px] text-muted-foreground">
+                <span className="font-mono text-micro text-muted-foreground">
                   {voice.isSpeaking
                     ? 'Speaking'
                     : isVoiceThinking
@@ -919,7 +919,7 @@ export function VoiceFocusStage({
                   }
                   style={characterShadow ? { filter: characterShadow } : undefined}
                   className={cn(
-                    'group relative z-10 flex h-56 w-56 cursor-pointer items-center justify-center border-0 bg-transparent ring-0 outline-none focus-visible:rounded-3xl focus-visible:ring-2 focus-visible:ring-sky-500/60',
+                    'group relative z-10 flex h-56 w-56 cursor-pointer items-center justify-center border-0 bg-transparent ring-0 outline-none focus-visible:rounded-3xl focus-visible:ring-2 focus-visible:ring-info/60',
                     wake.sleepMode && 'opacity-80'
                   )}
                 >
@@ -949,7 +949,7 @@ export function VoiceFocusStage({
               {handTracking.active && (
                 <div
                   data-voice-hand-status="1"
-                  className="mt-1 flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground"
+                  className="mt-1 flex items-center gap-1.5 font-mono text-micro text-muted-foreground"
                 >
                   <Hand className="h-3 w-3 shrink-0" style={{ color: handTracking.accentHex }} />
                   <span className="font-medium text-foreground">{handTracking.label}</span>
@@ -964,7 +964,7 @@ export function VoiceFocusStage({
 
               {/* Mobile (< lg): zero idle chrome — only show gaze status subtly when camera eye is actively on */}
               {vision.cameraActive && (
-                <div className="mt-1 flex items-center justify-center text-[11.5px] text-sky-500 lg:hidden">
+                <div className="mt-1 flex items-center justify-center text-xs text-info lg:hidden">
                   <span>{gazeStatusText}</span>
                 </div>
               )}
@@ -995,7 +995,7 @@ export function VoiceFocusStage({
                     onClick={() => setManualEmotion(null)}
                     aria-pressed={manualEmotion === null}
                     className={cn(
-                      'inline-flex h-6 items-center gap-1 rounded-md border px-2 text-[10.5px] font-medium whitespace-nowrap transition-colors',
+                      'inline-flex h-6 items-center gap-1 rounded-md border px-2 text-micro font-medium whitespace-nowrap transition-colors',
                       manualEmotion === null
                         ? 'border-foreground/30 bg-foreground/10 text-foreground'
                         : 'border-border/70 text-muted-foreground hover:bg-muted hover:text-foreground'
@@ -1015,7 +1015,7 @@ export function VoiceFocusStage({
                         onClick={() => setManualEmotion(manualEmotion === id ? null : id)}
                         aria-pressed={active}
                         className={cn(
-                          'inline-flex h-6 items-center gap-1.5 rounded-md border px-2 text-[10.5px] font-medium whitespace-nowrap transition-colors',
+                          'inline-flex h-6 items-center gap-1.5 rounded-md border px-2 text-micro font-medium whitespace-nowrap transition-colors',
                           active
                             ? 'border-foreground/30 bg-muted text-foreground'
                             : 'border-border/70 text-muted-foreground hover:bg-muted/70 hover:text-foreground'
@@ -1038,11 +1038,11 @@ export function VoiceFocusStage({
                   type="button"
                   onClick={() => openReasoningForChain(latestChain.id)}
                   className={cn(
-                    'mt-3 max-w-md items-center gap-2 rounded-lg border border-border/80 bg-card/70 px-3 py-1.5 text-left text-[11.5px] text-muted-foreground transition-colors hover:border-sky-500/40 hover:text-foreground',
+                    'mt-3 max-w-md items-center gap-2 rounded-lg border border-border/80 bg-card/70 px-3 py-1.5 text-left text-xs text-muted-foreground transition-colors hover:border-info/40 hover:text-foreground',
                     latestChain.status === 'active' ? 'inline-flex' : 'hidden lg:inline-flex'
                   )}
                 >
-                  <Hand className="h-3.5 w-3.5 shrink-0 text-amber-500" />
+                  <Hand className="h-3.5 w-3.5 shrink-0 text-warning" />
                   <span className="truncate">
                     <span className="font-medium text-foreground">{latestNode.title}</span>
                     {latestChain.correctionCount > 0
@@ -1073,9 +1073,9 @@ export function VoiceFocusStage({
                     visibleSubtitle.live &&
                     (voice.isSpeaking || voice.isUserSpeaking || demoStep !== null)
                   }
-                  color={visibleSubtitle.speaker === 'You' ? '#38bdf8' : emotion.accentHex}
+                  color={visibleSubtitle.speaker === 'You' ? 'hsl(var(--nx-accent))' : emotion.accentHex}
                 />
-                <span className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground/80">
+                <span className="font-mono text-micro font-medium uppercase tracking-[0.14em] text-muted-foreground">
                   {visibleSubtitle.speaker}
                 </span>
               </div>
@@ -1086,7 +1086,7 @@ export function VoiceFocusStage({
               <p
                 key={`prev-${visibleSubtitle.id}`}
                 data-voice-caption-previous="1"
-                className="mb-1 line-clamp-1 max-w-xl text-center text-[12.5px] leading-snug text-muted-foreground/55 transition-opacity duration-100 sm:text-[13.5px]"
+                className="mb-1 line-clamp-1 max-w-xl text-center text-ui leading-snug text-muted-foreground transition-opacity duration-100 sm:text-ui"
               >
                 {visibleSubtitle.previous}
               </p>
@@ -1099,17 +1099,17 @@ export function VoiceFocusStage({
                   <SpeechCadenceDots
                     active={visibleSubtitle.id === 'listening' && voice.isUserSpeaking}
                     thinking={Boolean(visibleSubtitle.isThinking)}
-                    color={visibleSubtitle.isThinking ? '#8b5cf6' : '#38bdf8'}
+                    color={visibleSubtitle.isThinking ? 'hsl(var(--nx-violet))' : 'hsl(var(--nx-accent))'}
                   />
                 )}
                 <p
                   data-voice-caption-active="1"
                   data-caption-style={captionAnimationStyle}
                   className={cn(
-                    'text-center text-[13.5px] font-normal tracking-tight',
+                    'text-center text-ui font-normal tracking-tight',
                     visibleSubtitle.isThinking
-                      ? 'text-violet-500 dark:text-violet-300'
-                      : 'text-muted-foreground/80'
+                      ? 'text-eva'
+                      : 'text-muted-foreground'
                   )}
                 >
                   {visibleSubtitle.text}
@@ -1128,7 +1128,7 @@ export function VoiceFocusStage({
                   styleMode={captionAnimationStyle}
                   replayKey={`${visibleSubtitle.id}-${subtitleReplaySeq}`}
                   syncProgress={visibleSubtitle.phraseProgress}
-                  accentColor={visibleSubtitle.speaker === 'You' ? '#38bdf8' : emotion.accentHex}
+                  accentColor={visibleSubtitle.speaker === 'You' ? 'hsl(var(--nx-accent))' : emotion.accentHex}
                   data-voice-caption-active="1"
                   className="w-full max-w-xl flex-none text-center text-[15.5px] font-medium leading-[1.38] tracking-tight text-balance text-foreground sm:text-[17px]"
                 />
@@ -1150,7 +1150,7 @@ export function VoiceFocusStage({
           <div data-voice-stage-settings="1" className="px-5 pt-3 pb-2">
             {/* 1. Voice Visualizer Style Selector */}
             <div className="space-y-2">
-              <div className="flex items-center justify-between text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+              <div className="flex items-center justify-between text-micro font-medium uppercase tracking-wider text-muted-foreground">
                 <span>Voice Visualizer Style</span>
                 <span className="font-mono normal-case text-foreground/80">
                   {VOICE_VISUALIZER_OPTIONS.find((o) => o.id === voiceVisualizerStyle)?.label}
@@ -1171,9 +1171,9 @@ export function VoiceFocusStage({
                       }}
                       title={opt.description}
                       className={cn(
-                        'flex h-11 items-center justify-center rounded-xl border px-1 text-[11.5px] font-medium transition-colors active:scale-95',
+                        'flex h-11 items-center justify-center rounded-xl border px-1 text-xs font-medium transition-colors active:scale-95',
                         active
-                          ? 'border-sky-500/50 bg-sky-500/14 text-foreground'
+                          ? 'border-info/50 bg-info/14 text-foreground'
                           : 'border-border/70 bg-background/60 text-muted-foreground hover:bg-muted hover:text-foreground'
                       )}
                     >
@@ -1187,7 +1187,7 @@ export function VoiceFocusStage({
             {/* 2. Cinema Subtitle Style + Toggle + Live Phrase Demo */}
             <div className="mt-4 space-y-2.5 border-t border-border/70 pt-4">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                <span className="text-micro font-medium uppercase tracking-wider text-muted-foreground">
                   Live Subtitles
                 </span>
                 <div className="flex items-center gap-2">
@@ -1214,7 +1214,7 @@ export function VoiceFocusStage({
                     className={cn(
                       'inline-flex h-9 items-center gap-1 rounded-xl border px-3 text-xs font-medium transition-colors',
                       captionsEnabled
-                        ? 'border-sky-500/45 bg-sky-500/12 text-sky-600 dark:text-sky-400'
+                        ? 'border-info/45 bg-info/12 text-info'
                         : 'border-border/70 text-muted-foreground hover:text-foreground'
                     )}
                   >
@@ -1240,7 +1240,7 @@ export function VoiceFocusStage({
                       className={cn(
                         'flex h-11 items-center justify-center rounded-xl border text-xs font-medium transition-colors active:scale-95',
                         active
-                          ? 'border-sky-500/50 bg-sky-500/14 text-foreground'
+                          ? 'border-info/50 bg-info/14 text-foreground'
                           : 'border-border/70 bg-background/60 text-muted-foreground hover:bg-muted hover:text-foreground'
                       )}
                     >
@@ -1253,7 +1253,7 @@ export function VoiceFocusStage({
 
             {/* 3. Camera Eye & Founder Gaze Permission Controls */}
             <div className="mt-4 space-y-2.5 border-t border-border/70 pt-4">
-              <div className="flex items-center justify-between text-[11px]">
+              <div className="flex items-center justify-between text-micro">
                 <span className="font-medium uppercase tracking-wider text-muted-foreground">
                   Camera &amp; Gaze
                 </span>
@@ -1268,9 +1268,9 @@ export function VoiceFocusStage({
                     void vision.toggleCamera()
                   }}
                   className={cn(
-                    'flex h-12 flex-1 items-center justify-center gap-2 rounded-2xl border text-[13px] font-medium transition-colors active:scale-[0.98]',
+                    'flex h-12 flex-1 items-center justify-center gap-2 rounded-2xl border text-ui font-medium transition-colors active:scale-[0.98]',
                     vision.cameraActive
-                      ? 'border-sky-500/45 bg-sky-500/14 text-sky-600 dark:text-sky-400'
+                      ? 'border-info/45 bg-info/14 text-info'
                       : 'border-border/80 bg-background/70 text-foreground hover:bg-muted'
                   )}
                 >
@@ -1303,7 +1303,7 @@ export function VoiceFocusStage({
               </div>
 
               <div className="pt-1">
-                <div className="mb-1.5 flex items-center justify-between text-[11px] text-muted-foreground">
+                <div className="mb-1.5 flex items-center justify-between text-micro text-muted-foreground">
                   <span>Eye-Contact Target</span>
                   <span className="font-mono text-foreground/80">
                     {GAZE_TRACKING_MODE_OPTIONS.find((m) => m.id === vision.gazeMode)?.label}
@@ -1326,7 +1326,7 @@ export function VoiceFocusStage({
                         className={cn(
                           'flex h-11 items-center justify-center rounded-xl border text-xs font-medium transition-colors active:scale-95',
                           active
-                            ? 'border-sky-500/50 bg-sky-500/14 text-foreground'
+                            ? 'border-info/50 bg-info/14 text-foreground'
                             : 'border-border/70 bg-background/60 text-muted-foreground hover:bg-muted hover:text-foreground'
                         )}
                       >
@@ -1337,14 +1337,14 @@ export function VoiceFocusStage({
                 </div>
               </div>
 
-              <p className="text-[11.5px] leading-snug text-muted-foreground">
+              <p className="text-xs leading-snug text-muted-foreground">
                 {GAZE_TRACKING_MODE_OPTIONS.find((m) => m.id === vision.gazeMode)?.description}.
               </p>
             </div>
 
             {/* 4. Eva Feeling Tone (kept off the clean voice-first stage) */}
             <div className="mt-4 space-y-2.5 border-t border-border/70 pt-4">
-              <div className="flex items-center justify-between text-[11px]">
+              <div className="flex items-center justify-between text-micro">
                 <span className="font-medium uppercase tracking-wider text-muted-foreground">
                   Eva Tone
                 </span>
@@ -1361,7 +1361,7 @@ export function VoiceFocusStage({
                   className={cn(
                     'inline-flex h-9 items-center gap-1 rounded-xl border px-3 text-xs font-medium transition-colors',
                     manualEmotion === null
-                      ? 'border-sky-500/50 bg-sky-500/14 text-foreground'
+                      ? 'border-info/50 bg-info/14 text-foreground'
                       : 'border-border/70 bg-background/60 text-muted-foreground'
                   )}
                 >
@@ -1383,7 +1383,7 @@ export function VoiceFocusStage({
                       className={cn(
                         'inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-medium transition-colors',
                         active
-                          ? 'border-sky-500/50 bg-sky-500/14 text-foreground'
+                          ? 'border-info/50 bg-info/14 text-foreground'
                           : 'border-border/70 bg-background/60 text-muted-foreground'
                       )}
                     >
@@ -1405,7 +1405,7 @@ export function VoiceFocusStage({
                 }}
                 className="flex h-11 items-center justify-center gap-2 rounded-2xl border border-border/80 bg-background/70 text-xs font-medium text-foreground transition-colors hover:bg-muted active:scale-95"
               >
-                <MessageSquare className="h-4 w-4 text-sky-500" />
+                <MessageSquare className="h-4 w-4 text-info" />
                 <span>Chat History</span>
               </button>
               <button
@@ -1417,7 +1417,7 @@ export function VoiceFocusStage({
                 }}
                 className="flex h-11 items-center justify-center gap-2 rounded-2xl border border-border/80 bg-background/70 text-xs font-medium text-foreground transition-colors hover:bg-muted active:scale-95"
               >
-                <Smartphone className="h-4 w-4 text-emerald-500" />
+                <Smartphone className="h-4 w-4 text-success" />
                 <span>Android Control</span>
               </button>
             </div>
@@ -1439,7 +1439,7 @@ export function VoiceFocusStage({
             >
               <div className="mb-3 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <SlidersHorizontal className="h-3.5 w-3.5 text-sky-500" />
+                  <SlidersHorizontal className="h-3.5 w-3.5 text-info" />
                   <span className="text-xs font-semibold tracking-tight text-foreground">
                     Voice Stage Settings
                   </span>
@@ -1456,7 +1456,7 @@ export function VoiceFocusStage({
 
               {/* 1. Voice Visualizer Style Selector */}
               <div className="space-y-1.5">
-                <div className="flex items-center justify-between text-[10.5px] font-medium uppercase tracking-wider text-muted-foreground">
+                <div className="flex items-center justify-between text-micro font-medium uppercase tracking-wider text-muted-foreground">
                   <span>Voice Visualizer Style</span>
                   <span className="font-mono normal-case text-foreground/80">
                     {VOICE_VISUALIZER_OPTIONS.find((o) => o.id === voiceVisualizerStyle)?.label}
@@ -1474,9 +1474,9 @@ export function VoiceFocusStage({
                         onClick={() => setVoiceVisualizerStyle(opt.id)}
                         title={opt.description}
                         className={cn(
-                          'flex h-9 items-center justify-center rounded-lg border px-1 text-[11px] font-medium transition-colors',
+                          'flex h-9 items-center justify-center rounded-lg border px-1 text-micro font-medium transition-colors',
                           active
-                            ? 'border-sky-500/50 bg-sky-500/14 text-foreground'
+                            ? 'border-info/50 bg-info/14 text-foreground'
                             : 'border-border/70 bg-background/60 text-muted-foreground hover:bg-muted hover:text-foreground'
                         )}
                       >
@@ -1490,7 +1490,7 @@ export function VoiceFocusStage({
               {/* 2. Cinema Subtitle Style + Toggle + Live Phrase Demo */}
               <div className="mt-3.5 space-y-2 border-t border-border/70 pt-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10.5px] font-medium uppercase tracking-wider text-muted-foreground">
+                  <span className="text-micro font-medium uppercase tracking-wider text-muted-foreground">
                     Live Subtitles
                   </span>
                   <div className="flex items-center gap-1.5">
@@ -1498,7 +1498,7 @@ export function VoiceFocusStage({
                       type="button"
                       data-preview-subtitle-btn="1"
                       onClick={triggerSubtitleDemo}
-                      className="inline-flex h-6 items-center gap-1 rounded-md border border-border/70 px-2 text-[10.5px] font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                      className="inline-flex h-6 items-center gap-1 rounded-md border border-border/70 px-2 text-micro font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                     >
                       <Play className="h-2.5 w-2.5" />
                       Preview
@@ -1509,9 +1509,9 @@ export function VoiceFocusStage({
                       aria-checked={captionsEnabled}
                       onClick={() => setCaptionsEnabled(!captionsEnabled)}
                       className={cn(
-                        'inline-flex h-6 items-center gap-1 rounded-md border px-2 text-[10.5px] font-medium transition-colors',
+                        'inline-flex h-6 items-center gap-1 rounded-md border px-2 text-micro font-medium transition-colors',
                         captionsEnabled
-                          ? 'border-sky-500/45 bg-sky-500/12 text-sky-600 dark:text-sky-400'
+                          ? 'border-info/45 bg-info/12 text-info'
                           : 'border-border/70 text-muted-foreground hover:text-foreground'
                       )}
                     >
@@ -1534,9 +1534,9 @@ export function VoiceFocusStage({
                           setSubtitleReplaySeq((n) => n + 1)
                         }}
                         className={cn(
-                          'flex h-8 items-center justify-center rounded-lg border text-[11px] font-medium transition-colors',
+                          'flex h-8 items-center justify-center rounded-lg border text-micro font-medium transition-colors',
                           active
-                            ? 'border-sky-500/50 bg-sky-500/14 text-foreground'
+                            ? 'border-info/50 bg-info/14 text-foreground'
                             : 'border-border/70 bg-background/60 text-muted-foreground hover:bg-muted hover:text-foreground'
                         )}
                       >
@@ -1549,7 +1549,7 @@ export function VoiceFocusStage({
 
               {/* 3. Camera Eye & Founder Gaze Permission Controls */}
               <div className="mt-3.5 space-y-2 border-t border-border/70 pt-3">
-                <div className="flex items-center justify-between text-[10.5px]">
+                <div className="flex items-center justify-between text-micro">
                   <span className="font-medium uppercase tracking-wider text-muted-foreground">
                     Camera &amp; Gaze
                   </span>
@@ -1563,7 +1563,7 @@ export function VoiceFocusStage({
                     className={cn(
                       'flex h-9 flex-1 items-center justify-center gap-1.5 rounded-xl border text-xs font-medium transition-colors',
                       vision.cameraActive
-                        ? 'border-sky-500/45 bg-sky-500/14 text-sky-600 dark:text-sky-400'
+                        ? 'border-info/45 bg-info/14 text-info'
                         : 'border-border/80 bg-background/70 text-foreground hover:bg-muted'
                     )}
                   >
@@ -1594,7 +1594,7 @@ export function VoiceFocusStage({
 
                 {/* Eye-contact target mode */}
                 <div className="pt-1">
-                  <div className="mb-1 flex items-center justify-between text-[10px] text-muted-foreground">
+                  <div className="mb-1 flex items-center justify-between text-micro text-muted-foreground">
                     <span>Eye-Contact Target</span>
                     <span className="font-mono text-foreground/80">
                       {GAZE_TRACKING_MODE_OPTIONS.find((m) => m.id === vision.gazeMode)?.label}
@@ -1612,9 +1612,9 @@ export function VoiceFocusStage({
                           onClick={() => vision.setGazeMode(opt.id)}
                           title={opt.description}
                           className={cn(
-                            'flex h-8 items-center justify-center rounded-lg border text-[11px] font-medium transition-colors',
+                            'flex h-8 items-center justify-center rounded-lg border text-micro font-medium transition-colors',
                             active
-                              ? 'border-sky-500/50 bg-sky-500/14 text-foreground'
+                              ? 'border-info/50 bg-info/14 text-foreground'
                               : 'border-border/70 bg-background/60 text-muted-foreground hover:bg-muted hover:text-foreground'
                           )}
                         >
@@ -1625,7 +1625,7 @@ export function VoiceFocusStage({
                   </div>
                 </div>
 
-                <p className="text-[10.5px] leading-snug text-muted-foreground">
+                <p className="text-micro leading-snug text-muted-foreground">
                   {GAZE_TRACKING_MODE_OPTIONS.find((m) => m.id === vision.gazeMode)?.description}.
                 </p>
               </div>
@@ -1647,7 +1647,7 @@ export function VoiceFocusStage({
           >
             <div className="overflow-hidden rounded-2xl border border-border/80 bg-card/92 shadow-lg backdrop-blur-md">
               {voiceBlockedOrError && (
-                <div className="flex items-center justify-between gap-2 border-b border-border/60 px-3.5 py-1.5 text-[11.5px]">
+                <div className="flex items-center justify-between gap-2 border-b border-border/60 px-3.5 py-1.5 text-xs">
                   <span className="truncate text-muted-foreground">
                     {voice.lastError || 'Voice unavailable — type to Eva'}
                   </span>
@@ -1657,7 +1657,7 @@ export function VoiceFocusStage({
                       triggerHaptic('light')
                       void voice.startVoice(activeConvId)
                     }}
-                    className="inline-flex shrink-0 items-center gap-1 text-[11.5px] font-medium text-sky-500 hover:text-sky-400"
+                    className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-info hover:text-info"
                   >
                     <RefreshCw className="h-3 w-3" />
                     Retry
@@ -1679,7 +1679,7 @@ export function VoiceFocusStage({
                   onChange={(e) => setFallbackInput(e.target.value)}
                   placeholder="Message Eva…"
                   aria-label="Message Eva"
-                  className="h-11 min-w-0 flex-1 bg-transparent px-1.5 text-[14px] text-foreground placeholder:text-muted-foreground/75 focus:outline-none"
+                  className="h-11 min-w-0 flex-1 bg-transparent px-1.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
                 />
                 {!voiceBlockedOrError && (
                   <button
@@ -1728,7 +1728,7 @@ export function VoiceFocusStage({
             className={cn(
               'flex h-12 w-12 shrink-0 items-center justify-center rounded-full border transition-colors active:scale-95',
               vision.cameraActive
-                ? 'border-sky-500/50 bg-sky-500/15 text-sky-500'
+                ? 'border-info/50 bg-info/15 text-info'
                 : 'border-border/70 bg-card/65 text-muted-foreground hover:text-foreground'
             )}
           >
@@ -1758,12 +1758,12 @@ export function VoiceFocusStage({
             className={cn(
               'relative flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-full border shadow-lg transition-all active:scale-95',
               voice.isActive && !voice.muted
-                ? 'border-emerald-400/60 bg-emerald-500 text-zinc-950 shadow-emerald-500/25'
+                ? 'border-success/60 bg-success text-foreground shadow-success/25'
                 : voice.isActive && voice.muted
-                  ? 'border-amber-400/60 bg-amber-500/20 text-amber-500'
+                  ? 'border-warning/60 bg-warning/20 text-warning'
                   : voiceBlockedOrError
-                    ? 'border-amber-400/60 bg-card text-amber-500 shadow-black/20'
-                    : 'border-sky-400/35 bg-foreground text-background shadow-black/25'
+                    ? 'border-warning/60 bg-card text-warning shadow-black/20'
+                    : 'border-info/35 bg-foreground text-background shadow-black/25'
             )}
           >
             {voice.isActive && voice.muted ? (
@@ -1807,7 +1807,7 @@ export function VoiceFocusStage({
               className={cn(
                 'flex h-12 w-12 shrink-0 items-center justify-center rounded-full border transition-colors active:scale-95',
                 showDynamicComposer
-                  ? 'border-sky-500/50 bg-sky-500/15 text-sky-500'
+                  ? 'border-info/50 bg-info/15 text-info'
                   : 'border-border/70 bg-card/65 text-muted-foreground hover:text-foreground'
               )}
             >
@@ -1836,14 +1836,14 @@ export function VoiceFocusStage({
               className={cn(
                 'inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-lg border px-3.5 text-xs font-medium transition-colors',
                 voice.isActive && !voice.muted
-                  ? 'border-emerald-500/45 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
+                  ? 'border-success/45 bg-success/12 text-success'
                   : 'border-border bg-card text-foreground hover:bg-muted'
               )}
             >
               {voice.isActive && voice.muted ? (
-                <MicOff className="h-3.5 w-3.5 text-amber-500" />
+                <MicOff className="h-3.5 w-3.5 text-warning" />
               ) : voice.isSpeaking ? (
-                <MessageCircle className="h-3.5 w-3.5 text-emerald-500" />
+                <MessageCircle className="h-3.5 w-3.5 text-success" />
               ) : (
                 <Mic className="h-3.5 w-3.5" />
               )}
@@ -1883,7 +1883,7 @@ export function VoiceFocusStage({
               className={cn(
                 'inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium whitespace-nowrap transition-colors',
                 vision.cameraActive
-                  ? 'border-sky-500/45 bg-sky-500/12 text-sky-600 dark:text-sky-400'
+                  ? 'border-info/45 bg-info/12 text-info'
                   : 'border-border text-muted-foreground hover:bg-muted hover:text-foreground'
               )}
             >
@@ -1901,7 +1901,7 @@ export function VoiceFocusStage({
               className={cn(
                 'inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium whitespace-nowrap transition-colors',
                 vision.screenActive
-                  ? 'border-emerald-500/45 bg-emerald-500/12 text-emerald-600 dark:text-emerald-400'
+                  ? 'border-success/45 bg-success/12 text-success'
                   : 'border-border text-muted-foreground hover:bg-muted hover:text-foreground'
               )}
             >
@@ -1919,7 +1919,7 @@ export function VoiceFocusStage({
               className={cn(
                 'inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium whitespace-nowrap transition-colors',
                 !wake.sleepMode
-                  ? 'border-sky-500/35 bg-sky-500/10 text-sky-600 dark:text-sky-400'
+                  ? 'border-info/35 bg-info/10 text-info'
                   : 'border-border text-muted-foreground hover:bg-muted hover:text-foreground'
               )}
             >
@@ -1937,7 +1937,7 @@ export function VoiceFocusStage({
               className={cn(
                 'inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium whitespace-nowrap transition-colors',
                 senses.hands.status === 'active' || (splitOpen && splitMode === 'browser')
-                  ? 'border-amber-500/45 bg-amber-500/12 text-amber-700 dark:text-amber-300'
+                  ? 'border-warning/45 bg-warning/12 text-warning'
                   : 'border-border text-muted-foreground hover:bg-muted hover:text-foreground'
               )}
             >
@@ -1976,7 +1976,7 @@ export function VoiceFocusStage({
               className={cn(
                 'inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium whitespace-nowrap transition-colors',
                 stageSettingsOpen
-                  ? 'border-sky-500/45 bg-sky-500/12 text-sky-600 dark:text-sky-400'
+                  ? 'border-info/45 bg-info/12 text-info'
                   : 'border-border text-muted-foreground hover:bg-muted hover:text-foreground'
               )}
             >

@@ -156,14 +156,14 @@ export function PluginsView() {
               {installed.length} installed
             </Badge>
           </div>
-          <p className="text-[13px] text-muted-foreground">
+          <p className="text-ui text-muted-foreground">
             Extend the agent with capabilities. Installed plugins arm new tools the agent can pick during missions.
           </p>
         </header>
 
         {/* installed */}
         <section aria-label="Installed plugins" className="space-y-3">
-          <h2 className="terminal-label text-[10px] text-muted-foreground">{'// installed'}</h2>
+          <h2 className="terminal-label text-micro text-muted-foreground">{'// installed'}</h2>
           <div className="grid gap-3 sm:grid-cols-2">
             {installed.map((p) => {
               const Icon = pluginIcon(p.icon)
@@ -172,7 +172,7 @@ export function PluginsView() {
                   key={p.id}
                   className={cn(
                     'rounded-xl border p-4 transition-colors',
-                    p.enabled ? 'border-white/10 bg-card' : 'border-white/6 bg-black/20 opacity-60'
+                    p.enabled ? 'border-foreground/10 bg-card' : 'border-foreground/8 bg-nx-deep/50 opacity-60'
                   )}
                 >
                   <div className="flex items-start gap-3">
@@ -182,27 +182,27 @@ export function PluginsView() {
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <h3 className="text-sm font-medium">{p.name}</h3>
-                        <Badge variant="outline" className="h-4 px-1.5 text-[9px] border-white/15 bg-white/5 text-muted-foreground">
+                        <Badge variant="outline" className="h-4 px-1.5 text-micro border-foreground/15 bg-foreground/5 text-muted-foreground">
                           {p.category}
                         </Badge>
                         {p.source === 'custom' && (
-                          <Badge variant="outline" className="h-4 px-1.5 text-[9px] border-white/[0.1] bg-white/[0.04] text-zinc-300">
+                          <Badge variant="outline" className="h-4 px-1.5 text-micro border-foreground/10 bg-foreground/4 text-foreground/85">
                             custom
                           </Badge>
                         )}
                         {p.source === 'github' && (
-                          <Badge variant="outline" className="h-4 px-1.5 text-[9px] border-zinc-400/30 bg-zinc-400/10 text-zinc-300">
+                          <Badge variant="outline" className="h-4 px-1.5 text-micro border-border/30 bg-muted-foreground/10 text-foreground/85">
                             github
                           </Badge>
                         )}
                       </div>
-                      <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">{p.description}</p>
+                      <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{p.description}</p>
                       <div className="mt-2.5 flex items-center gap-3">
-                        <span className="inline-flex items-center gap-1 text-[10.5px] text-muted-foreground">
-                          <Zap className="h-3 w-3 text-zinc-400" /> {p.usageCount} uses
+                        <span className="inline-flex items-center gap-1 text-micro text-muted-foreground">
+                          <Zap className="h-3 w-3 text-muted-foreground" /> {p.usageCount} uses
                         </span>
                         {p.toolSlug && (
-                          <code className="rounded bg-black/30 px-1.5 py-0.5 font-mono text-[10px] text-zinc-300">
+                          <code className="rounded bg-nx-deep/70 px-1.5 py-0.5 font-mono text-micro text-foreground/85">
                             {p.toolSlug}()
                           </code>
                         )}
@@ -216,7 +216,7 @@ export function PluginsView() {
                         aria-label={`Toggle ${p.name}`}
                       />
                       <button
-                        className="inline-flex items-center gap-1 text-[10.5px] text-muted-foreground transition-colors hover:text-red-300 disabled:opacity-40"
+                        className="inline-flex items-center gap-1 text-micro text-muted-foreground transition-colors hover:text-danger disabled:opacity-40"
                         disabled={busyId === p.id}
                         onClick={() => setConfirm({ id: p.id, name: p.name, source: p.source })}
                         aria-label={`Uninstall ${p.name}`}
@@ -256,7 +256,7 @@ export function PluginsView() {
                     <Button
                       size="sm"
                       variant="outline"
-                      className="h-8 gap-1.5 border-white/10 bg-transparent text-xs"
+                      className="h-8 gap-1.5 border-foreground/10 bg-transparent text-xs"
                       onClick={() => {
                         setJsonText(JSON_TEMPLATE)
                         jsonInputRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
@@ -276,11 +276,11 @@ export function PluginsView() {
         {/* marketplace (local catalog) */}
         <section ref={catalogRef} aria-label="Plugin catalog" className="space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="terminal-label text-[10px] text-muted-foreground">{'// catalog'}</h2>
+            <h2 className="terminal-label text-micro text-muted-foreground">{'// catalog'}</h2>
             <Button
               size="sm"
               variant="outline"
-              className="h-7 gap-1.5 border-primary/30 bg-primary/10 px-2.5 text-[11px] text-primary hover:bg-primary/20 hover:text-primary"
+              className="h-7 gap-1.5 border-primary/30 bg-primary/10 px-2.5 text-micro text-primary hover:bg-primary/20 hover:text-primary"
               onClick={() => setTab('marketplace')}
             >
               <Store className="h-3.5 w-3.5" />
@@ -291,21 +291,21 @@ export function PluginsView() {
             {marketplace.map((p) => {
               const Icon = pluginIcon(p.icon)
               return (
-                <div key={p.id} className="rounded-xl border border-white/8 bg-black/20 p-4">
+                <div key={p.id} className="rounded-xl border border-border bg-card p-4">
                   <div className="flex items-start gap-3">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5">
-                      <Icon className="h-4.5 w-4.5 text-zinc-300" />
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-foreground/10 bg-foreground/5">
+                      <Icon className="h-4.5 w-4.5 text-foreground/85" />
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <h3 className="text-sm font-medium">{p.name}</h3>
-                        <Badge variant="outline" className="h-4 px-1.5 text-[9px] border-white/15 bg-white/5 text-muted-foreground">
+                        <Badge variant="outline" className="h-4 px-1.5 text-micro border-foreground/15 bg-foreground/5 text-muted-foreground">
                           {p.category}
                         </Badge>
                       </div>
-                      <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">{p.description}</p>
+                      <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{p.description}</p>
                       {p.toolSlug && (
-                        <code className="mt-2 inline-block rounded bg-black/30 px-1.5 py-0.5 font-mono text-[10px] text-zinc-300">
+                        <code className="mt-2 inline-block rounded bg-nx-deep/70 px-1.5 py-0.5 font-mono text-micro text-foreground/85">
                           +{p.toolSlug}()
                         </code>
                       )}
@@ -349,12 +349,12 @@ export function PluginsView() {
 
         {/* custom JSON */}
         <section aria-label="Install custom plugin" className="space-y-3">
-          <h2 className="terminal-label text-[10px] text-muted-foreground">{'// install from json'}</h2>
-          <div className="rounded-xl border border-white/8 bg-black/20 p-4">
-            <p className="mb-3 text-[12px] text-muted-foreground">
-              Paste a plugin definition. <code className="text-zinc-300">type: &quot;llm&quot;</code> plugins run on the AI
-              core with your instructions; <code className="text-zinc-300">type: &quot;http&quot;</code> plugins POST{' '}
-              <code className="text-zinc-300">{'{ input }'}</code> to your endpoint. Skills and MCP servers can be
+          <h2 className="terminal-label text-micro text-muted-foreground">{'// install from json'}</h2>
+          <div className="rounded-xl border border-border bg-card p-4">
+            <p className="mb-3 text-xs text-muted-foreground">
+              Paste a plugin definition. <code className="text-foreground/85">type: &quot;llm&quot;</code> plugins run on the AI
+              core with your instructions; <code className="text-foreground/85">type: &quot;http&quot;</code> plugins POST{' '}
+              <code className="text-foreground/85">{'{ input }'}</code> to your endpoint. Skills and MCP servers can be
               installed from the Marketplace.
             </p>
             <Textarea
@@ -363,7 +363,7 @@ export function PluginsView() {
               onChange={(e) => setJsonText(e.target.value)}
               placeholder={JSON_TEMPLATE}
               rows={9}
-              className="resize-y border-white/10 bg-black/40 font-mono text-[11.5px] focus-visible:ring-primary/40"
+              className="resize-y border-foreground/10 bg-nx-deep/70 font-mono text-xs focus-visible:ring-primary/40"
               aria-label="Custom plugin JSON"
             />
             <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -379,7 +379,7 @@ export function PluginsView() {
               <Button
                 size="sm"
                 variant="outline"
-                className="border-white/10 bg-transparent text-xs"
+                className="border-foreground/10 bg-transparent text-xs"
                 onClick={() => setJsonText(JSON_TEMPLATE)}
               >
                 LLM template
@@ -387,7 +387,7 @@ export function PluginsView() {
               <Button
                 size="sm"
                 variant="outline"
-                className="border-white/10 bg-transparent text-xs"
+                className="border-foreground/10 bg-transparent text-xs"
                 onClick={() => setJsonText(HTTP_EXAMPLE)}
               >
                 HTTP template
@@ -399,7 +399,7 @@ export function PluginsView() {
 
       {/* uninstall confirm */}
       <AlertDialog open={confirm !== null} onOpenChange={(open) => !open && setConfirm(null)}>
-        <AlertDialogContent className="border-white/10 bg-card">
+        <AlertDialogContent className="border-foreground/10 bg-card">
           <AlertDialogHeader>
             <AlertDialogTitle>Uninstall {confirm?.name}?</AlertDialogTitle>
             <AlertDialogDescription>
@@ -409,9 +409,9 @@ export function PluginsView() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel className="border-white/10 bg-transparent">Cancel</AlertDialogCancel>
+            <AlertDialogCancel className="border-foreground/10 bg-transparent">Cancel</AlertDialogCancel>
             <AlertDialogAction
-              className="gap-1.5 bg-red-500/90 text-white hover:bg-red-500"
+              className="gap-1.5 bg-danger/90 text-status-foreground hover:bg-danger"
               onClick={() => void doUninstall()}
             >
               <Trash2 className="h-3.5 w-3.5" />

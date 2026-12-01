@@ -17,10 +17,10 @@ import { api } from '@/lib/agent/client'
 import { useToast } from '@/hooks/use-toast'
 
 const TYPE_STYLES: Record<string, string> = {
-  fact: 'border-white/[0.1] bg-white/[0.04] text-zinc-300',
-  preference: 'border-white/[0.1] bg-white/[0.04] text-zinc-300',
-  insight: 'border-white/[0.1] bg-white/[0.04] text-zinc-300',
-  note: 'border-white/15 bg-white/5 text-zinc-300',
+  fact: 'border-foreground/10 bg-foreground/4 text-foreground/85',
+  preference: 'border-foreground/10 bg-foreground/4 text-foreground/85',
+  insight: 'border-foreground/10 bg-foreground/4 text-foreground/85',
+  note: 'border-foreground/15 bg-foreground/5 text-foreground/85',
 }
 
 export function MemoryView() {
@@ -83,7 +83,7 @@ export function MemoryView() {
               {memories.length} records
             </Badge>
           </div>
-          <p className="text-[13px] text-muted-foreground">
+          <p className="text-ui text-muted-foreground">
             The agent saves what it learns about you and your missions — automatically. These memories are injected
             into every future mission. You can also add your own.
           </p>
@@ -92,30 +92,30 @@ export function MemoryView() {
         {/* stats */}
         <div className="flex flex-wrap gap-2">
           {['fact', 'preference', 'insight', 'decision', 'note'].map((t) => (
-            <span key={t} className={`rounded-full border px-2.5 py-1 text-[10.5px] font-mono ${TYPE_STYLES[t]}`}>
+            <span key={t} className={`rounded-full border px-2.5 py-1 text-micro font-mono ${TYPE_STYLES[t]}`}>
               {t}: {counts[t] ?? 0}
             </span>
           ))}
         </div>
 
         {/* add memory */}
-        <div className="rounded-xl border border-white/8 bg-black/20 p-4">
+        <div className="rounded-xl border border-border bg-card p-4">
           <div className="flex flex-col gap-2 sm:flex-row">
             <Input
               value={content}
               onChange={(e) => setContent(e.target.value)}
               placeholder="e.g. I prefer concise answers with bullet points"
-              className="flex-1 border-white/10 bg-black/40 text-[13px] focus-visible:ring-primary/40"
+              className="flex-1 border-foreground/10 bg-nx-deep/70 text-ui focus-visible:ring-primary/40"
               onKeyDown={(e) => {
                 if (e.key === 'Enter') void add()
               }}
               aria-label="New memory content"
             />
             <Select value={type} onValueChange={setType}>
-              <SelectTrigger className="w-full sm:w-32 border-white/10 bg-black/40 text-xs" aria-label="Memory type">
+              <SelectTrigger className="w-full sm:w-32 border-foreground/10 bg-nx-deep/70 text-xs" aria-label="Memory type">
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent className="border-white/10 bg-card">
+              <SelectContent className="border-foreground/10 bg-card">
                 {['fact', 'preference', 'insight', 'decision', 'note'].map((t) => (
                   <SelectItem key={t} value={t} className="text-xs">
                     {t}
@@ -134,19 +134,19 @@ export function MemoryView() {
           {memories.map((m) => (
             <div
               key={m.id}
-              className="group flex items-start gap-3 rounded-xl border border-white/8 bg-card px-4 py-3"
+              className="group flex items-start gap-3 rounded-xl border border-foreground/8 bg-card px-4 py-3"
             >
-              <span className={`mt-0.5 shrink-0 rounded border px-1.5 py-0.5 font-mono text-[9px] ${TYPE_STYLES[m.type] ?? TYPE_STYLES.note}`}>
+              <span className={`mt-0.5 shrink-0 rounded border px-1.5 py-0.5 font-mono text-micro ${TYPE_STYLES[m.type] ?? TYPE_STYLES.note}`}>
                 {m.type}
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-[13px] leading-relaxed text-zinc-200">{m.content}</p>
-                <p className="mt-1 text-[10px] text-muted-foreground/70">
+                <p className="text-ui leading-relaxed text-foreground">{m.content}</p>
+                <p className="mt-1 text-micro text-muted-foreground">
                   {m.source === 'agent' ? 'saved by agent' : 'added by you'} · {new Date(m.createdAt).toLocaleString()}
                 </p>
               </div>
               <button
-                className="mt-0.5 text-muted-foreground opacity-0 transition-opacity hover:text-red-300 group-hover:opacity-100"
+                className="mt-0.5 text-muted-foreground opacity-0 transition-opacity hover:text-danger group-hover:opacity-100"
                 onClick={() => void remove(m.id)}
                 aria-label="Delete memory"
               >
@@ -155,7 +155,7 @@ export function MemoryView() {
             </div>
           ))}
           {memories.length === 0 && (
-            <p className="rounded-xl border border-dashed border-white/10 p-8 text-center text-xs text-muted-foreground">
+            <p className="rounded-xl border border-dashed border-foreground/10 p-8 text-center text-xs text-muted-foreground">
               Memory is empty. Run a mission — the agent will store what it learns here.
             </p>
           )}
@@ -169,7 +169,7 @@ export function MemoryView() {
                 <Button size="sm" variant="destructive" className="h-7 text-xs" onClick={() => void clearAll()}>
                   Yes, wipe
                 </Button>
-                <Button size="sm" variant="outline" className="h-7 border-white/10 bg-transparent text-xs" onClick={() => setConfirmClear(false)}>
+                <Button size="sm" variant="outline" className="h-7 border-foreground/10 bg-transparent text-xs" onClick={() => setConfirmClear(false)}>
                   Cancel
                 </Button>
               </div>
@@ -177,7 +177,7 @@ export function MemoryView() {
               <Button
                 size="sm"
                 variant="outline"
-                className="h-7 gap-1.5 border-white/10 bg-transparent text-xs text-muted-foreground hover:text-red-300"
+                className="h-7 gap-1.5 border-foreground/10 bg-transparent text-xs text-muted-foreground hover:text-danger"
                 onClick={() => setConfirmClear(true)}
               >
                 <Trash2 className="h-3.5 w-3.5" /> Clear all memory

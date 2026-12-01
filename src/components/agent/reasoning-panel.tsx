@@ -32,14 +32,14 @@ const KIND_META: Record<
   goal: {
     label: 'Goal',
     icon: Target,
-    accent: 'text-sky-600 dark:text-sky-400',
-    lineColor: 'border-sky-500/35 bg-sky-500/10',
+    accent: 'text-info',
+    lineColor: 'border-info/35 bg-info/10',
   },
   action: {
     label: 'Action',
     icon: GitBranch,
-    accent: 'text-indigo-600 dark:text-indigo-400',
-    lineColor: 'border-indigo-500/35 bg-indigo-500/10',
+    accent: 'text-eva',
+    lineColor: 'border-eva/35 bg-eva/10',
   },
   decision: {
     label: 'Decision',
@@ -56,14 +56,14 @@ const KIND_META: Record<
   self_correction: {
     label: 'Self-Correction',
     icon: RotateCcw,
-    accent: 'text-amber-600 dark:text-amber-400',
-    lineColor: 'border-amber-500/40 bg-amber-500/10',
+    accent: 'text-warning',
+    lineColor: 'border-warning/40 bg-warning/10',
   },
   verification: {
     label: 'Verification',
     icon: ShieldCheck,
-    accent: 'text-emerald-600 dark:text-emerald-400',
-    lineColor: 'border-emerald-500/40 bg-emerald-500/10',
+    accent: 'text-success',
+    lineColor: 'border-success/40 bg-success/10',
   },
 }
 
@@ -98,7 +98,7 @@ function formatClock(iso: string): string {
 function StatusLabel({ status }: { status: ReasoningChain['status'] }) {
   if (status === 'active') {
     return (
-      <span className="inline-flex items-center gap-1 font-mono text-[10.5px] text-sky-600 dark:text-sky-400">
+      <span className="inline-flex items-center gap-1 font-mono text-micro text-info ">
         <Loader2 className="h-3 w-3 animate-spin" />
         Active
       </span>
@@ -106,7 +106,7 @@ function StatusLabel({ status }: { status: ReasoningChain['status'] }) {
   }
   if (status === 'corrected') {
     return (
-      <span className="inline-flex items-center gap-1 font-mono text-[10.5px] text-amber-600 dark:text-amber-400">
+      <span className="inline-flex items-center gap-1 font-mono text-micro text-warning ">
         <RotateCcw className="h-3 w-3" />
         Self-Corrected
       </span>
@@ -114,14 +114,14 @@ function StatusLabel({ status }: { status: ReasoningChain['status'] }) {
   }
   if (status === 'failed') {
     return (
-      <span className="inline-flex items-center gap-1 font-mono text-[10.5px] text-red-600 dark:text-red-400">
+      <span className="inline-flex items-center gap-1 font-mono text-micro text-danger ">
         <XCircle className="h-3 w-3" />
         Failed
       </span>
     )
   }
   return (
-    <span className="inline-flex items-center gap-1 font-mono text-[10.5px] text-emerald-600 dark:text-emerald-400">
+    <span className="inline-flex items-center gap-1 font-mono text-micro text-success ">
       <CheckCircle2 className="h-3 w-3" />
       Verified
     </span>
@@ -148,7 +148,7 @@ function ReasoningNodeRow({ node, isLast }: { node: ReasoningNode; isLast: boole
         className={cn(
           'relative z-10 mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border',
           isFailedVerification
-            ? 'border-red-500/40 bg-red-500/10 text-red-600 dark:text-red-400'
+            ? 'border-danger/40 bg-danger/10 text-danger'
             : cn(meta.lineColor, meta.accent)
         )}
       >
@@ -160,38 +160,38 @@ function ReasoningNodeRow({ node, isLast }: { node: ReasoningNode; isLast: boole
         <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
           <span
             className={cn(
-              'font-mono text-[10px] font-medium uppercase tracking-wider',
-              isFailedVerification ? 'text-red-600 dark:text-red-400' : meta.accent
+              'font-mono text-micro font-medium uppercase tracking-wider',
+              isFailedVerification ? 'text-danger' : meta.accent
             )}
           >
             {meta.label}
           </span>
-          <span className="text-muted-foreground/50">·</span>
-          <span className="font-mono text-[10px] text-muted-foreground">{node.actor}</span>
+          <span className="text-muted-foreground">·</span>
+          <span className="font-mono text-micro text-muted-foreground">{node.actor}</span>
           {node.tool && (
             <>
-              <span className="text-muted-foreground/50">·</span>
-              <span className="font-mono text-[10px] text-muted-foreground">{node.tool}</span>
+              <span className="text-muted-foreground">·</span>
+              <span className="font-mono text-micro text-muted-foreground">{node.tool}</span>
             </>
           )}
-          <span className="ml-auto font-mono text-[10px] tabular-nums text-muted-foreground/75">
+          <span className="ml-auto font-mono text-micro tabular-nums text-muted-foreground">
             {formatClock(node.createdAt)}
           </span>
         </div>
 
-        <div className="mt-1 text-[12.5px] font-medium leading-snug text-foreground">
+        <div className="mt-1 text-ui font-medium leading-snug text-foreground">
           {node.title}
         </div>
         {node.detail && (
-          <p className="mt-0.5 text-[11.5px] leading-relaxed text-muted-foreground break-words">
+          <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground break-words">
             {node.detail}
           </p>
         )}
 
         {node.correction && (
-          <div className="mt-2 space-y-1 border-l-2 border-amber-500/50 pl-2.5 text-[11px]">
+          <div className="mt-2 space-y-1 border-l-2 border-warning/50 pl-2.5 text-micro">
             <div>
-              <span className="font-medium text-amber-700 dark:text-amber-300">Failure signal: </span>
+              <span className="font-medium text-warning ">Failure signal: </span>
               <span className="text-muted-foreground">{node.correction.whatFailed}</span>
             </div>
             <div>
@@ -202,7 +202,7 @@ function ReasoningNodeRow({ node, isLast }: { node: ReasoningNode; isLast: boole
         )}
 
         {node.url && (
-          <div className="mt-1 truncate font-mono text-[10px] text-muted-foreground/80">
+          <div className="mt-1 truncate font-mono text-micro text-muted-foreground">
             {node.url}
           </div>
         )}
@@ -257,9 +257,9 @@ export function ReasoningPanel() {
       <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-2.5">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <GitBranch className="h-3.5 w-3.5 shrink-0 text-sky-500" />
+            <GitBranch className="h-3.5 w-3.5 shrink-0 text-info" />
             <h2 className="truncate text-xs font-semibold tracking-tight">Reasoning Chain</h2>
-            <span className="font-mono text-[10px] tabular-nums text-muted-foreground">
+            <span className="font-mono text-micro tabular-nums text-muted-foreground">
               {chains.length} trace{chains.length === 1 ? '' : 's'}
             </span>
           </div>
@@ -271,9 +271,9 @@ export function ReasoningPanel() {
               onClick={() => void copyTrace()}
               aria-label="Copy reasoning trace JSON"
               title="Copy trace JSON"
-              className="inline-flex h-7 items-center gap-1 rounded-md border border-border px-2 text-[11px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="inline-flex h-7 items-center gap-1 rounded-md border border-border px-2 text-micro text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
-              {copied ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
+              {copied ? <Check className="h-3 w-3 text-success" /> : <Copy className="h-3 w-3" />}
               <span>{copied ? 'Copied' : 'JSON'}</span>
             </button>
           )}
@@ -309,7 +309,7 @@ export function ReasoningPanel() {
             <GitBranch className="h-4.5 w-4.5 text-muted-foreground" />
           </div>
           <p className="mt-3 text-xs font-medium text-foreground">No reasoning traces logged yet</p>
-          <p className="mt-1 max-w-xs text-[11.5px] leading-relaxed text-muted-foreground">
+          <p className="mt-1 max-w-xs text-xs leading-relaxed text-muted-foreground">
             Run a multi-step web task, ask Eva to play media, or start a mission to inspect her live goal decomposition, decision nodes, and self-correction pivots.
           </p>
         </div>
@@ -328,7 +328,7 @@ export function ReasoningPanel() {
                     onClick={() => selectChain(chain.id)}
                     aria-pressed={selected}
                     className={cn(
-                      'inline-flex max-w-[210px] shrink-0 items-center gap-1.5 rounded-md border px-2.5 py-1 text-[11px] transition-colors',
+                      'inline-flex max-w-[210px] shrink-0 items-center gap-1.5 rounded-md border px-2.5 py-1 text-micro transition-colors',
                       selected
                         ? 'border-primary/40 bg-primary/10 text-foreground'
                         : 'border-border/70 bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground'
@@ -347,20 +347,20 @@ export function ReasoningPanel() {
               {/* Active goal summary header */}
               <div className="shrink-0 border-b border-border bg-muted/20 px-4 py-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                  <span className="font-mono text-micro uppercase tracking-wider text-muted-foreground">
                     {SOURCE_META[activeChain.source].label} · {activeChain.actor}
                   </span>
                   <StatusLabel status={activeChain.status} />
                 </div>
-                <p className="mt-1 text-[13px] font-medium leading-snug text-foreground">
+                <p className="mt-1 text-ui font-medium leading-snug text-foreground">
                   {activeChain.goal}
                 </p>
-                <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[10.5px] tabular-nums text-muted-foreground">
+                <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-micro tabular-nums text-muted-foreground">
                   <span>{activeChain.nodes.length} nodes</span>
                   <span>·</span>
                   <span>{activeChain.decisionCount} decisions</span>
                   <span>·</span>
-                  <span className={activeChain.correctionCount > 0 ? 'text-amber-600 dark:text-amber-400' : undefined}>
+                  <span className={activeChain.correctionCount > 0 ? 'text-warning' : undefined}>
                     {activeChain.correctionCount} self-corrections
                   </span>
                   <span>·</span>
@@ -378,7 +378,7 @@ export function ReasoningPanel() {
                         onClick={() => setFilter(f.id)}
                         aria-pressed={active}
                         className={cn(
-                          'rounded-md px-2 py-0.5 text-[10.5px] font-medium transition-colors',
+                          'rounded-md px-2 py-0.5 text-micro font-medium transition-colors',
                           active
                             ? 'bg-foreground text-background'
                             : 'text-muted-foreground hover:bg-muted hover:text-foreground'

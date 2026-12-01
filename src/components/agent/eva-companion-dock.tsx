@@ -204,7 +204,7 @@ export function EvaCompanionDock() {
         }
         style={{ filter: silhouetteDropShadow }}
         className={cn(
-          'relative flex h-[92px] w-[92px] cursor-pointer items-center justify-center border-0 bg-transparent outline-none focus-visible:rounded-2xl focus-visible:ring-2 focus-visible:ring-sky-500/60',
+          'relative flex h-[92px] w-[92px] cursor-pointer items-center justify-center border-0 bg-transparent outline-none focus-visible:rounded-2xl focus-visible:ring-2 focus-visible:ring-info/60',
           wake.sleepMode && 'opacity-80'
         )}
       >
@@ -256,7 +256,7 @@ export function EvaCompanionDock() {
           }}
           aria-label={`${pendingCount} pending permission requests`}
           title="Review pending permission request"
-          className="absolute -top-1 -left-1 z-20 flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-500 px-1 font-mono text-[10px] font-semibold text-zinc-950 shadow"
+          className="absolute -top-1 -left-1 z-20 flex h-5 min-w-5 items-center justify-center rounded-full bg-warning px-1 font-mono text-micro font-semibold text-foreground shadow"
         >
           {pendingCount}
         </button>
@@ -266,7 +266,7 @@ export function EvaCompanionDock() {
       {activeCaption && (
         <div
           aria-live="polite"
-          className="pointer-events-none absolute top-1/2 right-[102px] z-20 max-w-[220px] -translate-y-1/2 truncate rounded-md border border-border/70 bg-background/90 px-2.5 py-1 text-[11px] text-foreground shadow-sm backdrop-blur-sm"
+          className="pointer-events-none absolute top-1/2 right-[102px] z-20 max-w-[220px] -translate-y-1/2 truncate rounded-md border border-border/70 bg-background/90 px-2.5 py-1 text-micro text-foreground shadow-sm backdrop-blur-sm"
         >
           {activeCaption}
         </div>
