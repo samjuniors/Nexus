@@ -40,7 +40,7 @@ This file applies to Claude Code, ChatGPT, Codex, Antigravity and any other codi
 - Audit every alternate direct tool execution path; route-level permissions alone do not prove agent-initiated side effects are governed.
 - Production packaging, release gates and UI regression must be validated before Nexus becomes the primary product.
 
-Use docs/HANDOFF_2026-11-21.md for the current implementation handoff and revalidate live GitHub before continuing.
+Use docs/HANDOFF_2026-12-01.md (PR #3 → #4 → #5 acceptance; supersedes the state in docs/HANDOFF_2026-11-21.md) for the current implementation handoff and revalidate live GitHub before continuing.
 
 
 ## Latest migration state
