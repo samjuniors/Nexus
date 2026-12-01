@@ -227,5 +227,27 @@ axe also reports AAA `color-contrast-enhanced` (7:1) cases, mostly muted 11px me
 1. Some `bg-nx-deep/*` insets nested inside cards (Brain, Org, mission blocks) were kept as insets. Review whether any should be `bg-card` or `bg-muted`.
 2. Categorical palettes (GBrain node types, Eva emotions) still use raw hex/Tailwind hues. A contrast-checked categorical `--chart-*` scale would complete the token story.
 3. AAA (7:1) for 11px metadata would need muted text roughly 3–4% further from the background in each theme. Treat that as a product decision.
-4. PR #3's failing CI (Linux host-executor tests) blocks this stack from going green against `main`.
+4. ~~PR #3's failing CI blocks this stack~~ Resolved: PR #3's CI is green (see the acceptance addendum).
 5. At the 11px floor, the sidebar company subtitle ("All products · 3 pending") truncates at the 224px rail width. Consider dropping "All products" or wrapping it onto two lines.
+
+---
+
+# Acceptance addendum — synced stack (2026-12-01)
+
+The stack was re-verified after synchronising `main` (`03ae685`) → #3 → #4 → #5. See `docs/HANDOFF_2026-12-01.md` for the security review and the full test matrix.
+
+- **`main`'s new UI migrated** (`4bd7747`). The company locations map and the Google Workspace panel arrived after the Phase 2 migration. They now use the status tokens and `text-micro`. Two exceptions: the slate text in Google's InfoWindow, which Google always renders on white, and the Advanced Marker pin colours, which are a categorical palette.
+- **Codex P2 on #4, fixed** (`4ef7dbb`). At 320px the three permission actions overlapped. Below 360px they now stack full-width. This was verified with a real `workspace_shell` request at 320×720 in both themes: three 254px-wide buttons, no overlap, no clipping, and Deny dismisses the popup.
+- **Contrast** (`190443b`). The fresh dataset surfaced GBrain category counts dimmed with `opacity-70` (3.3–4.0:1). They are now full-strength.
+
+Final audit (`.ui-audit/p5-final`, kept local; 138 screenshots on desktop, tablet and mobile in dark and light):
+
+| Check | Result |
+|---|---|
+| AA `color-contrast` failing nodes, dark / light | 0 / 0 |
+| Other WCAG 2.2 A/AA violations (desktop, all views) | 0 |
+| Focus stops without a visible indicator (40 per theme) | 0 |
+| Infinite animations under reduced motion | 0 |
+| Unnamed controls / off-screen controls / page errors | 0 / 0 / 0 |
+
+Still NOT VERIFIED: the Windows Electron app, the Android APK/WebView on a physical phone, live voice/camera sessions, and screen readers (NVDA, TalkBack).
