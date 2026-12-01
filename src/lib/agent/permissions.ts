@@ -399,6 +399,7 @@ export async function resolvePermissionDecision(
         actor: req.actor,
       })
     }
+    resumePausedHeartbeat(req.runId, decision)
     return { ok: true, capability: req.capability, decision, automationId: req.automationId ?? null }
   }
 
@@ -490,7 +491,16 @@ export async function resolvePermissionDecision(
       controlBus.broadcastEvaMood('idle', `Permission declined: ${spec.title}`, 1200)
     }
   }
+  resumePausedHeartbeat(row.runId, decision)
   return { ok: true, capability: row.capability, decision, automationId: row.automationId ?? null }
+}
+
+/** Requeue (or block) a company heartbeat that paused on this run's deferred permission request. */
+function resumePausedHeartbeat(runId: string | null | undefined, decision: PermissionDecision) {
+  if (!runId || (decision !== 'once' && decision !== 'always' && decision !== 'deny')) return
+  void import('@/lib/agent/paperclip-company')
+    .then(({ resumeHeartbeatAfterPermission }) => resumeHeartbeatAfterPermission(runId, decision))
+    .catch(() => undefined)
 }
 
 /**
@@ -509,6 +519,8 @@ export async function requireCapabilityPermission(opts: {
   target?: unknown
   payload?: unknown
   deferWhenOffline?: boolean
+  /** Require a one-time decision even when the capability has a standing "always" grant. */
+  singleUse?: boolean
 }): Promise<{
   allowed: boolean
   decision: PermissionDecision
@@ -525,7 +537,9 @@ export async function requireCapabilityPermission(opts: {
     payload: opts.payload ?? null,
   })
   const spec = SPEC_BY_KEY.get(opts.capability)!
-  const policy = await getCapabilityPolicy(opts.capability)
+  const standingPolicy = await getCapabilityPolicy(opts.capability)
+  // A standing "always" grant never covers an action outside its scope (e.g. shell outside the workspace).
+  const policy: PermissionPolicy = opts.singleUse && standingPolicy === 'always' ? 'ask' : standingPolicy
 
   if (policy === 'always') {
     // Fail-closed durable audit even for standing non-sensitive grants.

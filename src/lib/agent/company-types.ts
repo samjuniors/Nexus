@@ -153,6 +153,8 @@ export interface PaperclipTicket {
   assigneeName: string
   requiresApproval: boolean
   approvalReason?: string | null
+  /** Mission run paused on a deferred owner permission request; cleared when it is resolved. */
+  pausedRunId?: string | null
   estimatedSpendUsd?: number
   approvedBy: string | null
   approvedAt: string | null
