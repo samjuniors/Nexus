@@ -40,6 +40,38 @@ function hasUnsafeExistingComponent(abs: string): boolean {
   return false
 }
 
+/** True when `abs` is the workspace root or a path inside it with no symlink/junction components. */
+export function isInsideWorkspace(abs: string): boolean {
+  const resolved = path.resolve(abs)
+  return isWithin(path.resolve(WORKSPACE_DIR), resolved) && !hasUnsafeExistingComponent(resolved)
+}
+
+/**
+ * Conservative check that a shell command run from `cwd` stays inside the workspace.
+ * Any token that could address the host outside it (absolute, drive, UNC, home or `..`
+ * paths, environment-variable expansion, command substitution) counts as escaping.
+ * shortcut: lexical, not a sandbox; escaping commands are re-prompted, never blocked outright.
+ */
+export function shellCommandStaysInWorkspace(command: string, cwd: string): boolean {
+  if (!isInsideWorkspace(cwd)) return false
+  if (/[`$%]/.test(command)) return false
+  const tokens = command.split(/[\s;&|<>()]+/).map((t) => t.replace(/^["']+|["']+$/g, '')).filter(Boolean)
+  return tokens.every((raw) => {
+    let token = raw
+    if (token.startsWith('-')) {
+      // flags are fine, but `--out=/etc/x` style values are still paths
+      const eq = token.indexOf('=')
+      if (eq < 0) return true
+      token = token.slice(eq + 1)
+      if (!token) return true
+    }
+    if (/^[a-z][a-z0-9+.-]*:\/\//i.test(token)) return true // URLs are network targets, not host paths
+    if (/^(~|[A-Za-z]:|[\\/])/.test(token)) return false
+    if (/(^|[\\/])\.\.([\\/]|$)/.test(token)) return false
+    return isWithin(path.resolve(WORKSPACE_DIR), path.resolve(cwd, token))
+  })
+}
+
 export async function ensureWorkspace() {
   await fs.mkdir(WORKSPACE_DIR, { recursive: true })
   if (hasUnsafeExistingComponent(WORKSPACE_DIR)) {

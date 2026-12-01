@@ -6,6 +6,7 @@ import {
   findNextQueuedTicketForAgent,
   getCompanyScopedEmployees,
   isAgentOverBudget,
+  isHeartbeatRunning,
   loadCompanyRegistry,
   runAgentHeartbeat,
 } from '@/lib/agent/paperclip-company'
@@ -18,16 +19,11 @@ const globalScheduler = globalThis as unknown as {
   __nexusSchedulerStarted?: boolean
   __nexusSchedulerTimer?: ReturnType<typeof setInterval>
   __nexusRunningAutomations?: Set<string>
-  __nexusRunningHeartbeats?: Set<string>
 }
 
 const runningAutomations =
   globalScheduler.__nexusRunningAutomations ??
   (globalScheduler.__nexusRunningAutomations = new Set<string>())
-
-const runningHeartbeats =
-  globalScheduler.__nexusRunningHeartbeats ??
-  (globalScheduler.__nexusRunningHeartbeats = new Set<string>())
 
 // Parse a cron field expression (e.g. "*", step/15, "0,30", "1-5") against a number.
 function matchCronField(expr: string, value: number, min: number, max: number): boolean {
@@ -282,8 +278,8 @@ export async function tickDueCompanyHeartbeats(): Promise<number> {
       const scopedEmployees = getCompanyScopedEmployees(registry, company, activeEmployees)
 
       for (const emp of scopedEmployees) {
-        const lockKey = `${company.id}:${emp.id}`
-        if (runningHeartbeats.has(lockKey)) continue
+        // The per-employee run lock lives in runAgentHeartbeat (shared with manual runs).
+        if (isHeartbeatRunning(emp.id, company.id)) continue
 
         const cfg = company.agentConfigs[emp.id]
         if (cfg && !cfg.heartbeatEnabled) continue
@@ -299,12 +295,7 @@ export async function tickDueCompanyHeartbeats(): Promise<number> {
         if (!nextTicket) continue
 
         triggered++
-        runningHeartbeats.add(lockKey)
-        void runAgentHeartbeat(emp.id, company.id)
-          .catch(() => undefined)
-          .finally(() => {
-            runningHeartbeats.delete(lockKey)
-          })
+        void runAgentHeartbeat(emp.id, company.id).catch(() => undefined)
       }
     }
     return triggered

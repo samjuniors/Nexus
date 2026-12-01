@@ -109,6 +109,18 @@ const MAX_EXTERNAL_REDIRECTS = 3
  * Fetches an external HTTP(S) URL while validating every redirect hop against
  * SSRF rules. Non-GET/HEAD requests fail closed on any 3xx redirect.
  */
+// Headers that may follow a redirect to another origin; everything else (Authorization, Cookie,
+// x-api-key, custom auth headers such as a connected service's secret) is dropped.
+const CROSS_ORIGIN_SAFE_HEADERS = new Set(['accept', 'accept-language', 'user-agent', 'cache-control'])
+
+function stripCredentialHeaders(headers: RequestInit['headers']): Headers {
+  const safe = new Headers()
+  new Headers(headers).forEach((value, name) => {
+    if (CROSS_ORIGIN_SAFE_HEADERS.has(name.toLowerCase())) safe.set(name, value)
+  })
+  return safe
+}
+
 export async function fetchPublicExternalUrl(
   rawUrl: string,
   init: RequestInit = {},
@@ -118,10 +130,12 @@ export async function fetchPublicExternalUrl(
   let currentUrl = await resolvePublicExternalUrl(rawUrl).catch((err) => {
     throw new SsrfBlockedError(err instanceof Error ? err.message : String(err))
   })
+  const originalOrigin = currentUrl.origin
+  let requestInit: RequestInit = init
 
   for (let hop = 0; hop <= maxRedirects; hop++) {
     const res = await fetch(currentUrl.toString(), {
-      ...init,
+      ...requestInit,
       redirect: 'manual',
     })
 
@@ -154,6 +168,10 @@ export async function fetchPublicExternalUrl(
     currentUrl = await resolvePublicExternalUrl(nextRaw).catch((err) => {
       throw new SsrfBlockedError(err instanceof Error ? err.message : String(err))
     })
+    // Credentials were issued for the original origin only; never forward them across origins.
+    if (currentUrl.origin !== originalOrigin) {
+      requestInit = { ...requestInit, headers: stripCredentialHeaders(requestInit.headers) }
+    }
   }
 
   throw new SsrfBlockedError('Too many redirects while fetching external URL')

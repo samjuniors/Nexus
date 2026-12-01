@@ -1,4 +1,4 @@
-import { maskSecret } from '@/lib/agent/config-secrets'
+import { isRedactedEcho, maskSecret, redactUrl } from '@/lib/agent/config-secrets'
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 import { ensureSeeded } from '@/lib/agent/seed'
@@ -85,7 +85,7 @@ async function buildConnectSnapshot() {
         category: p.category,
         enabled: p.enabled,
         installed: p.installed,
-        endpoint: cfg.endpoint ?? '',
+        endpoint: redactUrl(cfg.endpoint),
         instructions: cfg.instructions ?? '',
         inputHint: cfg.inputHint ?? '{"input": string}',
         authHeaderName: cfg.authHeaderName ?? '',
@@ -109,7 +109,7 @@ async function buildConnectSnapshot() {
         mode: m.mode,
         status: m.status,
         enabled: m.enabled,
-        endpoint: cfg.endpoint ?? '',
+        endpoint: redactUrl(cfg.endpoint),
         authHeaderName: cfg.authHeaderName ?? '',
         hasAuthSecret: Boolean(cfg.authHeaderValue),
         authSecretMasked: maskSecret(cfg.authHeaderValue),
@@ -124,7 +124,7 @@ async function buildConnectSnapshot() {
       enabled: Boolean(composioPlugin?.installed && composioPlugin?.enabled),
       hasApiKey: Boolean(composioCfg.apiKey),
       apiKeyMasked: maskSecret(composioCfg.apiKey),
-      mcpUrl: composioCfg.mcpUrl ?? '',
+      mcpUrl: redactUrl(composioCfg.mcpUrl),
       userId: composioCfg.userId ?? 'default',
       toolkits: Array.isArray(composioCfg.toolkits) ? composioCfg.toolkits : [],
       updatedAt: composioCfg.updatedAt ?? null,
@@ -175,7 +175,15 @@ export async function POST(req: Request) {
       const existing = await db.plugin.findUnique({ where: { slug: COMPOSIO_PLUGIN_SLUG } })
       const prevCfg = parseJsonSafe<ComposioConfig>(existing?.configJson, { type: 'composio' })
 
-      const rawMcpUrl = typeof body.mcpUrl === 'string' ? body.mcpUrl.trim() : prevCfg.mcpUrl ?? ''
+      // The browser only ever sees the redacted URL; an unchanged field echoes it back, so keep the stored one.
+      const submittedMcpUrl = typeof body.mcpUrl === 'string' ? body.mcpUrl.trim() : undefined
+      const rawMcpUrl =
+        submittedMcpUrl === undefined || isRedactedEcho(submittedMcpUrl, prevCfg.mcpUrl)
+          ? prevCfg.mcpUrl ?? ''
+          : submittedMcpUrl
+      if (rawMcpUrl.includes('••')) {
+        return NextResponse.json({ ok: false, error: 'Re-enter the full Composio MCP URL (the saved one is shown masked).' }, { status: 400 })
+      }
       if (rawMcpUrl) {
         const check = validateExternalWebsiteUrl(rawMcpUrl)
         if (!check.ok) {
@@ -269,8 +277,12 @@ export async function POST(req: Request) {
       const prevCfg = parseJsonSafe<ComposioConfig>(existing?.configJson, { type: 'composio' })
       const apiKey =
         (typeof body.apiKey === 'string' && body.apiKey.trim()) || prevCfg.apiKey || ''
+      const submittedMcpUrl = typeof body.mcpUrl === 'string' ? body.mcpUrl.trim() : ''
       const mcpUrl =
-        (typeof body.mcpUrl === 'string' && body.mcpUrl.trim()) || prevCfg.mcpUrl || ''
+        !submittedMcpUrl || isRedactedEcho(submittedMcpUrl, prevCfg.mcpUrl) ? prevCfg.mcpUrl || '' : submittedMcpUrl
+      if (mcpUrl.includes('••')) {
+        return NextResponse.json({ ok: false, error: 'Re-enter the full Composio MCP URL (the saved one is shown masked).' }, { status: 400 })
+      }
 
       if (apiKey) {
         try {

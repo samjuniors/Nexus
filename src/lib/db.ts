@@ -559,48 +559,27 @@ function shouldUseDatabase(url: string | undefined): boolean {
   return candidates.some((candidate) => fs.existsSync(/*turbopackIgnore: true*/ candidate))
 }
 
-function createDbClient(): PrismaClient {
-  const url = process.env.DATABASE_URL?.trim()
-  if (shouldUseDatabase(url)) {
-    try {
-      const real = new PrismaClient({ log: ['error'] })
-      const mem = createInMemoryPrisma()
-      let useMem = false
-      return new Proxy(real as unknown as Record<string, unknown>, {
-        get(target, prop: string) {
-          if (useMem) return (mem as unknown as Record<string, unknown>)[prop]
-          const val = target[prop]
-          if (val && typeof val === 'object') {
-            return new Proxy(val as Record<string, unknown>, {
-              get(mTarget, mProp: string) {
-                const fn = mTarget[mProp]
-                if (typeof fn !== 'function') return fn
-                return async (...args: unknown[]) => {
-                  if (useMem) {
-                    return ((mem as unknown as Record<string, Record<string, (...a: unknown[]) => unknown>>)[prop][mProp])(...args)
-                  }
-                  try {
-                    return await (fn as (...a: unknown[]) => Promise<unknown>).apply(mTarget, args)
-                  } catch (err) {
-                    const msg = err instanceof Error ? err.message : String(err)
-                    if (/Can't reach database|Unable to open|InitializationError|P1001|P1003|P2021/i.test(msg)) {
-                      useMem = true
-                      return ((mem as unknown as Record<string, Record<string, (...a: unknown[]) => unknown>>)[prop][mProp])(...args)
-                    }
-                    throw err
-                  }
-                }
-              },
-            })
-          }
-          return val
-        },
-      }) as unknown as PrismaClient
-    } catch {
-      console.warn('[AI Studio] Database initialization failed — using in-memory store')
-    }
+/**
+ * A configured database is authoritative: query errors (P1001/P1003/P2021, unreadable file…)
+ * are surfaced to the caller instead of silently switching to a volatile in-memory store, so
+ * permission grants and audit writes can never "succeed" without being durable (fail closed).
+ * The in-memory store is used only when no database is configured, or for build/test runs.
+ */
+export function createDbClient(
+  url: string | undefined = process.env.DATABASE_URL?.trim(),
+  useDatabase: boolean = shouldUseDatabase(url)
+): PrismaClient {
+  if (useDatabase && url) {
+    // Only override the datasource for an explicit URL; the env URL keeps Prisma's schema-relative resolution.
+    const datasources = url === process.env.DATABASE_URL?.trim() ? undefined : { db: { url } }
+    return new PrismaClient({ log: ['error'], ...(datasources ? { datasources } : {}) })
+  }
+  if (url) {
+    console.warn(
+      `[Nexus] DATABASE_URL is set but its SQLite file does not exist (or this is a build/test run): using a volatile in-memory store. Run "npm run db:push" to create ${url}.`
+    )
   } else {
-    console.warn('[AI Studio] Using in-memory store (no live external DATABASE_URL)')
+    console.warn('[Nexus] No DATABASE_URL configured: using a volatile in-memory store')
   }
   return createInMemoryPrisma()
 }

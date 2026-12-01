@@ -1,3 +1,5 @@
+import path from 'path'
+import { shellCommandStaysInWorkspace } from '@/lib/agent/workspace'
 import { NextResponse } from 'next/server'
 import { terminalManager } from '@/lib/agent/terminal-manager'
 import { requireCapabilityPermission } from '@/lib/agent/permissions'
@@ -100,10 +102,15 @@ export async function POST(request: Request) {
         target: isRemoteTarget ? body.deviceId || 'windows_pc' : 'host',
         payload: body,
       }
+      // A standing workspace_shell grant only covers local commands that stay inside agent-workspace/.
+      const hostCwd = terminalManager.getSnapshot().cwd
+      const execCwd = typeof body.cwd === 'string' && body.cwd.trim() ? path.resolve(hostCwd, body.cwd.trim()) : hostCwd
+      const shellContained = !isRemoteTarget && shellCommandStaysInWorkspace(String(body.command ?? ''), execCwd)
       const approval = await requireCapabilityPermission({
         capability: 'workspace_shell',
         actionSummary: 'Execute a terminal command: ' + String(body.command ?? '').slice(0, 90),
         actor: 'Nexus owner',
+        singleUse: !shellContained,
         ...execBinding,
       })
       if (!approval.allowed || !verifyActionHash(approval.actionHash, execBinding)) {

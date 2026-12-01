@@ -24,6 +24,7 @@ import { buildAppGraph } from '@/lib/agent/graph-source'
 import { renderQueryResult } from '@brain/index'
 import {
   ensureWorkspace,
+  shellCommandStaysInWorkspace,
   listWorkspaceFiles,
   safeWorkspacePath,
   saveWorkspaceFile,
@@ -1223,13 +1224,7 @@ export async function executeTool(
         const isSafeGitRead = program === 'git' && /^(status|log|diff|branch|show|rev-parse)$/.test(argv[1] ?? '')
         // Read-only commands run without a prompt only while every operand stays inside the workspace;
         // absolute, drive, UNC, home or '..' operands (e.g. `cat ~/.ssh/id_rsa`) need workspace_shell approval.
-        const workspaceRoot = path.resolve(WORKSPACE_DIR)
-        const escapesWorkspace = argv.slice(1).some((arg) => {
-          if (arg.startsWith('-')) return false
-          if (/^(~|[A-Za-z]:|[\\/])/.test(arg) || /(^|[\\/])\.\.([\\/]|$)/.test(arg)) return true
-          const resolved = path.resolve(workspaceRoot, arg)
-          return resolved !== workspaceRoot && !resolved.startsWith(workspaceRoot + path.sep)
-        })
+        const escapesWorkspace = !shellCommandStaysInWorkspace(command, WORKSPACE_DIR)
         const isSafeReadOnly = (SAFE_READONLY_CMDS.has(program) || isSafeGitRead) && !escapesWorkspace
         const DESTRUCTIVE_CMDS = new Set(['rm', 'rmdir', 'chmod', 'chown'])
         const isDestructive =
@@ -1246,7 +1241,10 @@ export async function executeTool(
           const perm = await requireCapabilityPermission({
             capability: 'workspace_shell',
             actionSummary: `Run shell command: ${truncate(command, 90)}`,
-            details: 'Write-capable command inside the workspace directory',
+            details: escapesWorkspace
+              ? 'Command reaches outside the workspace directory: one-time approval required'
+              : 'Write-capable command inside the workspace directory',
+            singleUse: escapesWorkspace,
             ...actionBinding,
           })
           if (!perm.allowed || !verifyActionHash(perm.actionHash, actionBinding)) {
@@ -3215,6 +3213,11 @@ export async function executeTool(
               requestedShell === 'pwsh' ||
               terminalManager.getSnapshot().target === 'windows_pc'))
 
+        // A standing workspace_shell grant only covers local commands that stay inside agent-workspace/.
+        const hostCwd = terminalManager.getSnapshot().cwd
+        const execCwd = str(args.cwd).trim() ? path.resolve(hostCwd, str(args.cwd).trim()) : hostCwd
+        const shellContained = !willUseRemoteDesktop && shellCommandStaysInWorkspace(command, execCwd)
+
         const terminalBinding = {
           actionName: 'terminal.exec',
           target: willUseRemoteDesktop ? str(args.deviceId || remoteDesktop?.id) : 'host',
@@ -3225,7 +3228,8 @@ export async function executeTool(
           actionSummary: `Run ${willUseRemoteDesktop ? 'remote Windows PowerShell' : process.platform === 'win32' ? 'local Windows PowerShell' : 'Terminal'} command: ${truncate(command, 90)}`,
           details: willUseRemoteDesktop
             ? `Real Windows PowerShell execution on ${remoteDesktop?.name ?? 'paired Windows PC'}`
-            : `Real local host command on ${os.hostname()} in ${terminalManager.getSnapshot().cwd}`,
+            : `Real local host command on ${os.hostname()} in ${execCwd}${shellContained ? '' : ' (outside the workspace: one-time approval required)'}`,
+          singleUse: !willUseRemoteDesktop && !shellContained,
           ...terminalBinding,
         })
         if (!perm.allowed || !verifyActionHash(perm.actionHash, terminalBinding)) {
@@ -3241,6 +3245,7 @@ export async function executeTool(
           const shellPermission = await requireCapabilityPermission({
             capability: 'workspace_shell',
             actionSummary: 'Authorize remote shell command: ' + truncate(command, 90),
+            singleUse: true, // a remote PC is never inside this host's workspace
             ...terminalBinding,
           })
           if (!shellPermission.allowed || !verifyActionHash(shellPermission.actionHash, terminalBinding)) {

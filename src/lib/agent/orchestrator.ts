@@ -9,6 +9,7 @@ import { brainCache, refineStats, coachLessonsFor, coachBlock, coachReviewRun, g
 import { appBrainAnswerMessages, routeWithAppBrain } from '@/lib/agent/app-brain'
 import { reasoningChain } from '@/lib/agent/reasoning-chain'
 import { getActiveCompanyPromptContext } from '@/lib/agent/paperclip-company'
+import { getCompanyScope, scopeEmployees } from '@/lib/agent/company-scope'
 import type {
   AgentPlan,
   CapabilityRef,
@@ -507,7 +508,7 @@ async function doPlan(run: { id: string; conversationId: string; userMessage: st
     getEffectiveTools(),
     db.plugin.findMany({ where: { installed: true, enabled: true } }),
     db.mcpServer.findMany({ where: { status: 'connected', enabled: true } }),
-    db.aiEmployee.findMany({ where: { status: 'active' }, orderBy: { name: 'asc' } }),
+    db.aiEmployee.findMany({ where: { status: 'active' }, orderBy: { name: 'asc' } }).then(scopeEmployees),
   ])
   const [memoryBlock, historyBlock] = await Promise.all([
     getMemoriesBlock(),
@@ -664,7 +665,8 @@ RULES:
 Respond ONLY with minified JSON:
 {"analysis":"one or two sentences of mission analysis","capabilities":[{"type":"skill|tool|plugin|mcp|memory","name":"<exact name from the lists>","reason":"<short reason>"}],"steps":[{"description":"<what to do>","assignee":"${LEAD}|<SubagentName>","uses":["<tool_slug>"]}],"subagents":[{"name":"<SubagentName>","role":"<specialty description>"}]}`
 
-  const activeCompanyBlock = getActiveCompanyPromptContext()
+  // Company heartbeats plan only with their own company's context, never the globally active one.
+  const activeCompanyBlock = getActiveCompanyPromptContext(getCompanyScope()?.companyId)
 
   const user = `APP MEMORY (what you already remember about the user and past missions):
 ${memoryBlock}
@@ -902,7 +904,7 @@ async function doExecuteStep(
   const subagentDef = plan.subagents.find((s) => s.name.toLowerCase() === step.assignee.toLowerCase())
   const [tools, orgEmployees] = await Promise.all([
     getEffectiveTools(),
-    db.aiEmployee.findMany({ where: { status: 'active' } }),
+    db.aiEmployee.findMany({ where: { status: 'active' } }).then(scopeEmployees),
   ])
   const matchedEmployee = isSubagent
     ? orgEmployees.find((e) => e.name.toLowerCase() === step.assignee.toLowerCase())
