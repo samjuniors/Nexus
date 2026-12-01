@@ -59,7 +59,7 @@ const SENSE_ICONS: Record<EvaSenseId, typeof Eye> = {
 
 function senseDot(status: SenseStatus): string {
   if (status === 'active') return 'bg-emerald-400'
-  if (status === 'ready') return 'bg-sky-400/70'
+  if (status === 'ready') return 'bg-nx-accent/70'
   return 'bg-muted-foreground/35'
 }
 
@@ -148,7 +148,7 @@ export function OsTopBar({ onOpenCommandPalette }: { onOpenCommandPalette: () =>
             {isMobileVoiceFocus ? 'Eva' : activeTab === 'agent' ? 'Chat' : WINDOW_TITLES[activeTab]}
           </span>
           {runningRunId && (
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400 pulse-dot" aria-label="Task running" />
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-nx-accent pulse-dot" aria-label="Task running" />
           )}
         </div>
 
@@ -174,7 +174,7 @@ export function OsTopBar({ onOpenCommandPalette }: { onOpenCommandPalette: () =>
             aria-label="Switch to Voice Agent"
             className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-border/80 bg-card/80 px-3.5 text-xs font-medium text-foreground transition-colors hover:bg-muted active:scale-95"
           >
-            <Mic className="h-3.5 w-3.5 text-sky-500" />
+            <Mic className="h-3.5 w-3.5 text-nx-accent" />
             <span>Voice</span>
           </button>
         )}
@@ -190,8 +190,8 @@ export function OsTopBar({ onOpenCommandPalette }: { onOpenCommandPalette: () =>
         <span className="text-border">/</span>
         <CompanySwitcher variant="topbar" />
         {runningRunId && (
-          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-sky-600 dark:text-sky-400">
-            <span className="h-1.5 w-1.5 rounded-full bg-sky-400 pulse-dot" />
+          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-nx-accent">
+            <span className="h-1.5 w-1.5 rounded-full bg-nx-accent pulse-dot" />
             Hands executing
           </span>
         )}
@@ -242,7 +242,7 @@ export function OsTopBar({ onOpenCommandPalette }: { onOpenCommandPalette: () =>
           className={cn(
             'inline-flex h-6 items-center gap-1.5 whitespace-nowrap rounded-md border px-2 text-[11px] font-medium transition-colors',
             panelOpen
-              ? 'border-sky-500/45 bg-sky-500/10 text-foreground'
+              ? 'border-nx-accent/45 bg-nx-accent/10 text-foreground'
               : 'border-border/70 bg-background/60 text-foreground hover:bg-muted'
           )}
         >
@@ -261,7 +261,7 @@ export function OsTopBar({ onOpenCommandPalette }: { onOpenCommandPalette: () =>
           className={cn(
             'hidden h-6 items-center gap-1 whitespace-nowrap rounded-md border px-2 text-[11px] font-medium transition-colors sm:inline-flex',
             layoutMode === 'focus'
-              ? 'border-sky-500/45 bg-sky-500/12 text-sky-600 dark:text-sky-400'
+              ? 'border-nx-accent/45 bg-nx-accent/12 text-nx-accent'
               : 'border-border/70 bg-background/60 text-muted-foreground hover:bg-muted hover:text-foreground'
           )}
         >
@@ -342,7 +342,7 @@ export function OsTopBar({ onOpenCommandPalette }: { onOpenCommandPalette: () =>
                       className={cn(
                         'flex items-center gap-1.5 rounded-md border px-2 py-1 text-left text-[11px] font-medium transition-colors',
                         active
-                          ? 'border-sky-500/45 bg-sky-500/10 text-foreground'
+                          ? 'border-nx-accent/45 bg-nx-accent/10 text-foreground'
                           : 'border-border/60 bg-background/60 text-muted-foreground hover:bg-muted hover:text-foreground'
                       )}
                     >
@@ -394,7 +394,7 @@ export function OsTopBar({ onOpenCommandPalette }: { onOpenCommandPalette: () =>
                             className={cn(
                               'flex h-6 w-6 items-center justify-center rounded border transition-colors',
                               vision.cameraActive
-                                ? 'border-sky-500/45 bg-sky-500/15 text-sky-500'
+                                ? 'border-nx-accent/45 bg-nx-accent/15 text-nx-accent'
                                 : 'border-border text-muted-foreground hover:bg-muted hover:text-foreground'
                             )}
                           >
@@ -458,7 +458,7 @@ export function OsTopBar({ onOpenCommandPalette }: { onOpenCommandPalette: () =>
                         className={cn(
                           'flex h-6 items-center justify-center rounded border px-1 text-[10px] font-medium whitespace-nowrap transition-colors',
                           active
-                            ? 'border-sky-500/45 bg-sky-500/12 text-foreground'
+                            ? 'border-nx-accent/45 bg-nx-accent/12 text-foreground'
                             : 'border-border/60 bg-background/70 text-muted-foreground hover:bg-muted hover:text-foreground'
                         )}
                       >

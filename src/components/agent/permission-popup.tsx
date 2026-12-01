@@ -93,7 +93,7 @@ export function PermissionPopup() {
           disabled={submitting}
           onClick={() => void decide('always')}
           className={cn(
-            'inline-flex items-center justify-center gap-1 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-2 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-500/25 dark:text-emerald-200',
+            'inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-2 py-2 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-500/25 dark:text-emerald-200',
             submitting && 'opacity-50'
           )}
         >
@@ -105,7 +105,7 @@ export function PermissionPopup() {
           disabled={submitting}
           onClick={() => void decide('once')}
           className={cn(
-            'inline-flex items-center justify-center gap-1 rounded-lg border border-border bg-secondary px-2.5 py-2 text-xs font-medium text-secondary-foreground transition-colors hover:bg-accent',
+            'inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-border bg-secondary px-2 py-2 text-xs font-medium text-secondary-foreground transition-colors hover:bg-accent',
             submitting && 'opacity-50'
           )}
         >
@@ -117,7 +117,7 @@ export function PermissionPopup() {
           disabled={submitting}
           onClick={() => void decide('deny')}
           className={cn(
-            'inline-flex items-center justify-center gap-1 rounded-lg border border-destructive/35 bg-destructive/10 px-2.5 py-2 text-xs font-medium text-destructive transition-colors hover:bg-destructive/20',
+            'inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-destructive/35 bg-destructive/10 px-2 py-2 text-xs font-medium text-destructive transition-colors hover:bg-destructive/20',
             submitting && 'opacity-50'
           )}
         >

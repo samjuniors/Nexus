@@ -276,7 +276,7 @@ export function Sidebar({ onOpenCommandPalette }: { onOpenCommandPalette?: () =>
             'flex w-full items-center rounded-lg border text-[12.5px] font-medium transition-colors',
             collapsed ? 'justify-center py-2' : 'gap-2.5 px-2.5 py-2',
             layoutMode === 'focus'
-              ? 'border-sky-500/40 bg-sky-500/12 text-sky-600 dark:text-sky-400'
+              ? 'border-nx-accent/40 bg-nx-accent/12 text-nx-accent'
               : 'border-border/70 bg-background/50 text-foreground hover:bg-muted'
           )}
         >
@@ -367,7 +367,7 @@ export function Sidebar({ onOpenCommandPalette }: { onOpenCommandPalette?: () =>
                 'relative flex w-full items-center rounded-lg border text-[12.5px] transition-colors',
                 collapsed ? 'justify-center py-2' : 'gap-2.5 px-2.5 py-2',
                 active
-                  ? 'border-sky-500/35 bg-sky-500/10 font-medium text-sky-600 dark:text-sky-400'
+                  ? 'border-nx-accent/35 bg-nx-accent/10 font-medium text-nx-accent'
                   : 'border-transparent text-muted-foreground hover:bg-muted/60 hover:text-foreground'
               )}
             >

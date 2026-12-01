@@ -39,20 +39,20 @@
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
 
-  /* Desktop Commander signature semantic tokens */
-  --color-dc-blue: hsl(var(--dc-blue));
-  --color-dc-blue-glow: hsl(var(--dc-blue-glow));
-  --color-dc-blue-deep: hsl(var(--dc-blue-deep));
-  --color-dc-dark: hsl(var(--dc-dark));
-  --color-dc-deep: hsl(var(--dc-deep));
-  --color-dc-panel: hsl(var(--dc-panel));
-  --color-dc-panel-hi: hsl(var(--dc-panel-hi));
-  --color-dc-card: hsl(var(--dc-card));
-  --color-dc-surface: hsl(var(--dc-surface));
-  --color-dc-border: hsl(var(--dc-border));
-  --color-dc-green: hsl(var(--dc-green));
-  --color-dc-amber: hsl(var(--dc-amber));
-  --color-dc-red: hsl(var(--dc-red));
+  /* Nexus semantic tokens: graphite surfaces + one Eva signal accent */
+  --color-nx-accent: hsl(var(--nx-accent));
+  --color-nx-accent-glow: hsl(var(--nx-accent-glow));
+  --color-nx-accent-deep: hsl(var(--nx-accent-deep));
+  --color-nx-dark: hsl(var(--nx-dark));
+  --color-nx-deep: hsl(var(--nx-deep));
+  --color-nx-panel: hsl(var(--nx-panel));
+  --color-nx-panel-hi: hsl(var(--nx-panel-hi));
+  --color-nx-card: hsl(var(--nx-card));
+  --color-nx-surface: hsl(var(--nx-surface));
+  --color-nx-border: hsl(var(--nx-border));
+  --color-nx-green: hsl(var(--nx-green));
+  --color-nx-amber: hsl(var(--nx-amber));
+  --color-nx-red: hsl(var(--nx-red));
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -61,124 +61,121 @@
   --radius-2xl: calc(var(--radius) + 10px);
 }
 
-/* Desktop Commander — Harmonized Light Theme (cool 220°–222° slate + #2563eb cobalt accent) */
+/*
+ * Samjuniors Nexus design tokens — "Graphite & Silver".
+ * Neutral charcoal/silver surfaces carry hierarchy; primary actions are monochrome
+ * (silver on graphite in dark, graphite on porcelain in light). A single restrained
+ * ice-blue "Eva signal" accent marks live state, links and keyboard focus.
+ */
+
+/* Light — porcelain & graphite */
 :root {
   --radius: 0.75rem;
-  --background: hsl(220 25% 98%);
-  --foreground: hsl(222 32% 11%);
+  --background: hsl(220 14% 97.5%);
+  --foreground: hsl(220 14% 10%);
   --card: hsl(0 0% 100%);
-  --card-foreground: hsl(222 32% 11%);
+  --card-foreground: hsl(220 14% 10%);
   --popover: hsl(0 0% 100%);
-  --popover-foreground: hsl(222 32% 11%);
-  --primary: hsl(221 83% 53%);
-  --primary-foreground: hsl(210 40% 98%);
-  --secondary: hsl(220 22% 94%);
-  --secondary-foreground: hsl(222 28% 16%);
-  --muted: hsl(220 20% 94%);
-  --muted-foreground: hsl(218 16% 42%);
-  --accent: hsl(219 38% 92%);
-  --accent-foreground: hsl(222 32% 11%);
-  --destructive: hsl(0 78% 52%);
-  --destructive-foreground: hsl(210 40% 98%);
-  --border: hsl(220 18% 88%);
-  --input: hsl(220 18% 86%);
-  --ring: hsl(221 83% 53%);
-  --chart-1: hsl(221 83% 53%);
-  --chart-2: hsl(152 60% 40%);
-  --chart-3: hsl(38 88% 48%);
-  --chart-4: hsl(218 90% 62%);
-  --chart-5: hsl(0 78% 56%);
-  --sidebar: hsl(220 24% 96%);
-  --sidebar-foreground: hsl(222 28% 16%);
-  --sidebar-primary: hsl(221 83% 53%);
-  --sidebar-primary-foreground: hsl(210 40% 98%);
-  --sidebar-accent: hsl(219 32% 92%);
-  --sidebar-accent-foreground: hsl(222 32% 11%);
-  --sidebar-border: hsl(220 18% 88%);
-  --sidebar-ring: hsl(221 83% 53%);
+  --popover-foreground: hsl(220 14% 10%);
+  --primary: hsl(220 12% 14%);
+  --primary-foreground: hsl(0 0% 98%);
+  --secondary: hsl(220 12% 93.5%);
+  --secondary-foreground: hsl(220 14% 14%);
+  --muted: hsl(220 12% 94%);
+  --muted-foreground: hsl(220 9% 39%);
+  --accent: hsl(220 12% 92%);
+  --accent-foreground: hsl(220 14% 10%);
+  --destructive: hsl(0 72% 48%);
+  --destructive-foreground: hsl(0 0% 98%);
+  --border: hsl(220 10% 87%);
+  --input: hsl(220 10% 85%);
+  --ring: hsl(214 72% 46%);
+  --chart-1: hsl(214 60% 46%);
+  --chart-2: hsl(158 48% 36%);
+  --chart-3: hsl(36 80% 44%);
+  --chart-4: hsl(220 10% 46%);
+  --chart-5: hsl(0 64% 50%);
+  --sidebar: hsl(220 14% 95.5%);
+  --sidebar-foreground: hsl(220 14% 14%);
+  --sidebar-primary: hsl(220 12% 14%);
+  --sidebar-primary-foreground: hsl(0 0% 98%);
+  --sidebar-accent: hsl(220 12% 91%);
+  --sidebar-accent-foreground: hsl(220 14% 10%);
+  --sidebar-border: hsl(220 10% 87%);
+  --sidebar-ring: hsl(214 72% 46%);
 
-  /* Desktop Commander design tokens (Light counterpart) */
-  --dc-blue: 221 83% 53%;
-  --dc-blue-glow: 218 95% 66%;
-  --dc-blue-deep: 224 76% 45%;
-  --dc-blue-rgb: 37, 99, 235;
-  --dc-dark: 220 25% 98%;
-  --dc-deep: 220 22% 95%;
-  --dc-panel: 220 24% 96%;
-  --dc-panel-hi: 220 20% 93%;
-  --dc-card: 0 0% 100%;
-  --dc-surface: 220 22% 94%;
-  --dc-border: 220 18% 88%;
-  --dc-line: hsl(222 25% 18% / 8%);
-  --dc-line-hi: hsl(222 25% 18% / 15%);
-  --dc-green: 152 60% 38%;
-  --dc-amber: 38 90% 46%;
-  --dc-red: 0 78% 52%;
-  --gradient-primary: linear-gradient(135deg, hsl(var(--dc-blue)), hsl(var(--dc-blue-glow)));
-  --gradient-subtle: linear-gradient(180deg, hsl(var(--dc-card)), hsl(var(--dc-surface)));
-  --shadow-elegant: 0 10px 30px -10px hsl(var(--dc-blue) / 14%);
-  --shadow-glow: 0 0 32px hsl(var(--dc-blue) / 18%);
-  --transition-smooth: all 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Nexus raw HSL channels (light) */
+  --nx-accent: 214 72% 46%;
+  --nx-accent-glow: 212 80% 58%;
+  --nx-accent-deep: 216 70% 38%;
+  --nx-accent-rgb: 33, 102, 202;
+  --nx-dark: 220 14% 97.5%;
+  --nx-deep: 220 12% 95%;
+  --nx-panel: 220 14% 95.5%;
+  --nx-panel-hi: 220 12% 92.5%;
+  --nx-card: 0 0% 100%;
+  --nx-surface: 220 12% 93.5%;
+  --nx-border: 220 10% 87%;
+  --nx-line: hsl(220 14% 14% / 8%);
+  --nx-line-hi: hsl(220 14% 14% / 15%);
+  --nx-green: 158 52% 34%;
+  --nx-amber: 36 86% 42%;
+  --nx-red: 0 72% 48%;
   --hx-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Desktop Commander — Signature Dark Theme (extracted directly from desktopcommander.app) */
+/* Dark — graphite & silver */
 .dark {
-  --background: hsl(222 24% 8%);
-  --foreground: hsl(210 40% 98%);
-  --card: hsl(222 20% 12%);
-  --card-foreground: hsl(210 40% 98%);
-  --popover: hsl(222 20% 12%);
-  --popover-foreground: hsl(210 40% 98%);
-  --primary: hsl(218 100% 72%);
-  --primary-foreground: hsl(222 24% 8%);
-  --secondary: hsl(222 16% 18%);
-  --secondary-foreground: hsl(210 40% 98%);
-  --muted: hsl(222 16% 16%);
-  --muted-foreground: hsl(215 20% 65%);
-  --accent: hsl(222 20% 17%);
-  --accent-foreground: hsl(210 40% 98%);
-  --destructive: hsl(0 84% 60%);
-  --destructive-foreground: hsl(210 40% 98%);
-  --border: hsl(222 16% 20%);
-  --input: hsl(222 16% 16%);
-  --ring: hsl(218 100% 72%);
-  --chart-1: hsl(218 100% 72%);
-  --chart-2: hsl(152 68% 58%);
-  --chart-3: hsl(38 96% 64%);
-  --chart-4: hsl(218 100% 82%);
-  --chart-5: hsl(0 88% 70%);
-  --sidebar: hsl(222 22% 11%);
-  --sidebar-foreground: hsl(210 40% 98%);
-  --sidebar-primary: hsl(218 100% 72%);
-  --sidebar-primary-foreground: hsl(222 24% 8%);
-  --sidebar-accent: hsl(222 20% 15%);
-  --sidebar-accent-foreground: hsl(210 40% 98%);
-  --sidebar-border: hsl(218 40% 85% / 9%);
-  --sidebar-ring: hsl(218 100% 72%);
+  --background: hsl(220 8% 7.5%);
+  --foreground: hsl(220 10% 94%);
+  --card: hsl(220 7% 10.5%);
+  --card-foreground: hsl(220 10% 94%);
+  --popover: hsl(220 7% 11%);
+  --popover-foreground: hsl(220 10% 94%);
+  --primary: hsl(216 14% 84%);
+  --primary-foreground: hsl(220 8% 9%);
+  --secondary: hsl(220 6% 16%);
+  --secondary-foreground: hsl(220 10% 94%);
+  --muted: hsl(220 6% 14%);
+  --muted-foreground: hsl(220 6% 64%);
+  --accent: hsl(220 6% 15.5%);
+  --accent-foreground: hsl(220 10% 94%);
+  --destructive: hsl(0 72% 60%);
+  --destructive-foreground: hsl(0 0% 98%);
+  --border: hsl(220 6% 18%);
+  --input: hsl(220 6% 16%);
+  --ring: hsl(212 80% 70%);
+  --chart-1: hsl(212 70% 70%);
+  --chart-2: hsl(158 50% 56%);
+  --chart-3: hsl(38 84% 62%);
+  --chart-4: hsl(216 12% 72%);
+  --chart-5: hsl(0 72% 66%);
+  --sidebar: hsl(220 8% 9%);
+  --sidebar-foreground: hsl(220 10% 94%);
+  --sidebar-primary: hsl(216 14% 84%);
+  --sidebar-primary-foreground: hsl(220 8% 9%);
+  --sidebar-accent: hsl(220 6% 14%);
+  --sidebar-accent-foreground: hsl(220 10% 94%);
+  --sidebar-border: hsl(220 8% 85% / 8%);
+  --sidebar-ring: hsl(212 80% 70%);
 
-  /* Desktop Commander design tokens (Dark — exact source values) */
-  --dc-blue: 218 100% 72%;
-  --dc-blue-glow: 218 100% 82%;
-  --dc-blue-deep: 221 83% 53%;
-  --dc-blue-rgb: 112, 163, 255;
-  --dc-dark: 222 24% 8%;
-  --dc-deep: 222 28% 6%;
-  --dc-panel: 222 22% 11%;
-  --dc-panel-hi: 222 20% 14%;
-  --dc-card: 222 20% 12%;
-  --dc-surface: 222 16% 18%;
-  --dc-border: 222 16% 20%;
-  --dc-line: hsl(218 40% 85% / 9%);
-  --dc-line-hi: hsl(218 40% 85% / 17%);
-  --dc-green: 152 68% 58%;
-  --dc-amber: 38 96% 64%;
-  --dc-red: 0 88% 70%;
-  --gradient-primary: linear-gradient(135deg, hsl(var(--dc-blue)), hsl(var(--dc-blue-glow)));
-  --gradient-subtle: linear-gradient(180deg, hsl(var(--dc-card)), hsl(var(--dc-surface)));
-  --shadow-elegant: 0 10px 30px -10px hsl(var(--dc-blue) / 20%);
-  --shadow-glow: 0 0 40px hsl(var(--dc-blue) / 30%);
-  --transition-smooth: all 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Nexus raw HSL channels (dark) */
+  --nx-accent: 212 80% 70%;
+  --nx-accent-glow: 212 86% 80%;
+  --nx-accent-deep: 214 64% 52%;
+  --nx-accent-rgb: 128, 178, 245;
+  --nx-dark: 220 8% 7.5%;
+  --nx-deep: 220 9% 5.5%;
+  --nx-panel: 220 8% 9%;
+  --nx-panel-hi: 220 7% 12%;
+  --nx-card: 220 7% 10.5%;
+  --nx-surface: 220 6% 16%;
+  --nx-border: 220 6% 18%;
+  --nx-line: hsl(220 8% 85% / 8%);
+  --nx-line-hi: hsl(220 8% 85% / 15%);
+  --nx-green: 158 50% 56%;
+  --nx-amber: 38 84% 62%;
+  --nx-red: 0 72% 66%;
   --hx-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -189,30 +186,27 @@
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-feature-settings: "cv11", "ss01";
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
   ::selection {
-    background: rgba(var(--dc-blue-rgb), 0.32);
-    color: hsl(210 40% 98%);
-  }
-  html:not(.dark) ::selection {
-    background: rgba(37, 99, 235, 0.18);
-    color: hsl(222 32% 11%);
+    background: rgba(var(--nx-accent-rgb), 0.28);
+    color: var(--foreground);
   }
   :focus-visible {
-    outline: 2px solid hsl(var(--dc-blue-glow));
+    outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
 }
 
-/* ---- Desktop Commander precision utilities ---- */
+/* ---- Nexus precision utilities ---- */
 
 .grid-bg {
   background-image:
-    linear-gradient(hsl(218 40% 85% / 3%) 1px, transparent 1px),
-    linear-gradient(90deg, hsl(218 40% 85% / 3%) 1px, transparent 1px);
+    linear-gradient(hsl(220 8% 50% / 5%) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(220 8% 50% / 5%) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
@@ -222,33 +216,17 @@
   text-transform: uppercase;
 }
 
-.dc-gradient-primary {
-  background: var(--gradient-primary);
-}
+/* ---- Live-state shimmer (silver sweep with an Eva-signal highlight) ---- */
 
-.dc-gradient-subtle {
-  background: var(--gradient-subtle);
-}
-
-.dc-shadow-elegant {
-  box-shadow: var(--shadow-elegant);
-}
-
-.dc-shadow-glow {
-  box-shadow: var(--shadow-glow);
-}
-
-/* ---- Desktop Commander electric-blue & ice shimmer family ---- */
-
-/* headline / wordmark shimmer: a cool cobalt-ice sweep rolls across text */
-.shimmer-text {
+.shimmer-text,
+.shimmer-text-soft {
   background: linear-gradient(
     100deg,
-    hsl(216 24% 74%) 0%,
-    hsl(216 24% 74%) 36%,
-    hsl(218 100% 84%) 50%,
-    hsl(216 24% 74%) 64%,
-    hsl(216 24% 74%) 100%
+    var(--muted-foreground) 0%,
+    var(--muted-foreground) 38%,
+    hsl(var(--nx-accent)) 50%,
+    var(--muted-foreground) 62%,
+    var(--muted-foreground) 100%
   );
   background-size: 250% 100%;
   -webkit-background-clip: text;
@@ -256,22 +234,18 @@
   color: transparent;
   animation: shimmer-sweep 2.8s linear infinite;
 }
-
-/* softer, slower variant for long-running states */
-.shimmer-text-soft {
-  background: linear-gradient(
+.shimmer-text {
+  background-image: linear-gradient(
     100deg,
-    hsl(218 16% 58%) 0%,
-    hsl(218 16% 58%) 38%,
-    hsl(218 100% 78%) 50%,
-    hsl(218 16% 58%) 62%,
-    hsl(218 16% 58%) 100%
+    var(--foreground) 0%,
+    var(--foreground) 36%,
+    hsl(var(--nx-accent)) 50%,
+    var(--foreground) 64%,
+    var(--foreground) 100%
   );
-  background-size: 250% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shimmer-sweep 3.6s linear infinite;
+}
+.shimmer-text-soft {
+  animation-duration: 3.6s;
 }
 
 @keyframes shimmer-sweep {
@@ -283,14 +257,14 @@
 .shimmer-line {
   position: relative;
   overflow: hidden;
-  background: hsl(218 40% 85% / 8%);
+  background: var(--nx-line);
 }
 .shimmer-line::after {
   content: "";
   position: absolute;
   inset: 0;
   width: 45%;
-  background: linear-gradient(90deg, transparent, hsl(218 100% 72% / 85%), transparent);
+  background: linear-gradient(90deg, transparent, hsl(var(--nx-accent) / 75%), transparent);
   animation: shimmer-slide 1.6s ease-in-out infinite;
 }
 @keyframes shimmer-slide {
@@ -298,17 +272,17 @@
   100% { transform: translateX(320%); }
 }
 
-/* cobalt ring glow — avatar / dot while thinking */
+/* signal ring — avatar / dot while thinking */
 .glow-dot {
-  box-shadow: 0 0 12px 2px rgba(var(--dc-blue-rgb), 0.65);
+  box-shadow: 0 0 10px 1px rgba(var(--nx-accent-rgb), 0.5);
 }
 .shimmer-ring {
-  border-color: hsl(218 100% 72% / 45%);
+  border-color: hsl(var(--nx-accent) / 45%);
   animation: shimmer-ring 2s ease-in-out infinite;
 }
 @keyframes shimmer-ring {
-  0%, 100% { box-shadow: 0 0 0 0 hsl(218 100% 72% / 0%); }
-  50% { box-shadow: 0 0 14px 2px hsl(218 100% 72% / 32%); }
+  0%, 100% { box-shadow: 0 0 0 0 hsl(var(--nx-accent) / 0%); }
+  50% { box-shadow: 0 0 12px 2px hsl(var(--nx-accent) / 26%); }
 }
 
 .pulse-dot {
@@ -324,30 +298,30 @@
   content: "▊";
   margin-left: 2px;
   animation: pulse-dot 1s steps(2) infinite;
-  color: hsl(var(--dc-blue));
+  color: hsl(var(--nx-accent));
 }
 
 /* Custom scrollbars for long lists */
 .nice-scroll {
   scrollbar-width: thin;
-  scrollbar-color: hsl(218 40% 85% / 16%) transparent;
+  scrollbar-color: var(--nx-line-hi) transparent;
 }
 .nice-scroll::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 .nice-scroll::-webkit-scrollbar-thumb {
-  background: hsl(218 40% 85% / 14%);
+  background: var(--nx-line-hi);
   border-radius: 999px;
 }
 .nice-scroll::-webkit-scrollbar-thumb:hover {
-  background: hsl(218 100% 72% / 35%);
+  background: hsl(var(--nx-accent) / 35%);
 }
 .nice-scroll::-webkit-scrollbar-track {
   background: transparent;
 }
 
-/* Markdown body inside chat answers */
+/* Markdown body inside chat answers — themed entirely through tokens */
 .md-body {
   font-size: 0.9rem;
   line-height: 1.65;
@@ -357,7 +331,7 @@
   font-weight: 600;
   letter-spacing: -0.02em;
   margin: 0.9em 0 0.4em;
-  color: hsl(210 40% 98%);
+  color: var(--foreground);
 }
 .md-body h1 { font-size: 1.15rem; }
 .md-body h2 { font-size: 1.05rem; }
@@ -368,25 +342,25 @@
 .md-body ol { list-style: decimal; }
 .md-body li { margin: 0.2em 0; }
 .md-body a {
-  color: hsl(218 100% 72%);
+  color: hsl(var(--nx-accent));
   text-decoration: underline;
-  text-decoration-color: hsl(218 100% 72% / 40%);
+  text-decoration-color: hsl(var(--nx-accent) / 40%);
   text-underline-offset: 2px;
 }
 .md-body a:hover {
-  color: hsl(218 100% 82%);
+  color: hsl(var(--nx-accent-glow));
 }
 .md-body code {
   font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 0.82em;
-  background: hsl(222 16% 18%);
-  border: 1px solid hsl(218 40% 85% / 8%);
+  background: var(--muted);
+  border: 1px solid var(--border);
   padding: 0.1em 0.38em;
   border-radius: 5px;
 }
 .md-body pre {
-  background: hsl(222 28% 6%);
-  border: 1px solid hsl(218 40% 85% / 12%);
+  background: hsl(var(--nx-deep));
+  border: 1px solid var(--border);
   border-radius: 10px;
   padding: 0.75rem 1rem;
   overflow-x: auto;
@@ -398,16 +372,16 @@
   padding: 0;
 }
 .md-body blockquote {
-  border-left: 2px solid hsl(218 100% 72% / 45%);
+  border-left: 2px solid hsl(var(--nx-accent) / 45%);
   padding-left: 0.85em;
-  color: hsl(216 24% 74%);
+  color: var(--muted-foreground);
   margin: 0.5em 0;
 }
 .md-body img {
   max-width: 100%;
   border-radius: 12px;
   margin: 0.5em 0;
-  border: 1px solid hsl(218 40% 85% / 12%);
+  border: 1px solid var(--border);
 }
 .md-body table {
   border-collapse: collapse;
@@ -416,92 +390,9 @@
   width: 100%;
 }
 .md-body th, .md-body td {
-  border: 1px solid hsl(218 40% 85% / 12%);
+  border: 1px solid var(--border);
   padding: 0.4em 0.65em;
   text-align: left;
-}
-
-/* ---- Light mode refinements (cool slate-blue Desktop Commander counterpart) ---- */
-
-html:not(.dark) .grid-bg {
-  background-image:
-    linear-gradient(hsl(222 30% 15% / 4%) 1px, transparent 1px),
-    linear-gradient(90deg, hsl(222 30% 15% / 4%) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-html:not(.dark) .shimmer-text {
-  background: linear-gradient(
-    100deg,
-    hsl(222 32% 16%) 0%,
-    hsl(222 32% 16%) 36%,
-    hsl(221 83% 53%) 50%,
-    hsl(222 32% 16%) 64%,
-    hsl(222 32% 16%) 100%
-  );
-  background-size: 250% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-html:not(.dark) .shimmer-text-soft {
-  background: linear-gradient(
-    100deg,
-    hsl(218 18% 36%) 0%,
-    hsl(218 18% 36%) 38%,
-    hsl(221 83% 53%) 50%,
-    hsl(218 18% 36%) 62%,
-    hsl(218 18% 36%) 100%
-  );
-  background-size: 250% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-html:not(.dark) .shimmer-line {
-  background: hsl(222 24% 20% / 7%);
-}
-html:not(.dark) .shimmer-line::after {
-  background: linear-gradient(90deg, transparent, hsl(221 83% 53% / 65%), transparent);
-}
-
-html:not(.dark) .nice-scroll {
-  scrollbar-color: hsl(222 24% 20% / 18%) transparent;
-}
-html:not(.dark) .nice-scroll::-webkit-scrollbar-thumb {
-  background: hsl(222 24% 20% / 16%);
-}
-html:not(.dark) .nice-scroll::-webkit-scrollbar-thumb:hover {
-  background: hsl(221 83% 53% / 38%);
-}
-
-html:not(.dark) .md-body h1,
-html:not(.dark) .md-body h2,
-html:not(.dark) .md-body h3 {
-  color: hsl(222 32% 11%);
-}
-html:not(.dark) .md-body a {
-  color: hsl(221 83% 53%);
-  text-decoration-color: hsl(221 83% 53% / 40%);
-}
-html:not(.dark) .md-body code {
-  background: hsl(220 22% 93%);
-  border-color: hsl(220 18% 86%);
-}
-html:not(.dark) .md-body pre {
-  background: hsl(220 24% 95%);
-  border-color: hsl(220 18% 86%);
-}
-html:not(.dark) .md-body blockquote {
-  border-left-color: hsl(221 83% 53% / 45%);
-  color: hsl(218 16% 40%);
-}
-html:not(.dark) .md-body img,
-html:not(.dark) .md-body th,
-html:not(.dark) .md-body td {
-  border-color: hsl(220 18% 86%);
 }
 
 /* Harmonize dark-alpha surface & text utilities when Light Mode is active */
@@ -530,97 +421,13 @@ html:not(.dark) :is(.text-emerald-200, .text-emerald-200\/80, .text-emerald-300,
   color: hsl(152 62% 32%);
 }
 html:not(.dark) :is(.text-sky-100, .text-sky-100\/90, .text-sky-200, .text-sky-200\/70, .text-sky-200\/80, .text-sky-200\/90, .text-sky-300, .text-sky-300\/70, .text-sky-300\/80) {
-  color: hsl(221 83% 48%);
+  color: hsl(var(--nx-accent));
 }
 html:not(.dark) :is(.text-violet-100\/90, .text-violet-200\/70, .text-violet-300\/80, .text-violet-300\/90) {
   color: hsl(256 68% 48%);
 }
 html:not(.dark) svg text {
   fill: hsl(222 28% 18%);
-}
-
-/* ---- Voice Composer state-reactive rainbow aura & prism ring ---- */
-
-@keyframes voice-rainbow-flow {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-@keyframes voice-bar-bounce {
-  0%, 100% { transform: scaleY(0.32); }
-  50% { transform: scaleY(1); }
-}
-
-.voice-aura-idle {
-  background: linear-gradient(120deg, #6366f1, #06b6d4, #a855f7, #3b82f6, #6366f1);
-  background-size: 260% 260%;
-  animation: voice-rainbow-flow 12s ease infinite;
-}
-
-.voice-aura-wake {
-  background: linear-gradient(120deg, #0ea5e9, #06b6d4, #6366f1, #14b8a6, #0ea5e9);
-  background-size: 260% 260%;
-  animation: voice-rainbow-flow 6.5s ease-in-out infinite;
-}
-
-.voice-aura-sleeping {
-  background: linear-gradient(120deg, #312e81, #4338ca, #475569, #1e293b, #312e81);
-  background-size: 240% 240%;
-  animation: voice-rainbow-flow 14s ease infinite;
-}
-
-.voice-aura-connecting {
-  background: linear-gradient(120deg, #06b6d4, #3b82f6, #8b5cf6, #ec4899, #06b6d4);
-  background-size: 260% 260%;
-  animation: voice-rainbow-flow 2.8s linear infinite;
-}
-
-.voice-aura-listening {
-  background: linear-gradient(120deg, #10b981, #14b8a6, #06b6d4, #38bdf8, #34d399);
-  background-size: 280% 280%;
-  animation: voice-rainbow-flow 5.5s ease-in-out infinite;
-}
-
-.voice-aura-hearing {
-  background: linear-gradient(120deg, #22c55e, #06b6d4, #3b82f6, #a855f7, #10b981);
-  background-size: 300% 300%;
-  animation: voice-rainbow-flow 2.4s linear infinite;
-}
-
-.voice-aura-thinking {
-  background: linear-gradient(120deg, #8b5cf6, #d946ef, #ec4899, #6366f1, #06b6d4);
-  background-size: 280% 280%;
-  animation: voice-rainbow-flow 2.2s linear infinite;
-}
-
-.voice-aura-executing {
-  background: linear-gradient(120deg, #f59e0b, #f97316, #ec4899, #8b5cf6, #06b6d4, #f59e0b);
-  background-size: 320% 320%;
-  animation: voice-rainbow-flow 1.6s linear infinite;
-}
-
-.voice-aura-speaking {
-  background: linear-gradient(120deg, #06b6d4, #3b82f6, #a855f7, #ec4899, #f59e0b, #10b981, #06b6d4);
-  background-size: 340% 340%;
-  animation: voice-rainbow-flow 2.4s linear infinite;
-}
-
-.voice-aura-muted {
-  background: linear-gradient(120deg, #d97706, #f59e0b, #fb7185, #78716c, #d97706);
-  background-size: 240% 240%;
-  animation: voice-rainbow-flow 9s ease infinite;
-}
-
-.voice-aura-error {
-  background: linear-gradient(120deg, #ef4444, #f43f5e, #f97316, #ef4444);
-  background-size: 240% 240%;
-  animation: voice-rainbow-flow 3s ease infinite;
-}
-
-.voice-bar-animate {
-  transform-origin: center;
-  animation: voice-bar-bounce 0.9s ease-in-out infinite;
 }
 
 /* ---- Android & Material 3 touch ergonomics ---- */
@@ -713,3 +520,15 @@ button,
   }
 }
 
+
+/* Respect reduced-motion everywhere: live states stay legible without looping animation. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

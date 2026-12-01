@@ -148,18 +148,18 @@ export function TerminalPanel() {
     : `${snapshot?.cwd ? snapshot.cwd.split('/').slice(-2).join('/') : '~'} $`
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-dc-deep text-foreground">
+    <div className="flex h-full min-h-0 flex-col bg-nx-deep text-foreground">
       {/* Top Toolbar: Target Switcher, Shell Picker, Pair Windows PC, Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dc-border bg-dc-panel px-3 py-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-nx-border bg-nx-panel px-3 py-2">
         <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-          <div className="flex items-center rounded-md border border-dc-border bg-dc-deep p-0.5 text-[11px]">
+          <div className="flex items-center rounded-md border border-nx-border bg-nx-deep p-0.5 text-[11px]">
             <button
               type="button"
               onClick={() => void setTerminalTarget({ target: 'host' })}
               className={cn(
                 'inline-flex items-center gap-1 rounded px-2 py-1 font-medium transition-colors',
                 !isWindowsTarget
-                  ? 'bg-dc-surface text-foreground'
+                  ? 'bg-nx-surface text-foreground'
                   : 'text-muted-foreground hover:text-foreground'
               )}
             >
@@ -184,11 +184,11 @@ export function TerminalPanel() {
                     className={cn(
                       'inline-flex items-center gap-1.5 rounded px-2 py-1 font-medium transition-colors',
                       active
-                        ? 'bg-dc-blue/15 text-dc-blue'
+                        ? 'bg-nx-accent/15 text-nx-accent'
                         : 'text-muted-foreground hover:text-foreground'
                     )}
                   >
-                    <span className="h-1.5 w-1.5 rounded-full bg-dc-green" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-nx-green" />
                     <Laptop className="h-3 w-3" />
                     <span className="max-w-[120px] truncate">{dev.name}</span>
                   </button>
@@ -198,7 +198,7 @@ export function TerminalPanel() {
               <button
                 type="button"
                 onClick={() => setPairOpen((v) => !v)}
-                className="inline-flex items-center gap-1 rounded px-2 py-1 font-medium text-dc-blue transition-colors hover:bg-dc-blue/10"
+                className="inline-flex items-center gap-1 rounded px-2 py-1 font-medium text-nx-accent transition-colors hover:bg-nx-accent/10"
               >
                 <Laptop className="h-3 w-3" />
                 <span>Pair Windows PowerShell</span>
@@ -216,7 +216,7 @@ export function TerminalPanel() {
                   shell: e.target.value as TerminalShellKind,
                 })
               }
-              className="h-7 rounded-md border border-dc-border bg-dc-deep px-2 font-mono text-[11px] text-foreground outline-none focus:border-dc-blue/60"
+              className="h-7 rounded-md border border-nx-border bg-nx-deep px-2 font-mono text-[11px] text-foreground outline-none focus:border-nx-accent/60"
             >
               {availableHostShells.map((sh) => (
                 <option key={sh} value={sh}>
@@ -235,8 +235,8 @@ export function TerminalPanel() {
             className={cn(
               'inline-flex h-7 items-center gap-1.5 rounded-md border px-2 text-[11px] font-medium transition-colors',
               pairOpen
-                ? 'border-dc-blue/50 bg-dc-blue/15 text-dc-blue'
-                : 'border-dc-border bg-dc-card text-muted-foreground hover:bg-dc-surface hover:text-foreground'
+                ? 'border-nx-accent/50 bg-nx-accent/15 text-nx-accent'
+                : 'border-nx-border bg-nx-card text-muted-foreground hover:bg-nx-surface hover:text-foreground'
             )}
           >
             <Link2 className="h-3 w-3" />
@@ -248,7 +248,7 @@ export function TerminalPanel() {
               type="button"
               onClick={() => void interruptTerminal()}
               title="Interrupt running command (Ctrl+C)"
-              className="inline-flex h-7 items-center gap-1 rounded-md border border-dc-red/40 bg-dc-red/15 px-2 text-[11px] font-medium text-dc-red transition-colors hover:bg-dc-red/25"
+              className="inline-flex h-7 items-center gap-1 rounded-md border border-nx-red/40 bg-nx-red/15 px-2 text-[11px] font-medium text-nx-red transition-colors hover:bg-nx-red/25"
             >
               <Square className="h-3 w-3" />
               <span>Stop</span>
@@ -262,7 +262,7 @@ export function TerminalPanel() {
               void refreshDevices()
             }}
             title="Refresh terminal & paired devices"
-            className="flex h-7 w-7 items-center justify-center rounded-md border border-dc-border bg-dc-card text-muted-foreground transition-colors hover:bg-dc-surface hover:text-foreground"
+            className="flex h-7 w-7 items-center justify-center rounded-md border border-nx-border bg-nx-card text-muted-foreground transition-colors hover:bg-nx-surface hover:text-foreground"
           >
             <RefreshCw className="h-3.5 w-3.5" />
           </button>
@@ -271,7 +271,7 @@ export function TerminalPanel() {
             type="button"
             onClick={() => void clearTerminal()}
             title="Clear console output"
-            className="flex h-7 w-7 items-center justify-center rounded-md border border-dc-border bg-dc-card text-muted-foreground transition-colors hover:bg-dc-surface hover:text-foreground"
+            className="flex h-7 w-7 items-center justify-center rounded-md border border-nx-border bg-nx-card text-muted-foreground transition-colors hover:bg-nx-surface hover:text-foreground"
           >
             <Trash2 className="h-3.5 w-3.5" />
           </button>
@@ -279,12 +279,12 @@ export function TerminalPanel() {
       </div>
 
       {/* Real Binary & Working Directory Metadata Strip */}
-      <div className="flex items-center justify-between gap-2 border-b border-dc-border/80 bg-dc-deep px-3 py-1.5 font-mono text-[11px] text-muted-foreground">
+      <div className="flex items-center justify-between gap-2 border-b border-nx-border/80 bg-nx-deep px-3 py-1.5 font-mono text-[11px] text-muted-foreground">
         <div className="flex min-w-0 items-center gap-2">
           <span
             className={cn(
               'h-2 w-2 shrink-0 rounded-full',
-              isRunning ? 'animate-pulse bg-dc-amber' : isWindowsTarget ? 'bg-dc-blue' : 'bg-dc-green'
+              isRunning ? 'animate-pulse bg-nx-amber' : isWindowsTarget ? 'bg-nx-accent' : 'bg-nx-green'
             )}
           />
           <span className="shrink-0 font-semibold text-foreground">
@@ -306,7 +306,7 @@ export function TerminalPanel() {
 
       {/* Inline Windows PowerShell Pairing Drawer */}
       {pairOpen && (
-        <div className="border-b border-dc-blue/25 bg-dc-panel px-3 py-3 text-xs">
+        <div className="border-b border-nx-accent/25 bg-nx-panel px-3 py-3 text-xs">
           <div className="flex items-start justify-between gap-2">
             <div>
               <div className="font-semibold text-foreground">
@@ -320,7 +320,7 @@ export function TerminalPanel() {
               type="button"
               onClick={() => setPairOpen(false)}
               aria-label="Close pairing helper"
-              className="rounded p-1 text-muted-foreground hover:bg-dc-surface hover:text-foreground"
+              className="rounded p-1 text-muted-foreground hover:bg-nx-surface hover:text-foreground"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -332,7 +332,7 @@ export function TerminalPanel() {
               value={pairName}
               onChange={(e) => setPairName(e.target.value)}
               placeholder="Windows PC name"
-              className="h-8 min-w-[160px] flex-1 rounded-md border border-dc-border bg-dc-deep px-2.5 text-xs text-foreground outline-none focus:border-dc-blue"
+              className="h-8 min-w-[160px] flex-1 rounded-md border border-nx-border bg-nx-deep px-2.5 text-xs text-foreground outline-none focus:border-nx-accent"
             />
             <button
               type="button"
@@ -346,26 +346,26 @@ export function TerminalPanel() {
             <button
               type="button"
               onClick={() => openSplit('devices', 'Devices')}
-              className="inline-flex h-8 items-center rounded-md border border-dc-border px-2.5 text-[11px] text-foreground/85 hover:bg-dc-surface"
+              className="inline-flex h-8 items-center rounded-md border border-nx-border px-2.5 text-[11px] text-foreground/85 hover:bg-nx-surface"
             >
               Manage Devices
             </button>
           </div>
 
           {pairCmd && (
-            <div className="mt-2.5 rounded-md border border-dc-border bg-dc-deep p-2.5">
+            <div className="mt-2.5 rounded-md border border-nx-border bg-nx-deep p-2.5">
               <div className="flex items-center justify-between gap-2 text-[10px] uppercase tracking-wider text-muted-foreground">
                 <span>Run in Windows PowerShell</span>
                 <button
                   type="button"
                   onClick={() => handleCopy(pairCmd)}
-                  className="inline-flex items-center gap-1 rounded border border-dc-border bg-dc-card px-2 py-0.5 text-[11px] normal-case text-foreground hover:bg-dc-surface"
+                  className="inline-flex items-center gap-1 rounded border border-nx-border bg-nx-card px-2 py-0.5 text-[11px] normal-case text-foreground hover:bg-nx-surface"
                 >
-                  {copied ? <Check className="h-3 w-3 text-dc-green" /> : <Copy className="h-3 w-3" />}
+                  {copied ? <Check className="h-3 w-3 text-nx-green" /> : <Copy className="h-3 w-3" />}
                   <span>{copied ? 'Copied' : 'Copy command'}</span>
                 </button>
               </div>
-              <pre className="mt-1.5 overflow-x-auto whitespace-pre-wrap break-all font-mono text-[11px] text-dc-blue">
+              <pre className="mt-1.5 overflow-x-auto whitespace-pre-wrap break-all font-mono text-[11px] text-nx-accent">
                 {pairCmd}
               </pre>
               {pairToken && (
@@ -397,19 +397,19 @@ export function TerminalPanel() {
                 return (
                   <div
                     key={entry.id}
-                    className="mt-2.5 flex items-baseline gap-2 border-t border-dc-border/60 pt-2 first:mt-0 first:border-t-0 first:pt-0"
+                    className="mt-2.5 flex items-baseline gap-2 border-t border-nx-border/60 pt-2 first:mt-0 first:border-t-0 first:pt-0"
                   >
                     <span
                       className={cn(
                         'shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide',
                         isEva
-                          ? 'bg-dc-blue/15 text-dc-blue'
-                          : 'bg-dc-surface text-foreground/85'
+                          ? 'bg-nx-accent/15 text-nx-accent'
+                          : 'bg-nx-surface text-foreground/85'
                       )}
                     >
                       {isEva ? 'eva' : 'you'}
                     </span>
-                    <span className="shrink-0 text-dc-green">{cmdPrefix}</span>
+                    <span className="shrink-0 text-nx-green">{cmdPrefix}</span>
                     <span className="break-all font-semibold text-foreground">{entry.text}</span>
                   </div>
                 )
@@ -419,7 +419,7 @@ export function TerminalPanel() {
                 return (
                   <pre
                     key={entry.id}
-                    className="whitespace-pre-wrap break-words pl-1 text-dc-red"
+                    className="whitespace-pre-wrap break-words pl-1 text-nx-red"
                   >
                     {entry.text}
                   </pre>
@@ -430,7 +430,7 @@ export function TerminalPanel() {
                 return (
                   <pre
                     key={entry.id}
-                    className="whitespace-pre-wrap break-words rounded border border-dc-border/80 bg-dc-card/70 px-2.5 py-1.5 text-[11px] text-muted-foreground"
+                    className="whitespace-pre-wrap break-words rounded border border-nx-border/80 bg-nx-card/70 px-2.5 py-1.5 text-[11px] text-muted-foreground"
                   >
                     {entry.text}
                   </pre>
@@ -448,7 +448,7 @@ export function TerminalPanel() {
             })}
 
             {isRunning && (
-              <div className="flex items-center gap-2 pt-1 text-[11px] text-dc-amber">
+              <div className="flex items-center gap-2 pt-1 text-[11px] text-nx-amber">
                 <Loader2 className="h-3 w-3 animate-spin" />
                 <span>Executing real process…</span>
               </div>
@@ -458,7 +458,7 @@ export function TerminalPanel() {
       </div>
 
       {/* Quick Real Starter Commands */}
-      <div className="flex items-center gap-1.5 overflow-x-auto border-t border-dc-border/70 bg-dc-deep px-3 py-1.5">
+      <div className="flex items-center gap-1.5 overflow-x-auto border-t border-nx-border/70 bg-nx-deep px-3 py-1.5">
         <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
           Quick:
         </span>
@@ -469,7 +469,7 @@ export function TerminalPanel() {
             disabled={isRunning}
             onClick={() => void handleRun(q.cmd)}
             title={q.cmd}
-            className="shrink-0 rounded border border-dc-border bg-dc-card px-2 py-0.5 font-mono text-[11px] text-foreground/85 transition-colors hover:border-dc-blue/40 hover:bg-dc-surface hover:text-foreground disabled:opacity-40"
+            className="shrink-0 rounded border border-nx-border bg-nx-card px-2 py-0.5 font-mono text-[11px] text-foreground/85 transition-colors hover:border-nx-accent/40 hover:bg-nx-surface hover:text-foreground disabled:opacity-40"
           >
             {q.label}
           </button>
@@ -477,11 +477,11 @@ export function TerminalPanel() {
       </div>
 
       {/* Interactive Real Shell Prompt Input */}
-      <div className="flex items-center gap-2 border-t border-dc-border bg-dc-panel px-3 py-2">
+      <div className="flex items-center gap-2 border-t border-nx-border bg-nx-panel px-3 py-2">
         <span
           className={cn(
             'max-w-[160px] shrink-0 truncate font-mono text-xs font-semibold',
-            isWindowsTarget ? 'text-dc-blue' : 'text-dc-green'
+            isWindowsTarget ? 'text-nx-accent' : 'text-nx-green'
           )}
           title={snapshot?.cwd ?? ''}
         >

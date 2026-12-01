@@ -106,7 +106,7 @@ export function MaterialBottomNav() {
                       'absolute inset-0 rounded-full',
                       id === 'android'
                         ? 'bg-emerald-500/18'
-                        : 'bg-sky-500/16'
+                        : 'bg-nx-accent/16'
                     )}
                   />
                 )}
@@ -116,7 +116,7 @@ export function MaterialBottomNav() {
                     isActive
                       ? id === 'android'
                         ? 'text-emerald-500'
-                        : 'text-sky-500'
+                        : 'text-nx-accent'
                       : 'text-muted-foreground group-hover:text-foreground'
                   )}
                 />

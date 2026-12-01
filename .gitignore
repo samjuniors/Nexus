@@ -71,3 +71,6 @@ server.log
 *.sqlite-wal
 *.sqlite-shm
 *.sqlite-journal
+
+# Local UI audit screenshots (contain local runtime data; regenerate with scripts/ui-audit-screenshots.mjs)
+.ui-audit/

@@ -132,7 +132,7 @@ export function MobileNavDrawer() {
             className={cn(
               'flex min-h-[52px] items-center gap-3 rounded-2xl border px-3.5 text-left text-[13.5px] font-medium transition-colors active:scale-[0.98]',
               layoutMode === 'focus'
-                ? 'border-sky-500/45 bg-sky-500/14 text-sky-600 dark:text-sky-400'
+                ? 'border-nx-accent/45 bg-nx-accent/14 text-nx-accent'
                 : 'border-border/75 bg-background/65 text-foreground hover:bg-muted'
             )}
           >
@@ -163,10 +163,10 @@ export function MobileNavDrawer() {
               setOpen(false)
               openAndroidServerPicker()
             }}
-            className="flex min-h-[52px] w-full items-center justify-between gap-3 rounded-2xl border border-sky-500/35 bg-sky-500/10 px-4 text-left transition-colors hover:bg-sky-500/15 active:scale-[0.99]"
+            className="flex min-h-[52px] w-full items-center justify-between gap-3 rounded-2xl border border-nx-accent/35 bg-nx-accent/10 px-4 text-left transition-colors hover:bg-nx-accent/15 active:scale-[0.99]"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <Server className="h-5 w-5 shrink-0 text-sky-500" />
+              <Server className="h-5 w-5 shrink-0 text-nx-accent" />
               <div className="min-w-0">
                 <div className="text-[13.5px] font-semibold text-foreground">Switch Server URL</div>
                 <div className="truncate text-[11.5px] text-muted-foreground">
@@ -174,7 +174,7 @@ export function MobileNavDrawer() {
                 </div>
               </div>
             </div>
-            <span className="shrink-0 rounded-full bg-sky-500/18 px-2.5 py-1 text-[11px] font-medium text-sky-500">
+            <span className="shrink-0 rounded-full bg-nx-accent/18 px-2.5 py-1 text-[11px] font-medium text-nx-accent">
               APK
             </span>
           </button>
@@ -186,10 +186,10 @@ export function MobileNavDrawer() {
                 type="button"
                 data-pwa-install-btn="1"
                 onClick={() => void handleInstallClick()}
-                className="flex min-h-[52px] w-full items-center justify-between gap-3 rounded-2xl border border-sky-500/35 bg-sky-500/10 px-4 text-left transition-colors hover:bg-sky-500/15 active:scale-[0.99]"
+                className="flex min-h-[52px] w-full items-center justify-between gap-3 rounded-2xl border border-nx-accent/35 bg-nx-accent/10 px-4 text-left transition-colors hover:bg-nx-accent/15 active:scale-[0.99]"
               >
                 <div className="flex min-w-0 items-center gap-3">
-                  <Download className="h-5 w-5 shrink-0 text-sky-500" />
+                  <Download className="h-5 w-5 shrink-0 text-nx-accent" />
                   <div className="min-w-0">
                     <div className="text-[13.5px] font-semibold text-foreground">Install Nexus Eva App</div>
                     <div className="truncate text-[11.5px] text-muted-foreground">
@@ -261,14 +261,14 @@ export function MobileNavDrawer() {
                   className={cn(
                     'flex min-h-[50px] w-full items-center gap-3.5 px-4 text-left text-[14px] transition-colors active:bg-muted/80',
                     active
-                      ? 'bg-sky-500/12 font-semibold text-foreground'
+                      ? 'bg-nx-accent/12 font-semibold text-foreground'
                       : 'text-foreground/85 hover:bg-muted/60'
                   )}
                 >
                   <Icon
                     className={cn(
                       'h-[18px] w-[18px] shrink-0',
-                      active ? 'text-sky-500' : 'text-muted-foreground'
+                      active ? 'text-nx-accent' : 'text-muted-foreground'
                     )}
                   />
                   <span className="truncate">{label}</span>

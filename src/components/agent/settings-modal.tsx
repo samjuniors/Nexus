@@ -313,7 +313,7 @@ export function SettingsModal() {
                         className={cn(
                           'shrink-0 whitespace-nowrap rounded-lg border px-3 py-1 text-xs font-medium transition-colors',
                           sidebarCollapsed
-                            ? 'border-sky-500/40 bg-sky-500/12 text-sky-600 dark:text-sky-400'
+                            ? 'border-nx-accent/40 bg-nx-accent/12 text-nx-accent'
                             : 'border-border bg-muted/40 text-muted-foreground hover:text-foreground'
                         )}
                       >
@@ -339,7 +339,7 @@ export function SettingsModal() {
                         className={cn(
                           'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-3 py-1 text-xs font-medium transition-colors',
                           layoutMode === 'focus'
-                            ? 'border-sky-500/40 bg-sky-500/12 text-sky-600 dark:text-sky-400'
+                            ? 'border-nx-accent/40 bg-nx-accent/12 text-nx-accent'
                             : 'border-border bg-muted/40 text-muted-foreground hover:text-foreground'
                         )}
                       >
@@ -363,7 +363,7 @@ export function SettingsModal() {
                         className={cn(
                           'shrink-0 whitespace-nowrap rounded-lg border px-3 py-1 text-xs font-medium transition-colors',
                           autoVoiceFocus
-                            ? 'border-sky-500/40 bg-sky-500/12 text-sky-600 dark:text-sky-400'
+                            ? 'border-nx-accent/40 bg-nx-accent/12 text-nx-accent'
                             : 'border-border bg-muted/40 text-muted-foreground hover:text-foreground'
                         )}
                       >
@@ -389,7 +389,7 @@ export function SettingsModal() {
                         className={cn(
                           'shrink-0 whitespace-nowrap rounded-lg border px-3 py-1 text-xs font-medium transition-colors',
                           mobileVoiceFirst
-                            ? 'border-sky-500/40 bg-sky-500/12 text-sky-600 dark:text-sky-400'
+                            ? 'border-nx-accent/40 bg-nx-accent/12 text-nx-accent'
                             : 'border-border bg-muted/40 text-muted-foreground hover:text-foreground'
                         )}
                       >
@@ -423,7 +423,7 @@ export function SettingsModal() {
                             setOpen(false)
                             openAndroidServerPicker()
                           }}
-                          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-sky-500/40 bg-sky-500/12 px-3 py-1.5 text-xs font-medium text-sky-600 transition-colors hover:bg-sky-500/20 dark:text-sky-400"
+                          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-nx-accent/40 bg-nx-accent/12 px-3 py-1.5 text-xs font-medium text-nx-accent transition-colors hover:bg-nx-accent/20 dark:text-nx-accent"
                         >
                           <Server className="h-3.5 w-3.5" />
                           Switch Server
@@ -432,7 +432,7 @@ export function SettingsModal() {
                         <button
                           type="button"
                           onClick={() => void promptInstall()}
-                          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-sky-500/40 bg-sky-500/12 px-3 py-1.5 text-xs font-medium text-sky-600 transition-colors hover:bg-sky-500/20 dark:text-sky-400"
+                          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-nx-accent/40 bg-nx-accent/12 px-3 py-1.5 text-xs font-medium text-nx-accent transition-colors hover:bg-nx-accent/20 dark:text-nx-accent"
                         >
                           <Download className="h-3.5 w-3.5" />
                           Install App
@@ -460,7 +460,7 @@ export function SettingsModal() {
                         }}
                         className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-border bg-muted/40 px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-muted"
                       >
-                        <Vibrate className="h-3.5 w-3.5 text-sky-500" />
+                        <Vibrate className="h-3.5 w-3.5 text-nx-accent" />
                         {hapticAck ? 'Pulsed' : 'Test Pulse'}
                       </button>
                     </div>
@@ -491,7 +491,7 @@ export function SettingsModal() {
                       }}
                       className="flex items-center gap-2 rounded-lg border border-border bg-background/60 px-3 py-2 text-xs font-medium text-foreground transition-colors hover:bg-muted"
                     >
-                      <GitBranch className="h-3.5 w-3.5 text-sky-500" />
+                      <GitBranch className="h-3.5 w-3.5 text-nx-accent" />
                       Reasoning Chain
                     </button>
                     <button
@@ -502,7 +502,7 @@ export function SettingsModal() {
                       }}
                       className="flex items-center gap-2 rounded-lg border border-border bg-background/60 px-3 py-2 text-xs font-medium text-foreground transition-colors hover:bg-muted"
                     >
-                      <Globe className="h-3.5 w-3.5 text-sky-500" />
+                      <Globe className="h-3.5 w-3.5 text-nx-accent" />
                       Live Browser
                     </button>
                     {brainConnected && (
@@ -515,7 +515,7 @@ export function SettingsModal() {
                         }}
                         className="flex items-center gap-2 rounded-lg border border-border bg-background/60 px-3 py-2 text-xs font-medium text-foreground transition-colors hover:bg-muted"
                       >
-                        <Network className="h-3.5 w-3.5 text-sky-500" />
+                        <Network className="h-3.5 w-3.5 text-nx-accent" />
                         GBrain Graph
                       </button>
                     )}
@@ -601,7 +601,7 @@ export function SettingsModal() {
                           className={cn(
                             'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors',
                             wake.sleepMode
-                              ? 'border-sky-500/40 bg-sky-500/12 text-sky-600 dark:text-sky-400'
+                              ? 'border-nx-accent/40 bg-nx-accent/12 text-nx-accent'
                               : 'border-border bg-muted/40 text-foreground hover:bg-muted'
                           )}
                         >
@@ -642,7 +642,7 @@ export function SettingsModal() {
                             className={cn(
                               'flex flex-col items-start rounded-lg border px-2.5 py-2 text-left transition-colors',
                               active
-                                ? 'border-sky-500/45 bg-sky-500/12 text-foreground'
+                                ? 'border-nx-accent/45 bg-nx-accent/12 text-foreground'
                                 : 'border-border/70 bg-card/50 text-muted-foreground hover:bg-muted hover:text-foreground'
                             )}
                           >
@@ -677,7 +677,7 @@ export function SettingsModal() {
                         className={cn(
                           'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-3 py-1 text-xs font-medium transition-colors',
                           captionsEnabled
-                            ? 'border-sky-500/40 bg-sky-500/12 text-sky-600 dark:text-sky-400'
+                            ? 'border-nx-accent/40 bg-nx-accent/12 text-nx-accent'
                             : 'border-border bg-muted/40 text-muted-foreground hover:text-foreground'
                         )}
                       >
@@ -783,7 +783,7 @@ export function SettingsModal() {
                           className={cn(
                             'rounded-lg border px-2.5 py-2 text-xs font-medium transition-colors',
                             active
-                              ? 'border-sky-500/50 bg-sky-500/12 text-sky-600 dark:text-sky-400'
+                              ? 'border-nx-accent/50 bg-nx-accent/12 text-nx-accent'
                               : 'border-border bg-background/60 text-muted-foreground hover:bg-muted hover:text-foreground'
                           )}
                         >
@@ -810,7 +810,7 @@ export function SettingsModal() {
                       className={cn(
                         'rounded-lg border px-3 py-1 text-xs font-medium transition-colors',
                         coucouDancing
-                          ? 'border-sky-500/40 bg-sky-500/12 text-sky-600 dark:text-sky-400'
+                          ? 'border-nx-accent/40 bg-nx-accent/12 text-nx-accent'
                           : 'border-border bg-muted/40 text-muted-foreground hover:text-foreground'
                       )}
                     >
@@ -964,7 +964,7 @@ export function SettingsModal() {
                           className={cn(
                             'rounded-lg border px-3 py-1 text-xs font-medium transition-colors',
                             autoDream
-                              ? 'border-sky-500/40 bg-sky-500/12 text-sky-600 dark:text-sky-400'
+                              ? 'border-nx-accent/40 bg-nx-accent/12 text-nx-accent'
                               : 'border-border bg-muted/40 text-muted-foreground hover:text-foreground'
                           )}
                         >
