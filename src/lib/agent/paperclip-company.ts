@@ -905,7 +905,13 @@ export function approveCompanyTicket(
   const idx = company.tickets.findIndex((t) => t.id === id)
   if (idx === -1) return null
   const current = company.tickets[idx]
-  const nextStatus: TicketStatus = current.outputSummary ? 'done' : 'queued'
+  // A heartbeat paused on an owner permission request is not finished: record the founder's
+  // sign-off but keep it waiting until the permission is resolved (which requeues it).
+  const nextStatus: TicketStatus = current.pausedRunId
+    ? 'needs_approval'
+    : current.outputSummary
+      ? 'done'
+      : 'queued'
   const updated: PaperclipTicket = {
     ...current,
     status: nextStatus,
@@ -1450,10 +1456,12 @@ export async function generateCeoExecutiveBriefing(
  * Compact active Company & Product context string injected into Eva Chat & Mission Orchestrator
  * so Eva operates as an informed CEO for whichever company and product the Founder selected.
  */
-export function getActiveCompanyPromptContext(): string {
+/** Prompt context for the active company, or for `companyId` when a run is scoped to one company. */
+export function getActiveCompanyPromptContext(companyId?: string): string {
   try {
     const registry = loadCompanyRegistry()
-    const company = getCompanyRecord()
+    const company = getCompanyRecord(companyId)
+    if (companyId && company.id !== companyId) return '' // unknown company: never fall back to another one
     const activeProduct = registry.activeProductId
       ? company.products.find((p) => p.id === registry.activeProductId) ?? null
       : null
@@ -1596,19 +1604,64 @@ async function withRegistryLock<T>(fn: () => Promise<T> | T): Promise<T> {
   }
 }
 
-/**
- * Executes a single Paperclip Heartbeat wake-up for an AI employee, subagent, or BYOA bot.
- * Enforces budget auto-throttle, picks the top queued ticket (injecting active Company + Product context),
- * runs via BYOA webhook or Nexus tool-calling orchestrator, logs token + USD spend, and fails closed on errors.
- */
-export async function runAgentHeartbeat(
-  agentId: string,
-  companyId?: string
-): Promise<{
+type HeartbeatResult = {
   run: HeartbeatRun
   ticket: PaperclipTicket | null
   config: PaperclipAgentConfig
-}> {
+  /** True when another heartbeat for the same company + employee was already running. */
+  skipped?: boolean
+}
+
+// One heartbeat per company + employee at a time, across manual (/api/company) and scheduled runs.
+const heartbeatGlobals = globalThis as unknown as { __nexusHeartbeatLocks?: Set<string> }
+const heartbeatLocks =
+  heartbeatGlobals.__nexusHeartbeatLocks ?? (heartbeatGlobals.__nexusHeartbeatLocks = new Set<string>())
+
+export function isHeartbeatRunning(agentId: string, companyId?: string): boolean {
+  return heartbeatLocks.has(`${companyId ?? getCompanyRecord().id}:${agentId}`)
+}
+
+/**
+ * Executes a single Paperclip Heartbeat wake-up for an AI employee, subagent, or BYOA bot.
+ * Enforces budget auto-throttle, picks the top queued ticket (injecting the heartbeat company's Product context),
+ * runs via BYOA webhook or Nexus tool-calling orchestrator, logs token + USD spend, and fails closed on errors.
+ * This is the single entry point for manual and scheduled heartbeats and holds the per-employee run lock.
+ */
+export async function runAgentHeartbeat(agentId: string, companyId?: string): Promise<HeartbeatResult> {
+  // Resolve and take the lock synchronously, before any await, so concurrent callers cannot both pass.
+  const resolvedCompanyId = companyId ?? getCompanyRecord().id
+  const lockKey = `${resolvedCompanyId}:${agentId}`
+  if (heartbeatLocks.has(lockKey)) {
+    const company = structuredClone(getCompanyRecord(resolvedCompanyId))
+    return {
+      run: {
+        id: `hb_${Date.now().toString(36)}`,
+        companyId: company.id,
+        agentId,
+        agentName: agentId,
+        ticketId: null,
+        ticketKey: null,
+        status: 'idle',
+        summary: 'A heartbeat for this employee is already running; skipped to avoid duplicate execution.',
+        tokensUsed: 0,
+        costUsd: 0,
+        via: 'local',
+        ranAt: new Date().toISOString(),
+      },
+      ticket: null,
+      config: ensureAgentConfig(company, agentId),
+      skipped: true,
+    }
+  }
+  heartbeatLocks.add(lockKey)
+  try {
+    return await runAgentHeartbeatLocked(agentId, resolvedCompanyId)
+  } finally {
+    heartbeatLocks.delete(lockKey)
+  }
+}
+
+async function runAgentHeartbeatLocked(agentId: string, companyId: string): Promise<HeartbeatResult> {
   const emp = await db.aiEmployee.findUnique({ where: { id: agentId } })
   if (!emp) {
     throw new Error('Agent not found in AI organization')
@@ -1705,6 +1758,7 @@ export async function runAgentHeartbeat(
   let via: HeartbeatRun['via'] = 'gemini'
   let status: HeartbeatRun['status'] = 'ok'
   let needsApprovalPause = false
+  let pausedRunId: string | null = null
 
   try {
     if (webhookUrl) {
@@ -1761,13 +1815,27 @@ Details: ${claimedTicket.description || 'Execute according to your department ro
 
 Use real tools (web_search, read_url, browser_control, device_control, terminal_exec, computer_use, run_code, self_heal_code, doc_write, etc.) whenever the task requires real research, files, web/desktop actions, or verification. Produce a concrete, verifiable business deliverable or execution report for Eva CEO and the Founder, and note clearly if any spend, external publish, or permission gate blocks completion.`
 
-      const [{ ensureSeeded }, { executeRunLoop }, { hasPendingPermissionForRun, runWithPermissionContext }] =
-        await Promise.all([
-          import('@/lib/agent/seed'),
-          import('@/lib/agent/orchestrator'),
-          import('@/lib/agent/permissions'),
-        ])
+      const [
+        { ensureSeeded },
+        { executeRunLoop },
+        { hasPendingPermissionForRun, runWithPermissionContext },
+        { runWithCompanyScope },
+      ] = await Promise.all([
+        import('@/lib/agent/seed'),
+        import('@/lib/agent/orchestrator'),
+        import('@/lib/agent/permissions'),
+        import('@/lib/agent/company-scope'),
+      ])
       await ensureSeeded()
+
+      // Plan and delegate only within this heartbeat's company (not the globally active one).
+      const scopeRegistry = loadCompanyRegistry()
+      const scopeCompany = scopeRegistry.companies.find((c) => c.id === companySnapshotForPrompt.id)
+      const activeEmployees = await db.aiEmployee.findMany({ where: { status: 'active' } })
+      const scopedEmployeeIds = new Set(
+        scopeCompany ? getCompanyScopedEmployees(scopeRegistry, scopeCompany, activeEmployees).map((e) => e.id) : []
+      )
+      scopedEmployeeIds.add(emp.id)
 
       const conv = await db.conversation.create({
         data: { title: `${claimedTicket.key} · ${emp.name}`.slice(0, 60) },
@@ -1784,13 +1852,15 @@ Use real tools (web_search, read_url, browser_control, device_control, terminal_
         data: { conversationId: conv.id, role: 'user', content: prompt, runId: missionRun.id },
       })
 
-      const loopResult = await runWithPermissionContext(
-        { runId: missionRun.id, deferWhenOffline: true },
-        () => executeRunLoop(missionRun.id, { maxSteps: 18 })
+      const loopResult = await runWithPermissionContext({ runId: missionRun.id, deferWhenOffline: true }, () =>
+        runWithCompanyScope({ companyId: companySnapshotForPrompt.id, employeeIds: [...scopedEmployeeIds] }, () =>
+          executeRunLoop(missionRun.id, { maxSteps: 18 })
+        )
       )
 
       if (await hasPendingPermissionForRun(missionRun.id)) {
         needsApprovalPause = true
+        pausedRunId = missionRun.id
         output = 'Paused awaiting owner permission approval in Permissions Vault.'
       } else if (loopResult.status === 'error') {
         status = 'error'
@@ -1843,10 +1913,13 @@ Use real tools (web_search, read_url, browser_control, device_control, terminal_
 
     ticket.tokensSpent += estimatedTokens
     ticket.costUsd = Number((ticket.costUsd + costUsd).toFixed(5))
-    ticket.outputSummary = output.trim()
     if (needsApprovalPause) {
-      ticket.requiresApproval = true
-      ticket.approvalReason = 'Action paused in Permissions Vault awaiting owner approval.'
+      // Not a deliverable: keep any previous output so approving the ticket cannot mark it done.
+      // Resolving the permission requeues (or blocks) the ticket via resumeHeartbeatAfterPermission.
+      ticket.pausedRunId = pausedRunId
+    } else {
+      ticket.pausedRunId = null
+      ticket.outputSummary = output.trim()
     }
     ticket.status =
       status === 'error'
@@ -1890,6 +1963,36 @@ Use real tools (web_search, read_url, browser_control, device_control, terminal_
   })
 
   return finalized
+}
+
+/**
+ * Called when an owner resolves a permission request tied to a mission run. If a heartbeat ticket
+ * was paused on that run, approval requeues it and wakes its agent (the approved single-use lease is
+ * consumed when the same action runs again); denial blocks the ticket. Unrelated runs are a no-op.
+ */
+export async function resumeHeartbeatAfterPermission(
+  runId: string,
+  decision: 'once' | 'always' | 'deny'
+): Promise<{ resumed: boolean; ticketId?: string; status?: TicketStatus }> {
+  const target = await withRegistryLock(() => {
+    const registry = loadCompanyRegistry()
+    for (const company of registry.companies) {
+      const ticket = company.tickets.find((t) => t.pausedRunId === runId)
+      if (!ticket) continue
+      ticket.pausedRunId = null
+      ticket.status = decision === 'deny' ? 'blocked' : 'queued'
+      if (decision === 'deny') ticket.outputSummary = 'Blocked: the owner denied a permission this heartbeat needed.'
+      ticket.updatedAt = new Date().toISOString()
+      saveCompanyRegistry(registry)
+      return { companyId: company.id, agentId: ticket.assigneeId, ticketId: ticket.id, status: ticket.status }
+    }
+    return null
+  })
+  if (!target) return { resumed: false }
+  if (target.status === 'queued' && target.agentId) {
+    void runAgentHeartbeat(target.agentId, target.companyId).catch(() => undefined)
+  }
+  return { resumed: target.status === 'queued', ticketId: target.ticketId, status: target.status }
 }
 
 interface DisciplineBlueprint {
