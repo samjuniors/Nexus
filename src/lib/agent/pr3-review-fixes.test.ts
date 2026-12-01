@@ -307,3 +307,78 @@ test('heartbeat planning context and employees are confined to the heartbeat com
     setActiveCompanyContext(originalActiveId, null)
   }
 })
+
+// ---- Independent verification follow-ups (2026-12-01) ----
+
+test('desktop and device shells always need a one-time decision, even with workspace_shell and desktop_bridge on Allow Always', async () => {
+  await setPermissionPolicy('workspace_shell', 'always')
+  await setPermissionPolicy('desktop_bridge', 'always')
+  try {
+    const { POST } = await import('@/app/api/computer-control/route')
+    const res = await POST(
+      new Request('http://127.0.0.1:3000/api/computer-control', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ action: 'windows_action', bridgeAction: 'shell', deviceId: 'local_host', command: 'echo nexus-test' }),
+      })
+    )
+    assert.equal(res.status, 403)
+
+    const { executeTool } = await import('./tools')
+    const tool = await executeTool('device_control', { action: 'shell', deviceId: 'local_host', command: 'echo nexus-test' }, '', null)
+    assert.equal(tool.ok, false)
+  } finally {
+    await setPermissionPolicy('workspace_shell', 'ask')
+    await setPermissionPolicy('desktop_bridge', 'ask')
+  }
+})
+
+test('getRunPermissionOutcome distinguishes pending, approved-but-unused and denied run requests', async () => {
+  const { getRunPermissionOutcome } = await import('./permissions')
+  const raise = (runId: string, command: string) =>
+    runWithPermissionContext({ runId, deferWhenOffline: true }, () =>
+      requireCapabilityPermission({
+        capability: 'workspace_shell',
+        actionSummary: 'heartbeat step',
+        actionName: 'test.outcome',
+        target: 'host',
+        payload: { command },
+      })
+    )
+  const approvedRun = `run_outcome_ok_${Date.now()}`
+  const req = await raise(approvedRun, 'npm install left-pad')
+  assert.equal(await getRunPermissionOutcome(approvedRun), 'pending')
+  assert.equal((await resolvePermissionDecision(req.requestId!, 'once', req.actionHash)).ok, true)
+  assert.equal(await getRunPermissionOutcome(approvedRun), 'approved')
+
+  const deniedRun = `run_outcome_deny_${Date.now()}`
+  const req2 = await raise(deniedRun, 'npm install right-pad')
+  assert.equal((await resolvePermissionDecision(req2.requestId!, 'deny', req2.actionHash)).ok, true)
+  assert.equal(await getRunPermissionOutcome(deniedRun), 'denied')
+  assert.equal(await getRunPermissionOutcome('run_without_requests'), null)
+})
+
+test('company snapshots and agent-config responses never expose the BYOA signing secret or webhook URL credentials', async () => {
+  const { getCompanySnapshot, toPublicAgentConfig, updateAgentPaperclipConfig } = await import('./paperclip-company')
+  const originalActiveId = loadCompanyRegistry().activeCompanyId
+  const company = createCompany({ companyName: 'BYOA Secret Co', mission: 'Keep secrets server-side' })
+  try {
+    setActiveCompanyContext(company.id, null)
+    const cfg = updateAgentPaperclipConfig(
+      'agent_byoa_test',
+      { byoaWebhookUrl: 'https://agents.example.com/hook?token=tok_BYOA_SECRET_998877', byoaSecretHeader: 'sig_SUPER_SECRET_123456' },
+      company.id
+    )
+    const text = JSON.stringify(await getCompanySnapshot({ companyId: company.id }))
+    assert.ok(!text.includes('sig_SUPER_SECRET_123456'))
+    assert.ok(!text.includes('tok_BYOA_SECRET_998877'))
+    const pub = toPublicAgentConfig(cfg)
+    assert.equal(pub.byoaSecretHeader, '••••••3456')
+    assert.ok(pub.byoaWebhookUrl?.startsWith('https://agents.example.com/hook?token='))
+    // the stored config keeps the real values for the server-side webhook call
+    assert.equal(cfg.byoaSecretHeader, 'sig_SUPER_SECRET_123456')
+  } finally {
+    deleteCompany(company.id)
+    setActiveCompanyContext(originalActiveId, null)
+  }
+})

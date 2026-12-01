@@ -2635,10 +2635,12 @@ export async function executeTool(
               target: 'host',
               payload: { command, requestedTarget: 'host', requestedShell: 'powershell' },
             }
+            const fallbackContained = shellCommandStaysInWorkspace(command, terminalManager.getSnapshot().cwd)
             const perm = await requireCapabilityPermission({
               capability: 'workspace_shell',
               actionSummary: `Run local PowerShell command: ${truncate(command, 90)}`,
               details: `Real local host PowerShell execution on ${os.hostname()}`,
+              singleUse: !fallbackContained,
               ...terminalBinding,
             })
             if (!perm.allowed || !verifyActionHash(perm.actionHash, terminalBinding)) {
@@ -2790,6 +2792,7 @@ export async function executeTool(
           const shellPermission = await requireCapabilityPermission({
             capability: 'workspace_shell',
             actionSummary: 'Paired device shell: ' + action,
+            singleUse: true, // a device shell is never confined to agent-workspace/
             ...desktopBinding,
           })
           if (!shellPermission.allowed || !verifyActionHash(shellPermission.actionHash, desktopBinding)) {

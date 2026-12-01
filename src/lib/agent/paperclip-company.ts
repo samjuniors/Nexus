@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto'
 import path from 'node:path'
 import { db } from '@/lib/db'
 import { chatText } from '@/lib/agent/zai'
+import { maskSecret, redactUrl } from '@/lib/agent/config-secrets'
 import {
   BUSINESS_DEPARTMENT_BLUEPRINTS,
   CORE_BUSINESS_DEPARTMENTS,
@@ -792,7 +793,9 @@ export async function getCompanySnapshot(options?: {
       productCount: activeCompany.products.length,
       locationCount: activeCompany.locations.length,
     },
-    agentConfigs: activeCompany.agentConfigs,
+    agentConfigs: Object.fromEntries(
+      Object.entries(activeCompany.agentConfigs).map(([id, cfg]) => [id, toPublicAgentConfig(cfg)])
+    ),
     tickets: scopedTickets,
     heartbeats: activeCompany.heartbeats.slice(0, 40),
     employees,
@@ -1514,6 +1517,15 @@ export function getActiveCompanyPromptContext(companyId?: string): string {
   }
 }
 
+/** Browser-safe agent config: the BYOA signing secret and any credential in the webhook URL are masked. */
+export function toPublicAgentConfig(cfg: PaperclipAgentConfig): PaperclipAgentConfig {
+  return {
+    ...cfg,
+    byoaWebhookUrl: cfg.byoaWebhookUrl ? redactUrl(cfg.byoaWebhookUrl) : null,
+    byoaSecretHeader: maskSecret(cfg.byoaSecretHeader),
+  }
+}
+
 export function updateAgentPaperclipConfig(
   agentId: string,
   patch: Partial<Omit<PaperclipAgentConfig, 'agentId'>>,
@@ -1759,6 +1771,7 @@ async function runAgentHeartbeatLocked(agentId: string, companyId: string): Prom
   let status: HeartbeatRun['status'] = 'ok'
   let needsApprovalPause = false
   let pausedRunId: string | null = null
+  let requeueAfterLateApproval = false
 
   try {
     if (webhookUrl) {
@@ -1818,7 +1831,7 @@ Use real tools (web_search, read_url, browser_control, device_control, terminal_
       const [
         { ensureSeeded },
         { executeRunLoop },
-        { hasPendingPermissionForRun, runWithPermissionContext },
+        { getRunPermissionOutcome, runWithPermissionContext },
         { runWithCompanyScope },
       ] = await Promise.all([
         import('@/lib/agent/seed'),
@@ -1858,10 +1871,19 @@ Use real tools (web_search, read_url, browser_control, device_control, terminal_
         )
       )
 
-      if (await hasPendingPermissionForRun(missionRun.id)) {
+      const permissionOutcome = await getRunPermissionOutcome(missionRun.id)
+      if (permissionOutcome === 'pending') {
         needsApprovalPause = true
         pausedRunId = missionRun.id
         output = 'Paused awaiting owner permission approval in Permissions Vault.'
+      } else if (permissionOutcome === 'approved') {
+        // Approved while the loop was still running: the action was not executed yet. Requeue so the
+        // next heartbeat re-runs it and consumes the single-use lease (never report it as done).
+        requeueAfterLateApproval = true
+        output = 'Owner approved a deferred action mid-run; requeued to execute it on the next heartbeat.'
+      } else if (permissionOutcome === 'denied') {
+        status = 'error'
+        output = 'Blocked: the owner denied a permission this heartbeat needed.'
       } else if (loopResult.status === 'error') {
         status = 'error'
         output = loopResult.stepErr || 'Heartbeat execution failed.'
@@ -1913,7 +1935,7 @@ Use real tools (web_search, read_url, browser_control, device_control, terminal_
 
     ticket.tokensSpent += estimatedTokens
     ticket.costUsd = Number((ticket.costUsd + costUsd).toFixed(5))
-    if (needsApprovalPause) {
+    if (needsApprovalPause || requeueAfterLateApproval) {
       // Not a deliverable: keep any previous output so approving the ticket cannot mark it done.
       // Resolving the permission requeues (or blocks) the ticket via resumeHeartbeatAfterPermission.
       ticket.pausedRunId = pausedRunId
@@ -1924,12 +1946,14 @@ Use real tools (web_search, read_url, browser_control, device_control, terminal_
     ticket.status =
       status === 'error'
         ? 'blocked'
-        : needsApprovalPause || (ticket.requiresApproval && !ticket.approvedAt)
-          ? 'needs_approval'
-          : 'done'
+        : requeueAfterLateApproval
+          ? 'queued'
+          : needsApprovalPause || (ticket.requiresApproval && !ticket.approvedAt)
+            ? 'needs_approval'
+            : 'done'
     ticket.updatedAt = new Date().toISOString()
 
-    if (status === 'ok' && !needsApprovalPause) {
+    if (status === 'ok' && !needsApprovalPause && !requeueAfterLateApproval) {
       await db.aiEmployee
         .update({
           where: { id: emp.id },
