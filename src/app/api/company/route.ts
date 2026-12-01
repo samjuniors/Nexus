@@ -24,6 +24,7 @@ import {
   proposeDepartmentPlanAndHires,
   removeSourceFromProduct,
   runAgentHeartbeat,
+  toPublicAgentConfig,
   saveCompanyRegistry,
   setActiveCompanyContext,
   updateAgentPaperclipConfig,
@@ -501,7 +502,7 @@ export async function POST(req: NextRequest) {
         },
         targetCompanyId
       )
-      return NextResponse.json({ config, snapshot: await getCompanySnapshot() })
+      return NextResponse.json({ config: toPublicAgentConfig(config), snapshot: await getCompanySnapshot() })
     }
 
     if (action === 'register_byoa') {
@@ -556,7 +557,7 @@ export async function POST(req: NextRequest) {
         },
         targetCompanyId
       )
-      return NextResponse.json({ employee, config, snapshot: await getCompanySnapshot() })
+      return NextResponse.json({ employee, config: toPublicAgentConfig(config), snapshot: await getCompanySnapshot() })
     }
 
     if (action === 'run_heartbeat') {
