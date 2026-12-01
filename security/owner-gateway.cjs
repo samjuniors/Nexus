@@ -60,6 +60,19 @@ function createOwnerGateway({ env = process.env, port = 3000 } = {}) {
     }
   }
 
+  let previewUrl = null;
+  const previewOriginValue = (!ownerToken && env.NODE_ENV !== 'production' ? (env.APP_URL || '').trim() : '');
+  if (previewOriginValue) {
+    try {
+      const parsedPreview = new URL(previewOriginValue);
+      if (parsedPreview.protocol === 'https:' || parsedPreview.protocol === 'http:') {
+        previewUrl = parsedPreview;
+      }
+    } catch {
+      previewUrl = null;
+    }
+  }
+
   const localHosts = new Map([
     ['localhost:' + port, 'http://localhost:' + port],
     ['127.0.0.1:' + port, 'http://127.0.0.1:' + port],
@@ -73,7 +86,12 @@ function createOwnerGateway({ env = process.env, port = 3000 } = {}) {
   function requestOrigin(req) {
     const host = String(req.headers.host || '').toLowerCase();
     if (publicUrl && host === publicUrl.host.toLowerCase()) return publicUrl.origin;
-    return localHosts.get(host) || null;
+    if (previewUrl && host === previewUrl.host.toLowerCase()) return previewUrl.origin;
+    const localOrigin = localHosts.get(host) || null;
+    if (localOrigin && previewUrl && req.headers.origin && makeOrigin(req.headers.origin) === previewUrl.origin) {
+      return previewUrl.origin;
+    }
+    return localOrigin;
   }
 
   function isTrustedRequest(req, expected, { requireOrigin = false } = {}) {
@@ -82,7 +100,17 @@ function createOwnerGateway({ env = process.env, port = 3000 } = {}) {
     if (origin && makeOrigin(origin) !== expected) return false;
     if (requireOrigin && !origin) return false;
     const fetchSite = req.headers['sec-fetch-site'];
-    if (fetchSite && fetchSite !== 'same-origin' && fetchSite !== 'none') return false;
+    const isTrustedPreviewIframe = Boolean(
+      previewUrl && expected === previewUrl.origin && (!origin || makeOrigin(origin) === previewUrl.origin)
+    );
+    if (
+      fetchSite &&
+      fetchSite !== 'same-origin' &&
+      fetchSite !== 'none' &&
+      !(isTrustedPreviewIframe && fetchSite === 'cross-site')
+    ) {
+      return false;
+    }
     return true;
   }
 

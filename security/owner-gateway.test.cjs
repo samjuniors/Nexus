@@ -159,3 +159,37 @@ test('logout terminates already-authenticated control and Live sockets', async (
   assert.equal(terminated, 1);
   assert.equal(g.guardUpgrade(request({ path: '/api/control', cookie, origin: 'http://localhost:3000' }), '/api/control'), false);
 });
+
+test('development APP_URL preview allows matching embedded iframe Live WebSockets but rejects hostile origins and production bypass', () => {
+  const previewOrigin = 'https://ais-dev-preview.example.run.app';
+  const g = gateway({ APP_URL: previewOrigin });
+  assert.equal(
+    g.guardUpgrade(
+      request({ path: '/api/live', host: 'ais-dev-preview.example.run.app', origin: previewOrigin, fetchSite: 'cross-site' }),
+      '/api/live'
+    ),
+    true
+  );
+  assert.equal(
+    g.guardUpgrade(
+      request({ path: '/api/live', host: 'localhost:3000', origin: previewOrigin, fetchSite: 'cross-site' }),
+      '/api/live'
+    ),
+    true
+  );
+  assert.equal(
+    g.guardUpgrade(
+      request({ path: '/api/live', host: 'ais-dev-preview.example.run.app', origin: 'https://evil.example', fetchSite: 'cross-site' }),
+      '/api/live'
+    ),
+    false
+  );
+  const prod = gateway({ NODE_ENV: 'production', NEXUS_OWNER_TOKEN: OWNER_TOKEN, APP_URL: previewOrigin });
+  assert.equal(
+    prod.guardUpgrade(
+      request({ path: '/api/live', host: 'ais-dev-preview.example.run.app', origin: previewOrigin, fetchSite: 'cross-site' }),
+      '/api/live'
+    ),
+    false
+  );
+});
