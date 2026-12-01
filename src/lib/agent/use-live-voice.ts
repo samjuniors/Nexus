@@ -692,7 +692,7 @@ export function useLiveVoice(options?: {
 
       ws.onerror = () => {
         if (!closingIntentRef.current) {
-          const errText = 'Lost connection to NEXUS Live voice server.'
+          const errText = 'Lost connection to NEXUS Live voice server. Please check microphone permissions and retry.'
           setLastError(errText)
           setStatus('error')
           onErrorRef.current?.(errText)
@@ -700,8 +700,18 @@ export function useLiveVoice(options?: {
         }
       }
 
-      ws.onclose = () => {
+      ws.onclose = (ev) => {
         if (!closingIntentRef.current) {
+          const abnormal = ev.code !== 1000 && ev.code !== 1001 && statusRef.current !== 'error'
+          if (abnormal) {
+            const detail = ev.reason ? ` (${ev.reason})` : ev.code ? ` (code ${ev.code})` : ''
+            const errText = `NEXUS Live voice connection closed unexpectedly${detail}.`
+            setLastError(errText)
+            setStatus('error')
+            onErrorRef.current?.(errText)
+            teardown()
+            return
+          }
           teardown()
           setStatus((prev) => (prev === 'error' ? 'error' : 'idle'))
         }

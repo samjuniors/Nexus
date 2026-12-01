@@ -464,6 +464,7 @@
       "hiringProposals": [],
       "spendRequests": [],
       "briefings": [],
+      "locations": [],
       "tickets": [
         {
           "id": "tkt_seed_1",
@@ -518,7 +519,7 @@
       "monthlyBudgetUsd": 400,
       "autoHireEnabled": true,
       "founderApprovalRequired": true,
-      "ticketSeq": 14,
+      "ticketSeq": 17,
       "ticketPrefix": "VWC",
       "agentConfigs": {
         "aiEmployee_mwuj7dq6_1": {
@@ -611,6 +612,32 @@
           "byoaWebhookUrl": null,
           "byoaProvider": null,
           "byoaSecretHeader": null
+        },
+        "aiEmployee_mwyzrj54_1": {
+          "agentId": "aiEmployee_mwyzrj54_1",
+          "monthlyBudgetUsd": 40,
+          "spentUsd": 0,
+          "tokensUsed": 0,
+          "heartbeatIntervalMin": 30,
+          "heartbeatEnabled": true,
+          "autoThrottle": true,
+          "lastHeartbeatAt": null,
+          "byoaWebhookUrl": null,
+          "byoaProvider": null,
+          "byoaSecretHeader": null
+        },
+        "aiEmployee_mwyzrj55_2": {
+          "agentId": "aiEmployee_mwyzrj55_2",
+          "monthlyBudgetUsd": 20,
+          "spentUsd": 0,
+          "tokensUsed": 0,
+          "heartbeatIntervalMin": 15,
+          "heartbeatEnabled": true,
+          "autoThrottle": true,
+          "lastHeartbeatAt": null,
+          "byoaWebhookUrl": null,
+          "byoaProvider": null,
+          "byoaSecretHeader": null
         }
       },
       "employeeIds": [
@@ -620,7 +647,9 @@
         "aiEmployee_mwx0k16z_1",
         "aiEmployee_mwx0k174_2",
         "aiEmployee_mwx2wgkn_1",
-        "aiEmployee_mwx2wgkp_2"
+        "aiEmployee_mwx2wgkp_2",
+        "aiEmployee_mwyzrj54_1",
+        "aiEmployee_mwyzrj55_2"
       ],
       "products": [],
       "hiringProposals": [
@@ -739,6 +768,7 @@
         }
       ],
       "briefings": [],
+      "locations": [],
       "tickets": [
         {
           "id": "tkt_mwuj7dqq_6",
@@ -891,8 +921,8 @@
       ],
       "heartbeats": [],
       "createdAt": "2026-11-24T10:08:07.196Z",
-      "updatedAt": "2026-11-26T04:55:02.378Z"
+      "updatedAt": "2026-11-27T13:02:45.929Z"
     }
   ],
-  "updatedAt": "2026-11-26T04:55:02.383Z"
+  "updatedAt": "2026-11-27T13:02:46.033Z"
 }

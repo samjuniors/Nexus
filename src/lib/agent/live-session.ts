@@ -15,6 +15,7 @@ import {
   buildVoiceStageCardFromPresentVisualArgs,
   buildVoiceStageCardFromToolResult,
 } from '@/lib/agent/voice-stage-types'
+import { getActiveCompanyPromptContext } from '@/lib/agent/paperclip-company'
 import type { EventOut, RunEventData, ToolResultDisplay } from '@/lib/agent/types'
 
 const LIVE_MODEL = 'gemini-3.8-live'
@@ -499,6 +500,8 @@ async function buildLiveSystemInstruction(conversationId: string): Promise<{
     .map((m) => `${m.role === 'user' ? 'User' : 'Eva'}: ${m.content.slice(0, 300)}`)
     .join('\n')
 
+  const activeCompanyBlock = getActiveCompanyPromptContext()
+
   const instruction = `You are Eva, the Lead Companion & Executive Agent of NEXUS, speaking in real-time multimodal voice and vision with your human partner (Founder/Operator).
 Users may wake you hands-free with "Hey Eva" and talk to you directly inside the exact same NEXUS workspace used for text chat and missions.
 
@@ -560,7 +563,7 @@ AUTONOMOUS DECISION DOCTRINE (CRITICAL):
 - Only confirm back to the user AFTER the task is actually completed (or after exhausting real alternatives).
 - Briefly let the user know before or while executing a longer mission/subagent, and after receiving tool results, summarize the outcome clearly in spoken language (mention any playing track, created email, files/images/bots/skills/employees/subagents/automations by name).
 
-${coreMemory ? `${coreMemory}\n` : ''}ORG AI TEAM, BOTS & SUBAGENTS (reporting to Eva):
+${activeCompanyBlock ? `${activeCompanyBlock}\n\n` : ''}${coreMemory ? `${coreMemory}\n` : ''}ORG AI TEAM, BOTS & SUBAGENTS (reporting to Eva):
 ${orgSummary}
 
 ACTIVE AUTOMATIONS:
@@ -1246,8 +1249,22 @@ export async function handleLiveSocket(ws: WebSocket, req: IncomingMessage): Pro
     }
 
     const pendingClientMessages: string[] = []
+    const pingTimer = setInterval(() => {
+      if (closed || ws.readyState !== ws.OPEN) {
+        clearInterval(pingTimer)
+        return
+      }
+      try {
+        ws.ping()
+      } catch {
+        /* socket closing */
+      }
+    }, 20_000)
+    if (typeof pingTimer.unref === 'function') pingTimer.unref()
+
     ws.on('close', () => {
       closed = true
+      clearInterval(pingTimer)
       void flushTurn()
       try {
         session?.close()

@@ -8,6 +8,8 @@ import {
   CORE_BUSINESS_DEPARTMENTS,
   type CompanyDepartment,
   type CompanyHqSnapshotDTO,
+  type CompanyLocation,
+  type CompanyLocationKind,
   type CompanyProduct,
   type CompanyRecord,
   type CompanyRegistryState,
@@ -31,6 +33,8 @@ import {
 export type {
   CompanyDepartment,
   CompanyHqSnapshotDTO,
+  CompanyLocation,
+  CompanyLocationKind,
   CompanyProduct,
   CompanyRecord,
   CompanyRegistryState,
@@ -100,6 +104,7 @@ function createDefaultCompany(overrides?: Partial<CompanyRecord>): CompanyRecord
     hiringProposals: overrides?.hiringProposals ?? [],
     spendRequests: overrides?.spendRequests ?? [],
     briefings: overrides?.briefings ?? [],
+    locations: overrides?.locations ?? [],
     tickets: overrides?.tickets ?? [
       {
         id: 'tkt_seed_1',
@@ -194,6 +199,7 @@ function migrateToRegistry(rawParsed: unknown): CompanyRegistryState {
         hiringProposals: Array.isArray(c.hiringProposals) ? c.hiringProposals : [],
         spendRequests: Array.isArray(c.spendRequests) ? c.spendRequests : [],
         briefings: Array.isArray(c.briefings) ? c.briefings : [],
+        locations: Array.isArray(c.locations) ? c.locations : [],
         employeeIds: Array.isArray(c.employeeIds) ? c.employeeIds : [],
       })
     )
@@ -533,6 +539,65 @@ export function deleteProductFromCompany(companyId: string, productId: string): 
   return true
 }
 
+export function addCompanyLocation(
+  companyId: string,
+  input: {
+    label: string
+    kind?: CompanyLocationKind
+    address: string
+    lat: number
+    lng: number
+    placeId?: string | null
+    notes?: string
+  }
+): CompanyLocation {
+  const registry = loadCompanyRegistry()
+  const company = registry.companies.find((c) => c.id === companyId) ?? getCompanyRecord()
+  const label = input.label.trim().slice(0, 80)
+  const address = input.address.trim().slice(0, 240)
+  if (!label) throw new Error('Location label is required')
+  if (!Number.isFinite(input.lat) || input.lat < -90 || input.lat > 90) {
+    throw new Error('Latitude must be between -90 and 90')
+  }
+  if (!Number.isFinite(input.lng) || input.lng < -180 || input.lng > 180) {
+    throw new Error('Longitude must be between -180 and 180')
+  }
+
+  const now = new Date().toISOString()
+  const validKinds: CompanyLocationKind[] = ['hq', 'office', 'warehouse', 'client_hub', 'market']
+  const kind: CompanyLocationKind =
+    input.kind && validKinds.includes(input.kind) ? input.kind : 'office'
+
+  const location: CompanyLocation = {
+    id: `loc_${randomUUID().slice(0, 8)}`,
+    companyId: company.id,
+    label,
+    kind,
+    address: address || `${input.lat.toFixed(5)}, ${input.lng.toFixed(5)}`,
+    lat: Number(input.lat.toFixed(6)),
+    lng: Number(input.lng.toFixed(6)),
+    placeId: input.placeId?.trim().slice(0, 160) || null,
+    notes: (input.notes ?? '').trim().slice(0, 400),
+    createdAt: now,
+  }
+
+  company.locations.unshift(location)
+  company.updatedAt = now
+  saveCompanyRegistry(registry)
+  return location
+}
+
+export function deleteCompanyLocation(companyId: string, locationId: string): boolean {
+  const registry = loadCompanyRegistry()
+  const company = registry.companies.find((c) => c.id === companyId) ?? getCompanyRecord()
+  const before = company.locations.length
+  company.locations = company.locations.filter((l) => l.id !== locationId)
+  if (company.locations.length === before) return false
+  company.updatedAt = new Date().toISOString()
+  saveCompanyRegistry(registry)
+  return true
+}
+
 export function ensureAgentConfig(
   state: PaperclipCompanyState,
   agentId: string,
@@ -696,6 +761,7 @@ export async function getCompanySnapshot(options?: {
     hiringProposals: activeCompany.hiringProposals,
     spendRequests: activeCompany.spendRequests,
     briefings: activeCompany.briefings.slice(0, 10),
+    locations: activeCompany.locations,
     departments,
     metrics: {
       totalSpentUsd: Number(totalSpentUsd.toFixed(4)),
@@ -714,6 +780,7 @@ export async function getCompanySnapshot(options?: {
       activeAgents: employees.filter((e) => e.status === 'active').length,
       byoaAgents: Object.values(activeCompany.agentConfigs).filter((c) => Boolean(c.byoaWebhookUrl)).length,
       productCount: activeCompany.products.length,
+      locationCount: activeCompany.locations.length,
     },
     agentConfigs: activeCompany.agentConfigs,
     tickets: scopedTickets,
@@ -1412,6 +1479,15 @@ export function getActiveCompanyPromptContext(): string {
     } else if (company.products.length > 0) {
       lines.push(
         `- Attached Products (${company.products.length}): ${company.products.map((p) => `${p.name} (${p.stage})`).join(', ')}`
+      )
+    }
+
+    if (company.locations.length > 0) {
+      lines.push(
+        `- Saved Company Locations (${company.locations.length}): ${company.locations
+          .slice(0, 5)
+          .map((l) => `${l.label} [${l.kind}] — ${l.address}`)
+          .join(' | ')}`
       )
     }
 
