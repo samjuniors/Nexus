@@ -932,7 +932,7 @@ export function GoogleWorkspacePanel() {
             <div className="mt-3 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-[10.5px] uppercase tracking-wider text-muted-foreground">
+                  <span className="font-mono text-micro uppercase tracking-wider text-muted-foreground">
                     Task List
                   </span>
                   <select
@@ -1054,7 +1054,7 @@ export function GoogleWorkspacePanel() {
                             className="mt-0.5 shrink-0 text-muted-foreground transition-colors hover:text-primary"
                           >
                             {isDone ? (
-                              <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                              <CheckCircle2 className="h-4 w-4 text-success" />
                             ) : (
                               <Circle className="h-4 w-4" />
                             )}
@@ -1069,12 +1069,12 @@ export function GoogleWorkspacePanel() {
                               {task.title}
                             </div>
                             {task.notes && (
-                              <p className="mt-0.5 line-clamp-2 text-[11px] text-muted-foreground">
+                              <p className="mt-0.5 line-clamp-2 text-micro text-muted-foreground">
                                 {task.notes}
                               </p>
                             )}
                             {task.due && (
-                              <div className="mt-0.5 font-mono text-[10px] tabular-nums text-muted-foreground">
+                              <div className="mt-0.5 font-mono text-micro tabular-nums text-muted-foreground">
                                 Due {new Date(task.due).toLocaleDateString()}
                               </div>
                             )}
@@ -1193,7 +1193,7 @@ export function GoogleWorkspacePanel() {
                     <span className="font-medium text-foreground">{pendingMutation.title}</span>
                   </div>
                   {pendingMutation.due && (
-                    <div className="font-mono text-[11px] text-muted-foreground">
+                    <div className="font-mono text-micro text-muted-foreground">
                       Due: {pendingMutation.due}
                     </div>
                   )}
@@ -1210,7 +1210,7 @@ export function GoogleWorkspacePanel() {
                     <span className="font-mono text-muted-foreground">Task: </span>
                     <span className="font-medium text-foreground">{pendingMutation.title}</span>
                   </div>
-                  <div className="font-mono text-[11px] text-muted-foreground">
+                  <div className="font-mono text-micro text-muted-foreground">
                     New Status:{' '}
                     {pendingMutation.nextStatus === 'completed' ? 'Completed' : 'Needs Action'}
                   </div>
@@ -1222,7 +1222,7 @@ export function GoogleWorkspacePanel() {
                     <span className="font-mono text-muted-foreground">Delete Task: </span>
                     <span className="font-medium text-foreground">{pendingMutation.title}</span>
                   </div>
-                  <div className="text-[11px] text-destructive">
+                  <div className="text-micro text-destructive">
                     This permanently removes the task from your Google Tasks list.
                   </div>
                 </>
