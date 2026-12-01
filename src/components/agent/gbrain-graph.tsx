@@ -1470,7 +1470,7 @@ export function GBrainGraph({ open, onOpenChange }: { open: boolean; onOpenChang
                             )}
                           >
                             <span className="truncate">{item.name}</span>
-                            <span className="shrink-0 font-mono text-micro tabular-nums opacity-70">
+                            <span className="shrink-0 font-mono text-micro tabular-nums">
                               {item.degree}
                             </span>
                           </button>
