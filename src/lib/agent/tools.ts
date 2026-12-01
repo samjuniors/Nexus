@@ -23,6 +23,7 @@ import { recallMemories } from '@brain/index'
 import { buildAppGraph } from '@/lib/agent/graph-source'
 import { renderQueryResult } from '@brain/index'
 import {
+  ensureWorkspace,
   listWorkspaceFiles,
   safeWorkspacePath,
   saveWorkspaceFile,
@@ -1250,6 +1251,7 @@ export async function executeTool(
         }
 
         // execute with shell:false → no injection, hard timeout, capped output
+        await ensureWorkspace() // fresh checkouts have no agent-workspace; a missing cwd makes spawn fail with ENOENT
         const { spawn } = await import('child_process')
         const result = await new Promise<{ code: number; stdout: string; stderr: string; timedOut: boolean }>((resolve) => {
           const child = spawn(argv[0], argv.slice(1), {
