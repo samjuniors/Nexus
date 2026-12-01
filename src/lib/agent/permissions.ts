@@ -281,6 +281,19 @@ export async function hasPendingPermissionForRun(runId: string): Promise<boolean
   return hasPendingPermissionForScope({ runId })
 }
 
+/**
+ * Outcome of the deferred permission requests a mission run raised: still pending, approved but
+ * not yet used (an unconsumed single-use lease), denied, or none. Lets a heartbeat that finished
+ * its loop after the owner already answered requeue or block itself instead of reporting done.
+ */
+export async function getRunPermissionOutcome(runId: string): Promise<'pending' | 'approved' | 'denied' | null> {
+  if (await hasPendingPermissionForRun(runId)) return 'pending'
+  const rows = await db.permissionRequest.findMany({ where: { runId } })
+  if (rows.some((r) => r.status === 'approved')) return 'approved'
+  if (rows.some((r) => r.status === 'denied')) return 'denied'
+  return null
+}
+
 async function consumeApprovedLease(opts: {
   capability: CapabilityKey
   actionHash: string
