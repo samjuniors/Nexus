@@ -2,6 +2,8 @@ import type WebSocket from 'ws'
 import { reasoningChain, type ReasoningChain } from '@/lib/agent/reasoning-chain'
 import { brainTrace, type BrainTraceEvent } from '@/lib/agent/brain-trace'
 import { selfHealManager, type SelfHealSession } from '@/lib/agent/self-heal'
+import { getCompanyScope } from '@/lib/agent/company-scope'
+import { isBackgroundRunContext } from '@/lib/agent/permission-context'
 import type { TerminalEntry, TerminalSessionSnapshot } from '@/lib/agent/terminal-types'
 import type { VoiceStageCard } from '@/lib/agent/voice-stage-types'
 
@@ -304,6 +306,20 @@ class NexusControlBus {
   }
 
   broadcastUiCommand(cmd: ControlUiCommand) {
+    // Background heartbeats and scheduled automations must not hijack the owner's active view/split sheet.
+    const focusSeizingCommands = new Set([
+      'navigate_tab',
+      'open_split',
+      'close_split',
+      'set_layout_mode',
+      'toggle_sidebar',
+      'open_gbrain_graph',
+      'click_target',
+      'set_theme',
+    ])
+    if (focusSeizingCommands.has(cmd.command) && (isBackgroundRunContext() || Boolean(getCompanyScope()))) {
+      return
+    }
     this.broadcast({ type: 'ui:command', ...cmd })
   }
 
