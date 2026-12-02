@@ -1917,7 +1917,26 @@ Use real tools (web_search, read_url, browser_control, device_control, terminal_
   const finalized = await withRegistryLock(async () => {
     // Reload latest registry before finalizing so concurrent mutations aren't clobbered
     const finalRegistry = loadCompanyRegistry()
-    const state = finalRegistry.companies.find((c) => c.id === companySnapshotForPrompt.id) ?? getCompanyRecord()
+    const state = finalRegistry.companies.find((c) => c.id === companySnapshotForPrompt.id)
+    if (!state) {
+      const deletedRun: HeartbeatRun = {
+        id: `hb_${Date.now().toString(36)}`,
+        companyId: companySnapshotForPrompt.id,
+        productId: claimedTicket.productId ?? null,
+        agentId: emp.id,
+        agentName: emp.name,
+        department: emp.department,
+        ticketId: claimedTicket.id,
+        ticketKey: claimedTicket.key,
+        status,
+        summary: output.trim().slice(0, 280),
+        tokensUsed: 0,
+        costUsd: 0,
+        via,
+        ranAt: new Date().toISOString(),
+      }
+      return { run: deletedRun, ticket: claimedTicket, config: ensureAgentConfig(getCompanyRecord(), emp.id) }
+    }
     const cfg = ensureAgentConfig(state, emp.id)
     const ticket = state.tickets.find((t) => t.id === ticketId) ?? claimedTicket
 

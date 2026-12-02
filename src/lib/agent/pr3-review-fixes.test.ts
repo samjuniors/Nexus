@@ -61,6 +61,11 @@ test('shellCommandStaysInWorkspace accepts in-workspace commands and rejects eve
     'echo %USERPROFILE%',
     'Get-Content $env:USERPROFILE\\.ssh\\id_rsa',
     'cp a.txt --target-directory=/tmp',
+    'tar -C/etc -cf out.tar passwd',
+    'git -C../repo status',
+    'powershell -OutFile:C:\\Windows\\win.ini',
+    'curl file:///etc/passwd',
+    'curl file:///C:/Windows/win.ini',
     'ls `pwd`/..',
     'dir \\\\server\\share',
   ]) {
@@ -355,7 +360,59 @@ test('getRunPermissionOutcome distinguishes pending, approved-but-unused and den
   const req2 = await raise(deniedRun, 'npm install right-pad')
   assert.equal((await resolvePermissionDecision(req2.requestId!, 'deny', req2.actionHash)).ok, true)
   assert.equal(await getRunPermissionOutcome(deniedRun), 'denied')
+
+  const mixedRun = `run_outcome_mixed_${Date.now()}`
+  const m1 = await raise(mixedRun, 'npm install first-pkg')
+  const m2 = await raise(mixedRun, 'npm install second-pkg')
+  assert.equal((await resolvePermissionDecision(m1.requestId!, 'once', m1.actionHash)).ok, true)
+  assert.equal((await resolvePermissionDecision(m2.requestId!, 'deny', m2.actionHash)).ok, true)
+  assert.equal(await getRunPermissionOutcome(mixedRun), 'denied')
+
   assert.equal(await getRunPermissionOutcome('run_without_requests'), null)
+})
+
+test('paused connect plugins and remote MCP servers fail closed even on direct executeTool calls', async () => {
+  const { executeTool } = await import('./tools')
+  const slug = `paused-svc-${Date.now()}`
+  const toolSlug = `x_${slug}`
+  const plugin = await db.plugin.create({
+    data: {
+      slug,
+      name: 'Paused Service',
+      description: 'test',
+      category: 'integrations',
+      source: 'connect',
+      installed: true,
+      enabled: false,
+      toolSlug,
+      configJson: JSON.stringify({ type: 'http', endpoint: 'https://api.example.com/hook' }),
+    },
+  })
+  const mcpSlug = `pausedmcp${Date.now()}`
+  const mcp = await db.mcpServer.create({
+    data: {
+      slug: mcpSlug,
+      name: 'Paused MCP',
+      description: 'test',
+      status: 'disconnected',
+      mode: 'remote',
+      toolsJson: JSON.stringify([{ slug: `${mcpSlug}.ping`, name: 'ping', description: 'ping' }]),
+      configJson: JSON.stringify({ type: 'mcp', endpoint: 'https://mcp.example.com/rpc' }),
+      enabled: false,
+    },
+  })
+  try {
+    const pluginRes = await executeTool(toolSlug, { input: 'hi' }, '', null)
+    assert.equal(pluginRes.ok, false)
+    assert.match(pluginRes.summary, /paused/i)
+
+    const mcpRes = await executeTool(`${mcp.slug}.ping`, { input: 'hi' }, '', null)
+    assert.equal(mcpRes.ok, false)
+    assert.match(mcpRes.summary, /paused/i)
+  } finally {
+    await db.plugin.delete({ where: { id: plugin.id } }).catch(() => {})
+    await db.mcpServer.delete({ where: { id: mcp.id } }).catch(() => {})
+  }
 })
 
 test('company snapshots and agent-config responses never expose the BYOA signing secret or webhook URL credentials', async () => {
