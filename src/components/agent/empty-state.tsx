@@ -36,23 +36,23 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        'rounded-xl border border-white/[0.08] bg-white/[0.02] px-5 py-7 sm:px-7',
+        'rounded-xl border border-foreground/8 bg-foreground/2 px-5 py-7 sm:px-7',
         className
       )}
     >
       <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04]">
-          <Icon className="h-5 w-5 text-zinc-300" aria-hidden />
+        <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-foreground/10 bg-foreground/4">
+          <Icon className="h-5 w-5 text-foreground/85" aria-hidden />
         </div>
 
         {eyebrow && (
-          <span className="terminal-label mt-3 text-[9px] text-muted-foreground/70">
+          <span className="terminal-label mt-3 text-micro text-muted-foreground">
             {eyebrow}
           </span>
         )}
 
         <h2 className="mt-1.5 text-sm font-semibold tracking-tight text-foreground">{title}</h2>
-        <p className="mt-1.5 max-w-lg text-[12px] leading-relaxed text-muted-foreground">
+        <p className="mt-1.5 max-w-lg text-xs leading-relaxed text-muted-foreground">
           {description}
         </p>
 
@@ -71,15 +71,15 @@ export function EmptyState({
             {steps.map((step, index) => (
               <li
                 key={step.title}
-                className="rounded-lg border border-white/[0.06] bg-black/25 px-3.5 py-3"
+                className="rounded-lg border border-foreground/8 bg-nx-deep/50 px-3.5 py-3"
               >
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-[10px] text-primary/90">
+                  <span className="font-mono text-micro text-primary/90">
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <span className="text-[12px] font-medium text-zinc-200">{step.title}</span>
+                  <span className="text-xs font-medium text-foreground">{step.title}</span>
                 </div>
-                <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
+                <p className="mt-1 text-micro leading-relaxed text-muted-foreground">
                   {step.detail}
                 </p>
               </li>

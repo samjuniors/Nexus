@@ -100,14 +100,14 @@ function EvaLiveDockedBar() {
   if (!voice.isActive || activeTab === 'agent') return null
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-500/25 bg-emerald-500/10 px-4 py-2 text-xs">
+    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-success/25 bg-success/10 px-4 py-2 text-xs">
       <div className="flex min-w-0 items-center gap-2">
-        <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400 pulse-dot" />
-        <span className="font-mono text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
+        <span className="h-2 w-2 shrink-0 rounded-full bg-success pulse-dot" />
+        <span className="font-mono text-micro font-medium text-success ">
           Eva Live ({voice.agentState})
         </span>
         {(voice.liveInputTranscript || voice.liveOutputTranscript) && (
-          <span className="truncate text-[11.5px] text-muted-foreground">
+          <span className="truncate text-xs text-muted-foreground">
             {voice.liveOutputTranscript || voice.liveInputTranscript}
           </span>
         )}
@@ -116,7 +116,7 @@ function EvaLiveDockedBar() {
         <button
           type="button"
           onClick={() => setTab('agent')}
-          className="rounded-md border border-border bg-background/70 px-2 py-1 text-[11px] font-medium hover:bg-muted"
+          className="rounded-md border border-border bg-background/70 px-2 py-1 text-micro font-medium hover:bg-muted"
         >
           Open Chat
         </button>
@@ -124,16 +124,16 @@ function EvaLiveDockedBar() {
           type="button"
           onClick={voice.toggleMute}
           aria-label={voice.muted ? 'Unmute microphone' : 'Mute microphone'}
-          className="inline-flex items-center gap-1 rounded-md border border-border bg-background/70 px-2 py-1 text-[11px] hover:bg-muted"
+          className="inline-flex items-center gap-1 rounded-md border border-border bg-background/70 px-2 py-1 text-micro hover:bg-muted"
         >
-          {voice.muted ? <MicOff className="h-3 w-3 text-amber-400" /> : <Mic className="h-3 w-3" />}
+          {voice.muted ? <MicOff className="h-3 w-3 text-warning" /> : <Mic className="h-3 w-3" />}
           {voice.muted ? 'Unmute' : 'Mute'}
         </button>
         <button
           type="button"
           onClick={onToggleSleepMode}
           aria-label="Put Eva in Sleep Mode"
-          className="inline-flex items-center gap-1 rounded-md border border-border bg-background/70 px-2 py-1 text-[11px] hover:bg-muted"
+          className="inline-flex items-center gap-1 rounded-md border border-border bg-background/70 px-2 py-1 text-micro hover:bg-muted"
         >
           <Moon className="h-3 w-3" />
           Sleep
@@ -142,7 +142,7 @@ function EvaLiveDockedBar() {
           type="button"
           onClick={voice.stopVoice}
           aria-label="End Eva live voice"
-          className="inline-flex items-center gap-1 rounded-md bg-destructive px-2 py-1 text-[11px] text-destructive-foreground"
+          className="inline-flex items-center gap-1 rounded-md bg-destructive px-2 py-1 text-micro text-destructive-foreground"
         >
           <PhoneOff className="h-3 w-3" />
           End

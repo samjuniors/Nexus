@@ -345,7 +345,7 @@ export function CompanyHqView() {
               <h1 className="truncate text-base font-semibold tracking-tight text-foreground">
                 {snapshot.company.companyName}
               </h1>
-              <span className="hidden font-mono text-[11px] text-muted-foreground sm:inline">
+              <span className="hidden font-mono text-micro text-muted-foreground sm:inline">
                 · {snapshot.company.industry} · {snapshot.company.stage}
               </span>
             </div>
@@ -405,7 +405,7 @@ export function CompanyHqView() {
             <button
               type="button"
               onClick={() => void switchCompany(snapshot.activeCompanyId, null)}
-              className="shrink-0 text-[11px] font-medium text-primary hover:underline"
+              className="shrink-0 text-micro font-medium text-primary hover:underline"
             >
               Show All Products
             </button>
@@ -449,9 +449,9 @@ export function CompanyHqView() {
                 {count !== undefined && count > 0 && (
                   <span
                     className={cn(
-                      'font-mono text-[10px] tabular-nums',
+                      'font-mono text-micro tabular-nums',
                       id === 'overview'
-                        ? 'text-amber-600 dark:text-amber-400'
+                        ? 'text-warning'
                         : 'text-muted-foreground'
                     )}
                   >
@@ -473,54 +473,54 @@ export function CompanyHqView() {
               {/* 4-Metric KPI Strip */}
               <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                 <div className="rounded-lg border border-border bg-card p-3.5">
-                  <div className="flex items-center justify-between text-[11px] font-medium text-muted-foreground">
+                  <div className="flex items-center justify-between text-micro font-medium text-muted-foreground">
                     <span>Founder Approvals</span>
                     <ShieldAlert
                       className={cn(
                         'h-3.5 w-3.5',
                         snapshot.metrics.totalFounderApprovals > 0
-                          ? 'text-amber-500'
-                          : 'text-emerald-500'
+                          ? 'text-warning'
+                          : 'text-success'
                       )}
                     />
                   </div>
                   <div className="mt-1.5 font-mono text-xl font-semibold tabular-nums text-foreground">
                     {snapshot.metrics.totalFounderApprovals}
                   </div>
-                  <div className="mt-0.5 font-mono text-[10.5px] text-muted-foreground">
+                  <div className="mt-0.5 font-mono text-micro text-muted-foreground">
                     {snapshot.metrics.pendingHires} hires · {snapshot.metrics.pendingSpendRequests} spend ·{' '}
                     {snapshot.metrics.approvalPending} tasks
                   </div>
                 </div>
 
                 <div className="rounded-lg border border-border bg-card p-3.5">
-                  <div className="flex items-center justify-between text-[11px] font-medium text-muted-foreground">
+                  <div className="flex items-center justify-between text-micro font-medium text-muted-foreground">
                     <span>Attached Products</span>
                     <Layers className="h-3.5 w-3.5 text-primary" />
                   </div>
                   <div className="mt-1.5 font-mono text-xl font-semibold tabular-nums text-foreground">
                     {snapshot.metrics.productCount}
                   </div>
-                  <div className="mt-0.5 font-mono text-[10.5px] text-muted-foreground">
+                  <div className="mt-0.5 font-mono text-micro text-muted-foreground">
                     {snapshot.companies.length} compan{snapshot.companies.length === 1 ? 'y' : 'ies'} in Nexus
                   </div>
                 </div>
 
                 <div className="rounded-lg border border-border bg-card p-3.5">
-                  <div className="flex items-center justify-between text-[11px] font-medium text-muted-foreground">
+                  <div className="flex items-center justify-between text-micro font-medium text-muted-foreground">
                     <span>Active AI Workforce</span>
                     <Users className="h-3.5 w-3.5 text-primary" />
                   </div>
                   <div className="mt-1.5 font-mono text-xl font-semibold tabular-nums text-foreground">
                     {snapshot.metrics.activeAgents}
                   </div>
-                  <div className="mt-0.5 font-mono text-[10.5px] text-muted-foreground">
+                  <div className="mt-0.5 font-mono text-micro text-muted-foreground">
                     Eva CEO + {snapshot.metrics.openTickets} open task(s)
                   </div>
                 </div>
 
                 <div className="rounded-lg border border-border bg-card p-3.5">
-                  <div className="flex items-center justify-between text-[11px] font-medium text-muted-foreground">
+                  <div className="flex items-center justify-between text-micro font-medium text-muted-foreground">
                     <span>Monthly AI Spend</span>
                     <CircleDollarSign className="h-3.5 w-3.5 text-primary" />
                   </div>
@@ -538,7 +538,7 @@ export function CompanyHqView() {
                         snapshot.metrics.budgetUtilizationPct >= 100
                           ? 'bg-destructive'
                           : snapshot.metrics.budgetUtilizationPct >= 80
-                            ? 'bg-amber-500'
+                            ? 'bg-warning'
                             : 'bg-primary'
                       )}
                       style={{ width: `${Math.min(100, snapshot.metrics.budgetUtilizationPct)}%` }}
@@ -559,7 +559,7 @@ export function CompanyHqView() {
                       Direct Eva (CEO) — Launch a Company Initiative
                     </h2>
                   </div>
-                  <span className="font-mono text-[10.5px] text-muted-foreground">
+                  <span className="font-mono text-micro text-muted-foreground">
                     Autonomous execution · Hires &amp; spend pause for Founder sign-off
                   </span>
                 </div>
@@ -678,11 +678,11 @@ export function CompanyHqView() {
                   pendingSpend.length === 0 &&
                   approvalTickets.length === 0 ? (
                     <div className="flex flex-col items-center justify-center rounded-md border border-dashed border-border/80 py-8 text-center">
-                      <CheckCircle2 className="h-5 w-5 text-emerald-500" />
+                      <CheckCircle2 className="h-5 w-5 text-success" />
                       <p className="mt-2 text-xs font-medium text-foreground">
                         Founder inbox is clear
                       </p>
-                      <p className="mt-0.5 max-w-sm text-[11.5px] text-muted-foreground">
+                      <p className="mt-0.5 max-w-sm text-xs text-muted-foreground">
                         Attach a product or direct Eva CEO above to generate department hiring proposals and spend-gated plans.
                       </p>
                     </div>
@@ -703,14 +703,14 @@ export function CompanyHqView() {
                                   <UserPlus className="h-3.5 w-3.5 text-primary" />
                                   <span>Hire Proposal: {prop.name}</span>
                                 </div>
-                                <div className="mt-0.5 font-mono text-[10.5px] text-muted-foreground">
+                                <div className="mt-0.5 font-mono text-micro text-muted-foreground">
                                   {prop.title} · {prop.department} · Proposed by {prop.proposedBy}
                                 </div>
                               </div>
                               <div className="flex items-center gap-1.5">
                                 <Label
                                   htmlFor={`cap-${prop.id}`}
-                                  className="font-mono text-[10px] text-muted-foreground"
+                                  className="font-mono text-micro text-muted-foreground"
                                 >
                                   Cap $/mo
                                 </Label>
@@ -731,7 +731,7 @@ export function CompanyHqView() {
                               </div>
                             </div>
                             <p className="mt-2 text-xs text-muted-foreground">{prop.role}</p>
-                            <p className="mt-1 text-[11px] text-muted-foreground/90">
+                            <p className="mt-1 text-micro text-muted-foreground">
                               <span className="font-medium text-foreground">Why Eva proposed:</span>{' '}
                               {prop.rationale}
                             </p>
@@ -788,10 +788,10 @@ export function CompanyHqView() {
                           <div className="flex flex-wrap items-start justify-between gap-2">
                             <div className="min-w-0">
                               <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
-                                <CircleDollarSign className="h-3.5 w-3.5 text-amber-500" />
+                                <CircleDollarSign className="h-3.5 w-3.5 text-warning" />
                                 <span>Spend Request: {req.title}</span>
                               </div>
-                              <div className="mt-0.5 font-mono text-[10.5px] text-muted-foreground">
+                              <div className="mt-0.5 font-mono text-micro text-muted-foreground">
                                 {req.category.replace('_', ' ')} · Requested by {req.requestedBy}
                               </div>
                             </div>
@@ -851,13 +851,13 @@ export function CompanyHqView() {
                           <div className="flex items-start justify-between gap-2">
                             <div className="min-w-0">
                               <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
-                                <ShieldAlert className="h-3.5 w-3.5 text-amber-500" />
-                                <span className="font-mono text-[11px] text-muted-foreground">
+                                <ShieldAlert className="h-3.5 w-3.5 text-warning" />
+                                <span className="font-mono text-micro text-muted-foreground">
                                   {tkt.key}
                                 </span>
                                 <span className="truncate">{tkt.title}</span>
                               </div>
-                              <div className="mt-0.5 font-mono text-[10.5px] text-muted-foreground">
+                              <div className="mt-0.5 font-mono text-micro text-muted-foreground">
                                 {tkt.department ?? 'Executive'} · {tkt.assigneeName}
                                 {tkt.productName ? ` · ${tkt.productName}` : ''}
                               </div>
@@ -878,7 +878,7 @@ export function CompanyHqView() {
                             </Button>
                           </div>
                           {tkt.outputSummary && (
-                            <p className="mt-2 line-clamp-3 rounded bg-muted/40 p-2 text-[11.5px] text-muted-foreground">
+                            <p className="mt-2 line-clamp-3 rounded bg-muted/40 p-2 text-xs text-muted-foreground">
                               {tkt.outputSummary}
                             </p>
                           )}
@@ -936,11 +936,11 @@ export function CompanyHqView() {
                       </div>
 
                       {latestBriefing.blockers.length > 0 && (
-                        <div className="space-y-1 rounded-md border border-amber-500/25 bg-amber-500/5 p-2.5">
-                          <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+                        <div className="space-y-1 rounded-md border border-warning/25 bg-warning/5 p-2.5">
+                          <div className="font-mono text-micro font-semibold uppercase tracking-wider text-warning ">
                             Founder Attention Needed
                           </div>
-                          <ul className="list-disc space-y-1 pl-4 text-[11.5px] text-foreground/90">
+                          <ul className="list-disc space-y-1 pl-4 text-xs text-foreground/90">
                             {latestBriefing.blockers.map((b, i) => (
                               <li key={i}>{b}</li>
                             ))}
@@ -950,10 +950,10 @@ export function CompanyHqView() {
 
                       {latestBriefing.nextActions.length > 0 && (
                         <div className="space-y-1">
-                          <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                          <div className="font-mono text-micro font-semibold uppercase tracking-wider text-muted-foreground">
                             Recommended Next Moves
                           </div>
-                          <ul className="list-disc space-y-1 pl-4 text-[11.5px] text-muted-foreground">
+                          <ul className="list-disc space-y-1 pl-4 text-xs text-muted-foreground">
                             {latestBriefing.nextActions.map((a, i) => (
                               <li key={i}>{a}</li>
                             ))}
@@ -988,7 +988,7 @@ export function CompanyHqView() {
 
                   {/* Department Snapshot Strip */}
                   <div className="border-t border-border/70 pt-3">
-                    <div className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    <div className="mb-2 font-mono text-micro font-semibold uppercase tracking-wider text-muted-foreground">
                       Department Pulse
                     </div>
                     <div className="grid grid-cols-2 gap-1.5">
@@ -1000,10 +1000,10 @@ export function CompanyHqView() {
                             setDeptFilter(d.name)
                             setHqTab('departments')
                           }}
-                          className="flex items-center justify-between rounded-md border border-border/70 bg-background px-2.5 py-1.5 text-left text-[11px] transition-colors hover:bg-muted/60"
+                          className="flex items-center justify-between rounded-md border border-border/70 bg-background px-2.5 py-1.5 text-left text-micro transition-colors hover:bg-muted/60"
                         >
                           <span className="truncate font-medium text-foreground">{d.name}</span>
-                          <span className="shrink-0 font-mono text-[10px] tabular-nums text-muted-foreground">
+                          <span className="shrink-0 font-mono text-micro tabular-nums text-muted-foreground">
                             {d.headcount} AI · {d.openTickets}t
                           </span>
                         </button>
@@ -1036,7 +1036,7 @@ export function CompanyHqView() {
                     <p className="mt-2 text-xs font-medium text-foreground">
                       No products or projects attached yet
                     </p>
-                    <p className="mt-1 text-[11.5px] text-muted-foreground">
+                    <p className="mt-1 text-xs text-muted-foreground">
                       Attach a product via business brief, website URL, documents, or folder/repo so Eva CEO can staff and operate it.
                     </p>
                     <Button
@@ -1068,16 +1068,16 @@ export function CompanyHqView() {
                             <span className="truncate text-xs font-semibold text-foreground">
                               {prod.name}
                             </span>
-                            <span className="shrink-0 font-mono text-[10px] uppercase text-muted-foreground">
+                            <span className="shrink-0 font-mono text-micro uppercase text-muted-foreground">
                               {prod.stage}
                             </span>
                           </div>
                           {prod.tagline && (
-                            <p className="mt-1 line-clamp-2 text-[11.5px] text-muted-foreground">
+                            <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">
                               {prod.tagline}
                             </p>
                           )}
-                          <div className="mt-2 font-mono text-[10px] text-muted-foreground">
+                          <div className="mt-2 font-mono text-micro text-muted-foreground">
                             {prod.kind} · {prod.sources.length} source(s) · {prod.goals.length} goal(s)
                           </div>
                         </button>
@@ -1097,7 +1097,7 @@ export function CompanyHqView() {
                           <h3 className="text-base font-semibold text-foreground">
                             {selectedProduct.name}
                           </h3>
-                          <span className="font-mono text-[10.5px] uppercase text-muted-foreground">
+                          <span className="font-mono text-micro uppercase text-muted-foreground">
                             · {selectedProduct.kind} · {selectedProduct.stage}
                           </span>
                         </div>
@@ -1164,7 +1164,7 @@ export function CompanyHqView() {
 
                     {selectedProduct.brief && (
                       <div className="text-xs leading-relaxed text-foreground/90">
-                        <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                        <span className="font-mono text-micro font-semibold uppercase tracking-wider text-muted-foreground">
                           Business Brief
                         </span>
                         <p className="mt-1 whitespace-pre-wrap">{selectedProduct.brief}</p>
@@ -1173,7 +1173,7 @@ export function CompanyHqView() {
 
                     {selectedProduct.goals.length > 0 && (
                       <div>
-                        <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                        <span className="font-mono text-micro font-semibold uppercase tracking-wider text-muted-foreground">
                           Product Goals
                         </span>
                         <ul className="mt-1 list-disc space-y-0.5 pl-4 text-xs text-muted-foreground">
@@ -1186,7 +1186,7 @@ export function CompanyHqView() {
 
                     {/* Attached Context Sources */}
                     <div className="space-y-2">
-                      <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                      <div className="font-mono text-micro font-semibold uppercase tracking-wider text-muted-foreground">
                         Attached Context Sources ({selectedProduct.sources.length})
                       </div>
                       <div className="space-y-2">
@@ -1203,7 +1203,7 @@ export function CompanyHqView() {
                                   <span className="truncate text-xs font-medium text-foreground">
                                     {src.label}
                                   </span>
-                                  <span className="shrink-0 font-mono text-[10px] text-muted-foreground">
+                                  <span className="shrink-0 font-mono text-micro text-muted-foreground">
                                     · {src.type.replace('_', '/')}
                                   </span>
                                 </div>
@@ -1225,11 +1225,11 @@ export function CompanyHqView() {
                                   <X className="h-3.5 w-3.5" />
                                 </button>
                               </div>
-                              <p className="mt-1 line-clamp-3 text-[11.5px] text-muted-foreground">
+                              <p className="mt-1 line-clamp-3 text-xs text-muted-foreground">
                                 {src.summary}
                               </p>
                               {src.status === 'error' && src.errorMessage && (
-                                <p className="mt-1 font-mono text-[10px] text-amber-600 dark:text-amber-400">
+                                <p className="mt-1 font-mono text-micro text-warning ">
                                   Fetch note: {src.errorMessage}
                                 </p>
                               )}
@@ -1261,7 +1261,7 @@ export function CompanyHqView() {
                               type="button"
                               onClick={() => setNewSrcType(opt.id)}
                               className={cn(
-                                'rounded border px-2 py-0.5 text-[11px] font-medium transition-colors',
+                                'rounded border px-2 py-0.5 text-micro font-medium transition-colors',
                                 newSrcType === opt.id
                                   ? 'border-primary/40 bg-primary/10 text-foreground'
                                   : 'border-border bg-background text-muted-foreground hover:text-foreground'
@@ -1331,7 +1331,7 @@ export function CompanyHqView() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
                     <span className="inline-flex items-center gap-1.5 font-semibold text-foreground">
-                      <Crown className="h-3.5 w-3.5 text-amber-500" />
+                      <Crown className="h-3.5 w-3.5 text-warning" />
                       Founder (You · Boss)
                     </span>
                     <span className="text-muted-foreground">→</span>
@@ -1344,7 +1344,7 @@ export function CompanyHqView() {
                       6 Autonomous Business Departments
                     </span>
                   </div>
-                  <span className="font-mono text-[10.5px] text-muted-foreground">
+                  <span className="font-mono text-micro text-muted-foreground">
                     New role proposals route to Founder Approval Queue
                   </span>
                 </div>
@@ -1368,7 +1368,7 @@ export function CompanyHqView() {
                       >
                         <span>{dept}</span>
                         {stats && (
-                          <span className="font-mono text-[10px] tabular-nums text-muted-foreground">
+                          <span className="font-mono text-micro tabular-nums text-muted-foreground">
                             {stats.headcount}
                           </span>
                         )}
@@ -1403,21 +1403,21 @@ export function CompanyHqView() {
                               <div className="truncate text-xs font-semibold text-foreground">
                                 {emp.name}
                               </div>
-                              <div className="truncate font-mono text-[10.5px] text-muted-foreground">
+                              <div className="truncate font-mono text-micro text-muted-foreground">
                                 {emp.title} · {emp.department}
                               </div>
                             </div>
-                            <span className="shrink-0 font-mono text-[10px] tabular-nums text-muted-foreground">
+                            <span className="shrink-0 font-mono text-micro tabular-nums text-muted-foreground">
                               ${(cfg?.spentUsd ?? 0).toFixed(2)}/${cfg?.monthlyBudgetUsd ?? 25}
                             </span>
                           </div>
-                          <p className="mt-2 line-clamp-2 text-[11.5px] text-muted-foreground">
+                          <p className="mt-2 line-clamp-2 text-xs text-muted-foreground">
                             {emp.role}
                           </p>
                         </div>
 
                         <div className="mt-3 flex items-center justify-between border-t border-border/60 pt-2.5">
-                          <span className="font-mono text-[10px] text-muted-foreground">
+                          <span className="font-mono text-micro text-muted-foreground">
                             {emp.tasksCompleted} done · every {cfg?.heartbeatIntervalMin ?? 30}m
                           </span>
                           <Button
@@ -1430,7 +1430,7 @@ export function CompanyHqView() {
                                 `Triggered heartbeat for ${emp.name}`
                               )
                             }
-                            className="h-6 gap-1 px-2 text-[11px]"
+                            className="h-6 gap-1 px-2 text-micro"
                           >
                             <Play className="h-2.5 w-2.5" />
                             Run
@@ -1450,7 +1450,7 @@ export function CompanyHqView() {
                       Company Department Role Blueprints
                     </h3>
                   </div>
-                  <span className="font-mono text-[10.5px] text-muted-foreground">
+                  <span className="font-mono text-micro text-muted-foreground">
                     Click to propose a hire into Founder Approval Queue
                   </span>
                 </div>
@@ -1465,14 +1465,14 @@ export function CompanyHqView() {
                           <span className="text-xs font-semibold text-foreground">
                             {bp.department}
                           </span>
-                          <span className="font-mono text-[10.5px] tabular-nums text-muted-foreground">
+                          <span className="font-mono text-micro tabular-nums text-muted-foreground">
                             ${bp.budgetUsd}/mo
                           </span>
                         </div>
-                        <div className="mt-0.5 text-[11.5px] font-medium text-primary">
+                        <div className="mt-0.5 text-xs font-medium text-primary">
                           {bp.name} — {bp.title}
                         </div>
-                        <p className="mt-1.5 text-[11px] text-muted-foreground">{bp.role}</p>
+                        <p className="mt-1.5 text-micro text-muted-foreground">{bp.role}</p>
                       </div>
                       <Button
                         size="sm"
@@ -1571,7 +1571,7 @@ export function CompanyHqView() {
                     placeholder="Optional brief, deliverable expectation, or success criteria"
                     className="h-7 max-w-xl text-xs"
                   />
-                  <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11.5px] text-muted-foreground">
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-muted-foreground">
                     <input
                       type="checkbox"
                       checked={ticketRequiresApproval}
@@ -1598,13 +1598,13 @@ export function CompanyHqView() {
                     >
                       <div className="mb-2 flex items-center justify-between px-1">
                         <span className="text-xs font-semibold text-foreground">{col.label}</span>
-                        <span className="font-mono text-[10.5px] tabular-nums text-muted-foreground">
+                        <span className="font-mono text-micro tabular-nums text-muted-foreground">
                           {colTickets.length}
                         </span>
                       </div>
                       <div className="space-y-2">
                         {colTickets.length === 0 ? (
-                          <div className="rounded border border-dashed border-border/70 py-5 text-center text-[11px] text-muted-foreground">
+                          <div className="rounded border border-dashed border-border/70 py-5 text-center text-micro text-muted-foreground">
                             Empty
                           </div>
                         ) : (
@@ -1614,7 +1614,7 @@ export function CompanyHqView() {
                               className="rounded-md border border-border bg-background p-2.5"
                             >
                               <div className="flex items-start justify-between gap-1.5">
-                                <span className="font-mono text-[10px] text-muted-foreground">
+                                <span className="font-mono text-micro text-muted-foreground">
                                   {t.key} · {t.department ?? 'Executive'}
                                 </span>
                                 <button
@@ -1626,7 +1626,7 @@ export function CompanyHqView() {
                                       `Deleted ${t.key}`
                                     )
                                   }
-                                  className="text-muted-foreground/70 hover:text-destructive"
+                                  className="text-muted-foreground hover:text-destructive"
                                 >
                                   <Trash2 className="h-3 w-3" />
                                 </button>
@@ -1634,12 +1634,12 @@ export function CompanyHqView() {
                               <div className="mt-1 text-xs font-medium leading-snug text-foreground">
                                 {t.title}
                               </div>
-                              <div className="mt-1 font-mono text-[10px] text-muted-foreground">
+                              <div className="mt-1 font-mono text-micro text-muted-foreground">
                                 {t.assigneeName}
                                 {t.productName ? ` · ${t.productName}` : ''}
                               </div>
                               {t.outputSummary && (
-                                <p className="mt-2 line-clamp-3 rounded bg-muted/40 p-1.5 text-[11px] text-muted-foreground">
+                                <p className="mt-2 line-clamp-3 rounded bg-muted/40 p-1.5 text-micro text-muted-foreground">
                                   {t.outputSummary}
                                 </p>
                               )}
@@ -1653,7 +1653,7 @@ export function CompanyHqView() {
                                       `Approved ${t.key}`
                                     )
                                   }
-                                  className="mt-2 h-6 w-full text-[11px]"
+                                  className="mt-2 h-6 w-full text-micro"
                                 >
                                   Approve Deliverable
                                 </Button>

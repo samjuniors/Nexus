@@ -96,7 +96,7 @@ export function McpsView() {
               {mcps.filter((m) => m.status === 'connected' && m.enabled).length} connected
             </Badge>
           </div>
-          <p className="text-[13px] text-muted-foreground">
+          <p className="text-ui text-muted-foreground">
             Model Context Protocol servers expose tool sets to the agent. Built-in servers run for real; servers
             imported from registries (Smithery, npm, GitHub) or added as JSON are executed by the AI core following
             their published tool definitions.
@@ -115,29 +115,29 @@ export function McpsView() {
                 key={m.id}
                 className={cn(
                   'rounded-xl border p-4 transition-colors',
-                  connected ? 'border-amber-400/20 bg-card' : 'border-white/6 bg-black/20 opacity-70'
+                  connected ? 'border-warning/20 bg-card' : 'border-foreground/8 bg-nx-deep/50 opacity-70'
                 )}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-amber-400/25 bg-amber-400/10">
-                      <Server className="h-4.5 w-4.5 text-zinc-400" />
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-warning/25 bg-warning/10">
+                      <Server className="h-4.5 w-4.5 text-muted-foreground" />
                     </div>
                     <div className="min-w-0">
                       <h3 className="truncate text-sm font-medium">{m.name}</h3>
                       <div className="mt-0.5 flex flex-wrap items-center gap-1.5">
                         <span
                           className={cn(
-                            'inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[9px] font-mono',
+                            'inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-micro font-mono',
                             connected
-                              ? 'border-emerald-400/20 bg-emerald-400/[0.06] text-emerald-300/90'
-                              : 'border-white/15 bg-white/5 text-muted-foreground'
+                              ? 'border-success/20 bg-success/6 text-success'
+                              : 'border-foreground/15 bg-foreground/5 text-muted-foreground'
                           )}
                         >
-                          <span className={cn('h-1.5 w-1.5 rounded-full', connected ? 'bg-emerald-400/80' : 'bg-zinc-500')} />
+                          <span className={cn('h-1.5 w-1.5 rounded-full', connected ? 'bg-success/80' : 'bg-muted-foreground')} />
                           {m.status === 'connected' ? 'connected' : 'disconnected'}
                         </span>
-                        <Badge variant="outline" className="h-4 px-1.5 text-[9px] border-white/15 bg-white/5 text-muted-foreground">
+                        <Badge variant="outline" className="h-4 px-1.5 text-micro border-foreground/15 bg-foreground/5 text-muted-foreground">
                           {m.mode === 'builtin'
                             ? 'built-in · real'
                             : m.mode === 'registry'
@@ -156,7 +156,7 @@ export function McpsView() {
                     />
                     {m.mode !== 'builtin' && (
                       <button
-                        className="text-muted-foreground transition-colors hover:text-red-300 disabled:opacity-40"
+                        className="text-muted-foreground transition-colors hover:text-danger disabled:opacity-40"
                         disabled={busy === m.id}
                         onClick={() => setConfirm({ id: m.id, name: m.name })}
                         aria-label={`Delete ${m.name}`}
@@ -167,25 +167,25 @@ export function McpsView() {
                   </div>
                 </div>
 
-                <p className="mt-2.5 text-[12px] leading-relaxed text-muted-foreground">{m.description}</p>
+                <p className="mt-2.5 text-xs leading-relaxed text-muted-foreground">{m.description}</p>
 
                 <div className="mt-3 space-y-1.5">
                   {tools.map((t) => (
-                    <div key={t.slug} className="rounded-md border border-white/6 bg-black/25 px-2.5 py-1.5">
-                      <code className="font-mono text-[11px] text-zinc-300">{t.slug}()</code>
-                      <p className="text-[11px] text-muted-foreground line-clamp-1">{t.description}</p>
+                    <div key={t.slug} className="rounded-md border border-foreground/8 bg-nx-deep/50 px-2.5 py-1.5">
+                      <code className="font-mono text-micro text-foreground/85">{t.slug}()</code>
+                      <p className="text-micro text-muted-foreground line-clamp-1">{t.description}</p>
                     </div>
                   ))}
                 </div>
 
                 <div className="mt-3 flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1 text-[10.5px] text-muted-foreground">
-                    <Zap className="h-3 w-3 text-zinc-400" /> {m.usageCount} calls
+                  <span className="inline-flex items-center gap-1 text-micro text-muted-foreground">
+                    <Zap className="h-3 w-3 text-muted-foreground" /> {m.usageCount} calls
                   </span>
                   <Button
                     size="sm"
                     variant="ghost"
-                    className="h-7 gap-1.5 px-2 text-[11px] text-muted-foreground hover:text-foreground"
+                    className="h-7 gap-1.5 px-2 text-micro text-muted-foreground hover:text-foreground"
                     disabled={busy === m.id}
                     onClick={() =>
                       void patch(
@@ -205,11 +205,11 @@ export function McpsView() {
         </section>
 
         <section aria-label="Add custom MCP server" className="space-y-3">
-          <h2 className="terminal-label text-[10px] text-muted-foreground">{'// connect custom server (json)'}</h2>
-          <div className="rounded-xl border border-white/8 bg-black/20 p-4">
-            <p className="mb-3 text-[12px] text-muted-foreground">
+          <h2 className="terminal-label text-micro text-muted-foreground">{'// connect custom server (json)'}</h2>
+          <div className="rounded-xl border border-border bg-card p-4">
+            <p className="mb-3 text-xs text-muted-foreground">
               Register an MCP-style server. Its tools become available to the agent as{' '}
-              <code className="text-zinc-300">server.tool()</code> and are executed by the AI core following your
+              <code className="text-foreground/85">server.tool()</code> and are executed by the AI core following your
               descriptions.
             </p>
             <Textarea
@@ -217,7 +217,7 @@ export function McpsView() {
               onChange={(e) => setJsonText(e.target.value)}
               placeholder={MCP_TEMPLATE}
               rows={10}
-              className="resize-y border-white/10 bg-black/40 font-mono text-[11.5px] focus-visible:ring-primary/40"
+              className="resize-y border-foreground/10 bg-nx-deep/70 font-mono text-xs focus-visible:ring-primary/40"
               aria-label="Custom MCP JSON"
             />
             <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -228,7 +228,7 @@ export function McpsView() {
               <Button
                 size="sm"
                 variant="outline"
-                className="border-white/10 bg-transparent text-xs"
+                className="border-foreground/10 bg-transparent text-xs"
                 onClick={() => setJsonText(MCP_TEMPLATE)}
               >
                 Fill template
@@ -240,7 +240,7 @@ export function McpsView() {
 
       {/* delete confirm */}
       <AlertDialog open={confirm !== null} onOpenChange={(open) => !open && setConfirm(null)}>
-        <AlertDialogContent className="border-white/10 bg-card">
+        <AlertDialogContent className="border-foreground/10 bg-card">
           <AlertDialogHeader>
             <AlertDialogTitle>Remove {confirm?.name}?</AlertDialogTitle>
             <AlertDialogDescription>
@@ -249,8 +249,8 @@ export function McpsView() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel className="border-white/10 bg-transparent">Cancel</AlertDialogCancel>
-            <AlertDialogAction className="gap-1.5 bg-red-500/90 text-white hover:bg-red-500" onClick={() => void remove()}>
+            <AlertDialogCancel className="border-foreground/10 bg-transparent">Cancel</AlertDialogCancel>
+            <AlertDialogAction className="gap-1.5 bg-danger/90 text-status-foreground hover:bg-danger" onClick={() => void remove()}>
               <Trash2 className="h-3.5 w-3.5" />
               Remove
             </AlertDialogAction>

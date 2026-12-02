@@ -394,7 +394,7 @@ export function CommandPalette({
           transition={{ duration: 0.14 }}
           onClick={close}
           data-command-palette="1"
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black/45 px-4 pt-[14vh] backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-scrim px-4 pt-[14vh] backdrop-blur-[2px]"
           role="dialog"
           aria-modal="true"
           aria-label="Command palette"
@@ -432,7 +432,7 @@ export function CommandPalette({
                 autoFocus
                 className="flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
               />
-              <kbd className="rounded border border-border bg-muted/60 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+              <kbd className="rounded border border-border bg-muted/60 px-1.5 py-0.5 font-mono text-micro text-muted-foreground">
                 ESC
               </kbd>
             </div>
@@ -456,7 +456,7 @@ export function CommandPalette({
                       <Icon className="h-4 w-4 shrink-0 text-nx-accent" />
                       <span className="truncate text-xs font-medium text-foreground">{item.label}</span>
                     </span>
-                    <span className="shrink-0 text-[10.5px] text-muted-foreground">{item.hint}</span>
+                    <span className="shrink-0 text-micro text-muted-foreground">{item.hint}</span>
                   </button>
                 )
               })}
@@ -471,7 +471,7 @@ export function CommandPalette({
                     <Send className="h-3.5 w-3.5 shrink-0 text-nx-accent" />
                     <span className="truncate">Ask Eva: &ldquo;{query.trim()}&rdquo;</span>
                   </span>
-                  <span className="shrink-0 font-mono text-[10px] text-muted-foreground">Enter</span>
+                  <span className="shrink-0 font-mono text-micro text-muted-foreground">Enter</span>
                 </button>
               )}
             </div>

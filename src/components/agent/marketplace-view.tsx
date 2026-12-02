@@ -269,7 +269,7 @@ export function MarketplaceView() {
               live sources
             </Badge>
           </div>
-          <p className="text-[13px] text-muted-foreground">
+          <p className="text-ui text-muted-foreground">
             Install one-click bundles, official MCP registry servers, Smithery servers, npm packages, GitHub skills
             (anthropics/skills &amp; skills.sh), or custom JSON manifests.
           </p>
@@ -284,10 +284,10 @@ export function MarketplaceView() {
               aria-selected={tab === t.id}
               onClick={() => setTab(t.id)}
               className={cn(
-                'shrink-0 rounded-lg border px-3.5 py-2 text-[12px] font-medium transition-colors',
+                'shrink-0 rounded-lg border px-3.5 py-2 text-xs font-medium transition-colors',
                 tab === t.id
                   ? 'border-primary/30 bg-primary/15 text-primary'
-                  : 'border-white/8 bg-black/20 text-muted-foreground hover:text-foreground'
+                  : 'border-foreground/8 bg-nx-deep/50 text-muted-foreground hover:text-foreground'
               )}
             >
               {t.label}
@@ -304,12 +304,12 @@ export function MarketplaceView() {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Boxes className="h-3.5 w-3.5 text-primary" />
-                    <h2 className="terminal-label text-[10px] text-muted-foreground">One-Click Recommended Packs</h2>
+                    <h2 className="terminal-label text-micro text-muted-foreground">One-Click Recommended Packs</h2>
                   </div>
                   <Button
                     size="sm"
                     variant="ghost"
-                    className="h-7 gap-1.5 px-2 text-[11px] text-muted-foreground"
+                    className="h-7 gap-1.5 px-2 text-micro text-muted-foreground"
                     disabled={catalogBusy}
                     onClick={() => void loadCatalog()}
                   >
@@ -321,42 +321,42 @@ export function MarketplaceView() {
                   {catalog.packs.map((pack) => (
                     <div
                       key={pack.id}
-                      className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-black/20 p-4"
+                      className="flex flex-col justify-between rounded-xl border border-border bg-card p-4"
                     >
                       <div>
                         <div className="flex items-start justify-between gap-2">
                           <div>
                             <div className="flex items-center gap-1.5">
                               <h3 className="text-sm font-medium">{pack.name}</h3>
-                              <Badge variant="outline" className="h-4 border-white/15 bg-white/5 px-1.5 text-[9px] text-zinc-300">
+                              <Badge variant="outline" className="h-4 border-foreground/15 bg-foreground/5 px-1.5 text-micro text-foreground/85">
                                 {pack.installed ? 'Installed' : 'Pack'}
                               </Badge>
                             </div>
-                            <p className="mt-0.5 text-[11px] text-zinc-300">{pack.tagline}</p>
-                            <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">{pack.description}</p>
+                            <p className="mt-0.5 text-micro text-foreground/85">{pack.tagline}</p>
+                            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{pack.description}</p>
                           </div>
                         </div>
                         <div className="mt-2.5 flex flex-wrap gap-1.5">
                           {pack.pluginSlugs.map((slug) => (
-                            <code key={slug} className="rounded bg-white/[0.04] px-1.5 py-0.5 font-mono text-[9.5px] text-zinc-300">
+                            <code key={slug} className="rounded bg-foreground/4 px-1.5 py-0.5 font-mono text-micro text-foreground/85">
                               plugin:{slug}
                             </code>
                           ))}
                           {pack.skillSlugs.map((slug) => (
-                            <code key={slug} className="rounded bg-primary/10 px-1.5 py-0.5 font-mono text-[9.5px] text-primary">
+                            <code key={slug} className="rounded bg-primary/10 px-1.5 py-0.5 font-mono text-micro text-primary">
                               skill:{slug}
                             </code>
                           ))}
                         </div>
                       </div>
-                      <div className="mt-3 flex items-center justify-between border-t border-white/[0.06] pt-3">
-                        <span className="font-mono text-[10px] text-muted-foreground tabular-nums">
+                      <div className="mt-3 flex items-center justify-between border-t border-foreground/8 pt-3">
+                        <span className="font-mono text-micro text-muted-foreground tabular-nums">
                           {pack.pluginSlugs.length} plugins · {pack.skillSlugs.length} skills
                         </span>
                         <Button
                           size="sm"
                           variant="outline"
-                          className="h-7 gap-1.5 border-primary/30 bg-primary/10 px-2.5 text-[11px] text-primary hover:bg-primary/20 hover:text-primary"
+                          className="h-7 gap-1.5 border-primary/30 bg-primary/10 px-2.5 text-micro text-primary hover:bg-primary/20 hover:text-primary"
                           disabled={installing === `pack-${pack.id}`}
                           onClick={() =>
                             void runInstall(
@@ -383,7 +383,7 @@ export function MarketplaceView() {
             {/* Curated Sources */}
             {catalog?.sources && catalog.sources.length > 0 && (
               <section aria-label="Curated sources" className="space-y-3">
-                <h2 className="terminal-label text-[10px] text-muted-foreground">Curated Plugin &amp; Skill Sources</h2>
+                <h2 className="terminal-label text-micro text-muted-foreground">Curated Plugin &amp; Skill Sources</h2>
                 <div className="grid gap-2.5 sm:grid-cols-3">
                   {catalog.sources.map((src) => {
                     const isGithub = src.url.includes('github.com/')
@@ -401,16 +401,16 @@ export function MarketplaceView() {
                             void resolveGithubWithUrl(src.url)
                           }
                         }}
-                        className="flex flex-col items-start rounded-xl border border-white/[0.08] bg-black/20 p-3.5 text-left transition-colors hover:border-white/20 hover:bg-white/[0.03]"
+                        className="flex flex-col items-start rounded-xl border border-border bg-card p-3.5 text-left transition-colors hover:border-foreground/20 hover:bg-foreground/3"
                       >
                         <div className="flex w-full items-center justify-between gap-2">
-                          <span className="text-[12.5px] font-medium text-zinc-100">{src.name}</span>
-                          <Badge variant="outline" className="h-4 border-white/10 bg-white/[0.04] px-1.5 text-[9px] text-muted-foreground">
+                          <span className="text-ui font-medium text-foreground">{src.name}</span>
+                          <Badge variant="outline" className="h-4 border-foreground/10 bg-foreground/4 px-1.5 text-micro text-muted-foreground">
                             {isGithub ? 'github' : 'registry'}
                           </Badge>
                         </div>
-                        <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-muted-foreground">{src.description}</p>
-                        <span className="mt-2 font-mono text-[10px] text-primary">
+                        <p className="mt-1 line-clamp-2 text-micro leading-snug text-muted-foreground">{src.description}</p>
+                        <span className="mt-2 font-mono text-micro text-primary">
                           {isGithub ? 'Scan repo in 1 click →' : 'Browse live registry →'}
                         </span>
                       </button>
@@ -422,11 +422,11 @@ export function MarketplaceView() {
 
             <section aria-label="Featured plugins" className="space-y-3">
               <div className="flex items-center justify-between">
-                <h2 className="terminal-label text-[10px] text-muted-foreground">Available Plugins</h2>
+                <h2 className="terminal-label text-micro text-muted-foreground">Available Plugins</h2>
                 <Button
                   size="sm"
                   variant="ghost"
-                  className="h-7 gap-1.5 px-2 text-[11px] text-muted-foreground"
+                  className="h-7 gap-1.5 px-2 text-micro text-muted-foreground"
                   disabled={catalogBusy}
                   onClick={() => void loadCatalog()}
                 >
@@ -438,21 +438,21 @@ export function MarketplaceView() {
                 {catalog?.plugins.map((p) => {
                   const Icon = pluginIcon(p.icon)
                   return (
-                    <div key={p.id} className="rounded-xl border border-white/8 bg-black/20 p-4">
+                    <div key={p.id} className="rounded-xl border border-border bg-card p-4">
                       <div className="flex items-start gap-3">
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5">
-                          <Icon className="h-4.5 w-4.5 text-zinc-300" />
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-foreground/10 bg-foreground/5">
+                          <Icon className="h-4.5 w-4.5 text-foreground/85" />
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-1.5">
                             <h3 className="text-sm font-medium">{p.name}</h3>
-                            <Badge variant="outline" className="h-4 px-1.5 text-[9px] border-white/15 bg-white/5 text-muted-foreground">
+                            <Badge variant="outline" className="h-4 px-1.5 text-micro border-foreground/15 bg-foreground/5 text-muted-foreground">
                               {p.category}
                             </Badge>
                           </div>
-                          <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">{p.description}</p>
+                          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{p.description}</p>
                           {p.toolSlug && (
-                            <code className="mt-2 inline-block rounded bg-black/30 px-1.5 py-0.5 font-mono text-[10px] text-zinc-300">
+                            <code className="mt-2 inline-block rounded bg-nx-deep/70 px-1.5 py-0.5 font-mono text-micro text-foreground/85">
                               +{p.toolSlug}()
                             </code>
                           )}
@@ -487,7 +487,7 @@ export function MarketplaceView() {
                   )
                 })}
                 {catalog && catalog.plugins.length === 0 && (
-                  <p className="col-span-2 rounded-xl border border-dashed border-white/10 p-6 text-center text-xs text-muted-foreground">
+                  <p className="col-span-2 rounded-xl border border-dashed border-foreground/10 p-6 text-center text-xs text-muted-foreground">
                     Every catalog plugin is installed. Find more in the GitHub, MCP Registry and npm tabs.
                   </p>
                 )}
@@ -495,24 +495,24 @@ export function MarketplaceView() {
             </section>
 
             <section aria-label="Restorable default skills" className="space-y-3">
-              <h2 className="terminal-label text-[10px] text-muted-foreground">Default Skills (not installed)</h2>
+              <h2 className="terminal-label text-micro text-muted-foreground">Default Skills (not installed)</h2>
               <div className="grid gap-3 sm:grid-cols-2">
                 {catalog?.skills.map((s) => {
                   const Icon = pluginIcon(s.icon)
                   return (
-                    <div key={s.slug} className="rounded-xl border border-white/8 bg-black/20 p-4">
+                    <div key={s.slug} className="rounded-xl border border-border bg-card p-4">
                       <div className="flex items-start gap-3">
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.1] bg-white/[0.04]">
-                          <Icon className="h-4.5 w-4.5 text-zinc-300" />
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-foreground/10 bg-foreground/4">
+                          <Icon className="h-4.5 w-4.5 text-foreground/85" />
                         </div>
                         <div className="min-w-0 flex-1">
                           <h3 className="text-sm font-medium">{s.name}</h3>
-                          <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">{s.description}</p>
+                          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{s.description}</p>
                         </div>
                         <Button
                           size="sm"
                           variant="outline"
-                          className="gap-1.5 border-white/[0.1] bg-white/[0.04] text-xs text-zinc-300 hover:bg-white/[0.1] hover:text-zinc-100"
+                          className="gap-1.5 border-foreground/10 bg-foreground/4 text-xs text-foreground/85 hover:bg-foreground/10 hover:text-foreground"
                           disabled={installing === s.slug}
                           onClick={() =>
                             void runInstall(
@@ -530,7 +530,7 @@ export function MarketplaceView() {
                   )
                 })}
                 {catalog && catalog.skills.length === 0 && (
-                  <p className="col-span-2 rounded-xl border border-dashed border-white/10 p-6 text-center text-xs text-muted-foreground">
+                  <p className="col-span-2 rounded-xl border border-dashed border-foreground/10 p-6 text-center text-xs text-muted-foreground">
                     All default skills are installed.
                   </p>
                 )}
@@ -555,7 +555,7 @@ export function MarketplaceView() {
                   value={officialQuery}
                   onChange={(e) => setOfficialQuery(e.target.value)}
                   placeholder="Search Official Model Context Protocol Registry…"
-                  className="border-white/10 bg-black/40 pl-9 text-[13px] focus-visible:ring-primary/40"
+                  className="border-foreground/10 bg-nx-deep/70 pl-9 text-ui focus-visible:ring-primary/40"
                   aria-label="Search Official MCP Registry"
                 />
               </div>
@@ -564,7 +564,7 @@ export function MarketplaceView() {
                 Search
               </Button>
             </form>
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-micro text-muted-foreground">
               Live from{' '}
               <a
                 href="https://registry.modelcontextprotocol.io"
@@ -577,33 +577,33 @@ export function MarketplaceView() {
               — the official Model Context Protocol server registry. Connect any server in one click.
             </p>
             {officialError && (
-              <p className="rounded-lg border border-red-400/30 bg-red-400/10 px-4 py-3 text-[12px] text-red-300" role="alert">
+              <p className="rounded-lg border border-danger/30 bg-danger/10 px-4 py-3 text-xs text-danger" role="alert">
                 {officialError}
               </p>
             )}
             <div className="grid gap-3 sm:grid-cols-2">
               {officialServers?.map((s) => (
-                <div key={s.name} className="flex flex-col rounded-xl border border-white/8 bg-black/20 p-4">
+                <div key={s.name} className="flex flex-col rounded-xl border border-border bg-card p-4">
                   <div className="flex items-start gap-3">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.1] bg-white/[0.04]">
-                      <Server className="h-4.5 w-4.5 text-zinc-300" />
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-foreground/10 bg-foreground/4">
+                      <Server className="h-4.5 w-4.5 text-foreground/85" />
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <h3 className="truncate font-mono text-[13px] font-medium">{s.name}</h3>
+                        <h3 className="truncate font-mono text-ui font-medium">{s.name}</h3>
                         {s.version && (
-                          <Badge variant="outline" className="h-4 border-white/15 bg-white/5 px-1.5 font-mono text-[9px] text-zinc-300">
+                          <Badge variant="outline" className="h-4 border-foreground/15 bg-foreground/5 px-1.5 font-mono text-micro text-foreground/85">
                             v{s.version}
                           </Badge>
                         )}
                       </div>
-                      <p className="mt-1 line-clamp-2 text-[12px] leading-relaxed text-muted-foreground">
+                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
                         {s.description || 'Official MCP server'}
                       </p>
                       {s.packages.length > 0 && (
-                        <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[10px] text-muted-foreground/80">
+                        <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-micro text-muted-foreground">
                           {s.packages.slice(0, 2).map((pkg) => (
-                            <code key={pkg} className="rounded bg-white/[0.04] px-1.5 py-0.5 font-mono text-[9.5px]">
+                            <code key={pkg} className="rounded bg-foreground/4 px-1.5 py-0.5 font-mono text-micro">
                               {pkg}
                             </code>
                           ))}
@@ -611,13 +611,13 @@ export function MarketplaceView() {
                       )}
                     </div>
                   </div>
-                  <div className="mt-3 flex items-center justify-between gap-2 border-t border-white/6 pt-3">
+                  <div className="mt-3 flex items-center justify-between gap-2 border-t border-foreground/8 pt-3">
                     {s.repositoryUrl ? (
                       <a
                         href={s.repositoryUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-[11px] text-muted-foreground transition-colors hover:text-primary"
+                        className="inline-flex items-center gap-1 text-micro text-muted-foreground transition-colors hover:text-primary"
                       >
                         <ExternalLink className="h-3 w-3" /> repository
                       </a>
@@ -627,7 +627,7 @@ export function MarketplaceView() {
                     <Button
                       size="sm"
                       variant="outline"
-                      className="h-7 gap-1.5 border-primary/30 bg-primary/10 px-2.5 text-[11px] text-primary hover:bg-primary/20 hover:text-primary"
+                      className="h-7 gap-1.5 border-primary/30 bg-primary/10 px-2.5 text-micro text-primary hover:bg-primary/20 hover:text-primary"
                       disabled={installing === `official-${s.name}`}
                       onClick={() =>
                         void runInstall(
@@ -648,7 +648,7 @@ export function MarketplaceView() {
                 </div>
               ))}
               {officialServers?.length === 0 && !officialBusy && (
-                <p className="col-span-2 rounded-xl border border-dashed border-white/10 p-6 text-center text-xs text-muted-foreground">
+                <p className="col-span-2 rounded-xl border border-dashed border-foreground/10 p-6 text-center text-xs text-muted-foreground">
                   No official MCP servers matched “{officialQuery}”.
                 </p>
               )}
@@ -659,12 +659,12 @@ export function MarketplaceView() {
         {/* ------------------------------ GITHUB ------------------------------ */}
         {tab === 'github' && (
           <div className="space-y-4">
-            <div className="rounded-xl border border-white/8 bg-black/20 p-4">
-              <p className="mb-3 text-[12px] leading-relaxed text-muted-foreground">
+            <div className="rounded-xl border border-border bg-card p-4">
+              <p className="mb-3 text-xs leading-relaxed text-muted-foreground">
                 Paste a GitHub repository (or a raw file URL). Nexus scans it for{' '}
-                <code className="text-zinc-300">plugin.json</code>, <code className="text-zinc-300">skill.json</code>,{' '}
-                <code className="text-zinc-300">mcp.json</code>, <code className="text-zinc-300">nexus-*.json</code>{' '}
-                and <code className="text-zinc-300">SKILL.md</code> — the agent-skills format used by skills.sh and
+                <code className="text-foreground/85">plugin.json</code>, <code className="text-foreground/85">skill.json</code>,{' '}
+                <code className="text-foreground/85">mcp.json</code>, <code className="text-foreground/85">nexus-*.json</code>{' '}
+                and <code className="text-foreground/85">SKILL.md</code> — the agent-skills format used by skills.sh and
                 Anthropic&apos;s official skills repo — then previews what it found before installing.
               </p>
               <form
@@ -680,7 +680,7 @@ export function MarketplaceView() {
                     value={ghUrl}
                     onChange={(e) => setGhUrl(e.target.value)}
                     placeholder="https://github.com/owner/repo"
-                    className="border-white/10 bg-black/40 pl-9 text-[13px] focus-visible:ring-primary/40"
+                    className="border-foreground/10 bg-nx-deep/70 pl-9 text-ui focus-visible:ring-primary/40"
                     aria-label="GitHub repository URL"
                   />
                 </div>
@@ -690,12 +690,12 @@ export function MarketplaceView() {
                 </Button>
               </form>
               <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                <span className="text-[10.5px] text-muted-foreground">Try:</span>
+                <span className="text-micro text-muted-foreground">Try:</span>
                 {GITHUB_EXAMPLES.map((ex) => (
                   <button
                     key={ex.url}
                     onClick={() => setGhUrl(ex.url)}
-                    className="rounded border border-white/10 bg-white/4 px-2 py-1 text-[10.5px] text-muted-foreground transition-colors hover:text-zinc-300"
+                    className="rounded border border-foreground/10 bg-foreground/4 px-2 py-1 text-micro text-muted-foreground transition-colors hover:text-foreground/85"
                   >
                     {ex.label}
                   </button>
@@ -704,21 +704,21 @@ export function MarketplaceView() {
             </div>
 
             {ghError && (
-              <p className="rounded-lg border border-red-400/30 bg-red-400/10 px-4 py-3 text-[12px] text-red-300" role="alert">
+              <p className="rounded-lg border border-danger/30 bg-danger/10 px-4 py-3 text-xs text-danger" role="alert">
                 {ghError}
               </p>
             )}
 
             {ghResult && (
               <div className="space-y-3">
-                <div className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-card px-4 py-3">
-                  <Github className="h-4 w-4 shrink-0 text-zinc-300" />
+                <div className="flex items-center gap-2.5 rounded-xl border border-foreground/10 bg-card px-4 py-3">
+                  <Github className="h-4 w-4 shrink-0 text-foreground/85" />
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-[13px] font-medium">
+                    <div className="truncate text-ui font-medium">
                       {ghResult.repo.owner}/{ghResult.repo.name}
-                      <span className="ml-2 font-mono text-[10px] text-muted-foreground">@{ghResult.repo.branch}</span>
+                      <span className="ml-2 font-mono text-micro text-muted-foreground">@{ghResult.repo.branch}</span>
                     </div>
-                    <p className="truncate text-[11.5px] text-muted-foreground">{ghResult.repo.description}</p>
+                    <p className="truncate text-xs text-muted-foreground">{ghResult.repo.description}</p>
                   </div>
                   <a
                     href={ghResult.repo.url}
@@ -749,8 +749,8 @@ export function MarketplaceView() {
                 ))}
 
                 {ghResult.fallback && (
-                  <div className="rounded-xl border border-dashed border-white/15 bg-white/[0.02] p-4">
-                    <p className="text-[11.5px] text-zinc-300">{ghResult.fallback.reason}</p>
+                  <div className="rounded-xl border border-dashed border-foreground/15 bg-foreground/2 p-4">
+                    <p className="text-xs text-foreground/85">{ghResult.fallback.reason}</p>
                     <ManifestCard
                       type={ghResult.fallback.type}
                       payload={ghResult.fallback.payload}
@@ -787,7 +787,7 @@ export function MarketplaceView() {
                   value={smQuery}
                   onChange={(e) => setSmQuery(e.target.value)}
                   placeholder="Search the Smithery MCP registry…"
-                  className="border-white/10 bg-black/40 pl-9 text-[13px] focus-visible:ring-primary/40"
+                  className="border-foreground/10 bg-nx-deep/70 pl-9 text-ui focus-visible:ring-primary/40"
                   aria-label="Search Smithery registry"
                 />
               </div>
@@ -796,7 +796,7 @@ export function MarketplaceView() {
                 Search
               </Button>
             </form>
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-micro text-muted-foreground">
               Live from{' '}
               <a href="https://smithery.ai" target="_blank" rel="noreferrer" className="text-primary hover:underline">
                 smithery.ai
@@ -805,15 +805,15 @@ export function MarketplaceView() {
               calls are executed by the AI core following those definitions.
             </p>
             {smError && (
-              <p className="rounded-lg border border-red-400/30 bg-red-400/10 px-4 py-3 text-[12px] text-red-300" role="alert">
+              <p className="rounded-lg border border-danger/30 bg-danger/10 px-4 py-3 text-xs text-danger" role="alert">
                 {smError}
               </p>
             )}
             <div className="grid gap-3 sm:grid-cols-2">
               {smServers?.map((s) => (
-                <div key={s.qualifiedName} className="flex flex-col rounded-xl border border-white/8 bg-black/20 p-4">
+                <div key={s.qualifiedName} className="flex flex-col rounded-xl border border-border bg-card p-4">
                   <div className="flex items-start gap-3">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/[0.1] bg-white/[0.04]">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-foreground/10 bg-foreground/4">
                       {s.iconUrl ? (
                         <img
                           src={s.iconUrl}
@@ -824,7 +824,7 @@ export function MarketplaceView() {
                           }}
                         />
                       ) : (
-                        <Server className="h-4.5 w-4.5 text-zinc-400" />
+                        <Server className="h-4.5 w-4.5 text-muted-foreground" />
                       )}
                     </div>
                     <div className="min-w-0 flex-1">
@@ -832,22 +832,22 @@ export function MarketplaceView() {
                         <h3 className="text-sm font-medium">{s.displayName}</h3>
                         {s.verified && <BadgeCheck className="h-3.5 w-3.5 text-primary" aria-label="Verified" />}
                       </div>
-                      <p className="mt-1 line-clamp-2 text-[12px] leading-relaxed text-muted-foreground">
+                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
                         {s.description || 'No description'}
                       </p>
-                      <div className="mt-1.5 flex items-center gap-2 text-[10px] text-muted-foreground/80">
+                      <div className="mt-1.5 flex items-center gap-2 text-micro text-muted-foreground">
                         <span className="font-mono">{s.qualifiedName}</span>
                         <span>· {formatCount(s.useCount)} uses</span>
                       </div>
                     </div>
                   </div>
-                  <div className="mt-3 flex items-center justify-between gap-2 border-t border-white/6 pt-3">
+                  <div className="mt-3 flex items-center justify-between gap-2 border-t border-foreground/8 pt-3">
                     {s.homepage ? (
                       <a
                         href={s.homepage}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-[11px] text-muted-foreground transition-colors hover:text-primary"
+                        className="inline-flex items-center gap-1 text-micro text-muted-foreground transition-colors hover:text-primary"
                       >
                         <ExternalLink className="h-3 w-3" /> homepage
                       </a>
@@ -857,7 +857,7 @@ export function MarketplaceView() {
                     <Button
                       size="sm"
                       variant="outline"
-                      className="h-7 gap-1.5 border-white/[0.1] bg-white/[0.04] px-2.5 text-[11px] text-zinc-300 hover:bg-white/[0.1] hover:text-zinc-100"
+                      className="h-7 gap-1.5 border-foreground/10 bg-foreground/4 px-2.5 text-micro text-foreground/85 hover:bg-foreground/10 hover:text-foreground"
                       disabled={installing === s.qualifiedName}
                       onClick={() =>
                         void runInstall(
@@ -878,7 +878,7 @@ export function MarketplaceView() {
                 </div>
               ))}
               {smServers?.length === 0 && !smBusy && (
-                <p className="col-span-2 rounded-xl border border-dashed border-white/10 p-6 text-center text-xs text-muted-foreground">
+                <p className="col-span-2 rounded-xl border border-dashed border-foreground/10 p-6 text-center text-xs text-muted-foreground">
                   No servers matched “{smQuery}”.
                 </p>
               )}
@@ -902,7 +902,7 @@ export function MarketplaceView() {
                   value={npmQuery}
                   onChange={(e) => setNpmQuery(e.target.value)}
                   placeholder="Search npm packages…"
-                  className="border-white/10 bg-black/40 pl-9 text-[13px] focus-visible:ring-primary/40"
+                  className="border-foreground/10 bg-nx-deep/70 pl-9 text-ui focus-visible:ring-primary/40"
                   aria-label="Search npm registry"
                 />
               </div>
@@ -911,60 +911,60 @@ export function MarketplaceView() {
                 Search
               </Button>
             </form>
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-micro text-muted-foreground">
               Live from the npm registry. MCP server packages are imported as MCP servers; other packages become
               knowledge skills the agent can draw on.
             </p>
             {npmError && (
-              <p className="rounded-lg border border-red-400/30 bg-red-400/10 px-4 py-3 text-[12px] text-red-300" role="alert">
+              <p className="rounded-lg border border-danger/30 bg-danger/10 px-4 py-3 text-xs text-danger" role="alert">
                 {npmError}
               </p>
             )}
             <div className="grid gap-3 sm:grid-cols-2">
               {npmPkgs?.map((p) => (
-                <div key={p.name} className="flex flex-col rounded-xl border border-white/8 bg-black/20 p-4">
+                <div key={p.name} className="flex flex-col rounded-xl border border-border bg-card p-4">
                   <div className="flex items-start gap-3">
                     <div
                       className={cn(
                         'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border',
-                        p.isMcp ? 'border-white/[0.1] bg-white/[0.04]' : 'border-white/[0.1] bg-white/[0.04]'
+                        p.isMcp ? 'border-foreground/10 bg-foreground/4' : 'border-foreground/10 bg-foreground/4'
                       )}
                     >
                       {p.isMcp ? (
-                        <Server className="h-4.5 w-4.5 text-zinc-400" />
+                        <Server className="h-4.5 w-4.5 text-muted-foreground" />
                       ) : (
-                        <Package className="h-4.5 w-4.5 text-zinc-300" />
+                        <Package className="h-4.5 w-4.5 text-foreground/85" />
                       )}
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <h3 className="truncate font-mono text-[12.5px] font-medium">{p.name}</h3>
+                        <h3 className="truncate font-mono text-ui font-medium">{p.name}</h3>
                         <Badge
                           variant="outline"
                           className={cn(
-                            'h-4 px-1.5 text-[9px]',
+                            'h-4 px-1.5 text-micro',
                             p.isMcp
-                              ? 'border-white/[0.1] bg-white/[0.04] text-zinc-300'
-                              : 'border-white/[0.1] bg-white/[0.04] text-zinc-300'
+                              ? 'border-foreground/10 bg-foreground/4 text-foreground/85'
+                              : 'border-foreground/10 bg-foreground/4 text-foreground/85'
                           )}
                         >
                           {p.isMcp ? '→ MCP server' : '→ skill'}
                         </Badge>
                       </div>
-                      <p className="mt-1 line-clamp-2 text-[12px] leading-relaxed text-muted-foreground">
+                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
                         {p.description || 'No description'}
                       </p>
-                      <div className="mt-1.5 flex items-center gap-2 text-[10px] text-muted-foreground/80">
+                      <div className="mt-1.5 flex items-center gap-2 text-micro text-muted-foreground">
                         <span>v{p.version}</span>
                         <span>· {formatCount(p.downloads)} downloads/wk</span>
                       </div>
                     </div>
                   </div>
-                  <div className="mt-3 flex justify-end border-t border-white/6 pt-3">
+                  <div className="mt-3 flex justify-end border-t border-foreground/8 pt-3">
                     <Button
                       size="sm"
                       variant="outline"
-                      className="h-7 gap-1.5 border-primary/30 bg-primary/10 px-2.5 text-[11px] text-primary hover:bg-primary/20 hover:text-primary"
+                      className="h-7 gap-1.5 border-primary/30 bg-primary/10 px-2.5 text-micro text-primary hover:bg-primary/20 hover:text-primary"
                       disabled={installing === p.name}
                       onClick={() =>
                         void runInstall(
@@ -985,7 +985,7 @@ export function MarketplaceView() {
                 </div>
               ))}
               {npmPkgs?.length === 0 && !npmBusy && (
-                <p className="col-span-2 rounded-xl border border-dashed border-white/10 p-6 text-center text-xs text-muted-foreground">
+                <p className="col-span-2 rounded-xl border border-dashed border-foreground/10 p-6 text-center text-xs text-muted-foreground">
                   No packages matched “{npmQuery}”.
                 </p>
               )}
@@ -996,8 +996,8 @@ export function MarketplaceView() {
         {/* ------------------------------ JSON / URL ------------------------------ */}
         {tab === 'paste' && (
           <div className="space-y-4">
-            <div className="rounded-xl border border-white/8 bg-black/20 p-4">
-              <h2 className="terminal-label mb-3 text-[10px] text-muted-foreground">Install from URL</h2>
+            <div className="rounded-xl border border-border bg-card p-4">
+              <h2 className="terminal-label mb-3 text-micro text-muted-foreground">Install from URL</h2>
               <form
                 className="flex flex-col gap-2 sm:flex-row"
                 onSubmit={(e) => {
@@ -1011,7 +1011,7 @@ export function MarketplaceView() {
                     value={urlText}
                     onChange={(e) => setUrlText(e.target.value)}
                     placeholder="https://example.com/plugin.json"
-                    className="border-white/10 bg-black/40 pl-9 text-[13px] focus-visible:ring-primary/40"
+                    className="border-foreground/10 bg-nx-deep/70 pl-9 text-ui focus-visible:ring-primary/40"
                     aria-label="Manifest URL"
                   />
                 </div>
@@ -1038,14 +1038,14 @@ export function MarketplaceView() {
               )}
             </div>
 
-            <div className="rounded-xl border border-white/8 bg-black/20 p-4">
-              <h2 className="terminal-label mb-3 text-[10px] text-muted-foreground">Paste Manifest JSON</h2>
+            <div className="rounded-xl border border-border bg-card p-4">
+              <h2 className="terminal-label mb-3 text-micro text-muted-foreground">Paste Manifest JSON</h2>
               <Textarea
                 value={jsonText}
                 onChange={(e) => setJsonText(e.target.value)}
                 placeholder={`{\n  "name": "Sentiment Analyzer",\n  "description": "…",\n  "config": { "type": "llm", "instructions": "…" }\n}`}
                 rows={9}
-                className="resize-y border-white/10 bg-black/40 font-mono text-[11.5px] focus-visible:ring-primary/40"
+                className="resize-y border-foreground/10 bg-nx-deep/70 font-mono text-xs focus-visible:ring-primary/40"
                 aria-label="Manifest JSON"
               />
               <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -1053,16 +1053,16 @@ export function MarketplaceView() {
                   {pasteBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />}
                   Install Manifest
                 </Button>
-                <span className="text-[11px] text-muted-foreground">
-                  Detects plugins (<code className="text-zinc-300">config</code>), skills ({' '}
-                  <code className="text-zinc-300">prompt</code>) and MCP servers ({' '}
-                  <code className="text-zinc-300">tools</code>) automatically.
+                <span className="text-micro text-muted-foreground">
+                  Detects plugins (<code className="text-foreground/85">config</code>), skills ({' '}
+                  <code className="text-foreground/85">prompt</code>) and MCP servers ({' '}
+                  <code className="text-foreground/85">tools</code>) automatically.
                 </span>
               </div>
             </div>
 
             {pasteError && (
-              <p className="rounded-lg border border-red-400/30 bg-red-400/10 px-4 py-3 text-[12px] text-red-300" role="alert">
+              <p className="rounded-lg border border-danger/30 bg-danger/10 px-4 py-3 text-xs text-danger" role="alert">
                 {pasteError}
               </p>
             )}
@@ -1093,9 +1093,9 @@ function ManifestCard({
   onInstall: () => void
 }) {
   const meta = {
-    plugin: { label: 'plugin', icon: Wrench, cls: 'text-zinc-300 border-white/[0.1] bg-white/[0.04]' },
-    skill: { label: 'skill', icon: Sparkles, cls: 'text-zinc-300 border-white/[0.1] bg-white/[0.04]' },
-    mcp: { label: 'mcp server', icon: Server, cls: 'text-zinc-300 border-white/[0.1] bg-white/[0.04]' },
+    plugin: { label: 'plugin', icon: Wrench, cls: 'text-foreground/85 border-foreground/10 bg-foreground/4' },
+    skill: { label: 'skill', icon: Sparkles, cls: 'text-foreground/85 border-foreground/10 bg-foreground/4' },
+    mcp: { label: 'mcp server', icon: Server, cls: 'text-foreground/85 border-foreground/10 bg-foreground/4' },
   }[type]
   const Icon = meta.icon
   const name = typeof payload.name === 'string' ? payload.name : 'Unnamed'
@@ -1106,7 +1106,7 @@ function ManifestCard({
   const prompt = typeof payload.prompt === 'string' ? payload.prompt : ''
 
   return (
-    <div className={cn('rounded-xl border border-white/10 bg-card p-4', compact && 'mt-2 border-white/8 bg-black/25')}>
+    <div className={cn('rounded-xl border border-foreground/10 bg-card p-4', compact && 'mt-2 border-foreground/8 bg-nx-deep/50')}>
       <div className="flex items-start gap-3">
         <div className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border', meta.cls)}>
           <Icon className="h-4.5 w-4.5" />
@@ -1114,26 +1114,26 @@ function ManifestCard({
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5">
             <h3 className="text-sm font-medium">{name}</h3>
-            <Badge variant="outline" className={cn('h-4 px-1.5 text-[9px]', meta.cls)}>
+            <Badge variant="outline" className={cn('h-4 px-1.5 text-micro', meta.cls)}>
               {meta.label}
             </Badge>
-            {path && <code className="font-mono text-[9.5px] text-muted-foreground/70">{path}</code>}
+            {path && <code className="font-mono text-micro text-muted-foreground">{path}</code>}
           </div>
-          {description && <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">{description}</p>}
+          {description && <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{description}</p>}
           {(instructions || prompt) && (
-            <p className="mt-1.5 line-clamp-2 rounded-md border border-white/6 bg-black/30 px-2.5 py-1.5 font-mono text-[10.5px] leading-relaxed text-muted-foreground">
+            <p className="mt-1.5 line-clamp-2 rounded-md border border-foreground/8 bg-nx-deep/70 px-2.5 py-1.5 font-mono text-micro leading-relaxed text-muted-foreground">
               {(instructions || prompt).slice(0, 220)}
             </p>
           )}
           {tools.length > 0 && (
             <div className="mt-2 flex flex-wrap gap-1.5">
               {tools.map((t, i) => (
-                <code key={i} className="rounded bg-black/30 px-1.5 py-0.5 font-mono text-[10px] text-zinc-300">
+                <code key={i} className="rounded bg-nx-deep/70 px-1.5 py-0.5 font-mono text-micro text-foreground/85">
                   {String(t.name ?? '?')}()
                 </code>
               ))}
               {(payload.tools as unknown[]).length > 4 && (
-                <span className="text-[10px] text-muted-foreground">+{(payload.tools as unknown[]).length - 4} more</span>
+                <span className="text-micro text-muted-foreground">+{(payload.tools as unknown[]).length - 4} more</span>
               )}
             </div>
           )}

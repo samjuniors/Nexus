@@ -52,12 +52,12 @@ function AssistantAvatar({ thinking }: { thinking?: boolean }) {
   return (
     <div
       className={cn(
-        'mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border bg-white/[0.04]',
-        thinking ? 'shimmer-ring' : 'border-white/10'
+        'mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border bg-foreground/4',
+        thinking ? 'shimmer-ring' : 'border-foreground/10'
       )}
       aria-hidden
     >
-      <Hexagon className={cn('h-3.5 w-3.5', thinking ? 'shimmer-text' : 'text-zinc-400')} />
+      <Hexagon className={cn('h-3.5 w-3.5', thinking ? 'shimmer-text' : 'text-muted-foreground')} />
     </div>
   )
 }
@@ -310,8 +310,8 @@ export function ChatView() {
               <History className="h-3.5 w-3.5" /> History
             </Button>
           </SheetTrigger>
-          <SheetContent side="right" className="w-80 border-white/[0.08] bg-popover p-0">
-            <SheetHeader className="border-b border-white/[0.06] px-4 py-4">
+          <SheetContent side="right" className="w-80 border-foreground/8 bg-popover p-0">
+            <SheetHeader className="border-b border-foreground/8 px-4 py-4">
               <SheetTitle className="text-sm">Conversations</SheetTitle>
               <SheetDescription className="text-xs">
                 All chats and missions are saved in the local database.
@@ -338,7 +338,7 @@ export function ChatView() {
                         'group flex items-center gap-2 rounded-lg border px-3 py-2 transition-colors',
                         c.id === activeConvId
                           ? 'border-primary/25 bg-primary/10'
-                          : 'border-white/[0.06] bg-black/15 hover:border-white/15'
+                          : 'border-foreground/8 bg-nx-deep/50 hover:border-foreground/15'
                       )}
                     >
                       <button
@@ -349,15 +349,15 @@ export function ChatView() {
                           setHistoryOpen(false)
                         }}
                       >
-                        <div className="truncate text-[13px]">{c.title}</div>
-                        <div className="text-[10px] text-muted-foreground">
+                        <div className="truncate text-ui">{c.title}</div>
+                        <div className="text-micro text-muted-foreground">
                           {new Date(c.updatedAt).toLocaleDateString()} · {c.runs.length} mission
                           {c.runs.length === 1 ? '' : 's'}
                         </div>
                       </button>
                       <button
                         aria-label={`Delete ${c.title}`}
-                        className="opacity-0 transition-opacity group-hover:opacity-100 text-muted-foreground hover:text-red-300"
+                        className="opacity-0 transition-opacity group-hover:opacity-100 text-muted-foreground hover:text-danger"
                         onClick={() => void deleteConversation(c.id)}
                       >
                         <Trash2 className="h-3.5 w-3.5" />
@@ -395,7 +395,7 @@ export function ChatView() {
         <div className="mx-auto w-full max-w-3xl px-4 py-8 md:px-6">
           {loading ? (
             <div className="flex h-64 items-center justify-center">
-              <Loader2 className="h-6 w-6 animate-spin text-zinc-400" />
+              <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
             </div>
           ) : empty ? (
             <div className="flex flex-col items-center pt-10 sm:pt-16 text-center">
@@ -428,9 +428,9 @@ export function ChatView() {
                       setInput(s.text)
                       textareaRef.current?.focus()
                     }}
-                    className="rounded-lg border border-border/70 bg-card/50 px-3.5 py-3 text-left text-[12.5px] text-foreground/85 transition-colors hover:border-foreground/25 hover:bg-muted/60 hover:text-foreground"
+                    className="rounded-lg border border-border/70 bg-card/50 px-3.5 py-3 text-left text-ui text-foreground/85 transition-colors hover:border-foreground/25 hover:bg-muted/60 hover:text-foreground"
                   >
-                    <span className="mr-2 font-mono text-[9px] uppercase tracking-wider text-muted-foreground/70">
+                    <span className="mr-2 font-mono text-micro uppercase tracking-wider text-muted-foreground">
                       {s.kind === 'instant' ? 'chat' : 'mission'}
                     </span>
                     {s.text}
@@ -445,8 +445,8 @@ export function ChatView() {
                   return (
                     <div key={m.id} className="space-y-3">
                       <div className="flex justify-end">
-                        <div className="max-w-[85%] rounded-2xl rounded-br-md border border-white/[0.07] bg-white/[0.07] px-4 py-2.5">
-                          <p className="whitespace-pre-wrap text-[13.5px] leading-relaxed text-foreground">{m.content}</p>
+                        <div className="max-w-[85%] rounded-2xl rounded-br-md border border-foreground/8 bg-foreground/7 px-4 py-2.5">
+                          <p className="whitespace-pre-wrap text-ui leading-relaxed text-foreground">{m.content}</p>
                         </div>
                       </div>
                       {m.runId && runsById.get(m.runId) && (
@@ -473,20 +473,20 @@ export function ChatView() {
                         {isStreaming && (
                           <span
                             aria-hidden
-                            className="mt-0.5 inline-block h-4 w-2 translate-y-0.5 animate-pulse rounded-[2px] bg-zinc-400/80"
+                            className="mt-0.5 inline-block h-4 w-2 translate-y-0.5 animate-pulse rounded-[2px] bg-muted-foreground/80"
                           />
                         )}
                       </div>
                       {brainConnected && recalled.length > 0 && (
                         <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                          <span className="flex items-center gap-1 font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground/60">
+                          <span className="flex items-center gap-1 font-mono text-micro uppercase tracking-[0.16em] text-muted-foreground">
                             <BrainCog className="h-3 w-3" /> recalled
                           </span>
                           {recalled.map((r) => (
                             <span
                               key={r.id}
                               title={r.content}
-                              className="rounded border border-emerald-400/20 bg-emerald-400/[0.06] px-1.5 py-0.5 font-mono text-[9.5px] text-emerald-200/80"
+                              className="rounded border border-success/20 bg-success/6 px-1.5 py-0.5 font-mono text-micro text-success"
                             >
                               [{r.cite}] {r.type}
                             </span>
@@ -495,7 +495,7 @@ export function ChatView() {
                       )}
                       {nextChips.length > 0 && (
                         <div className="mt-3">
-                          <div className="mb-1.5 flex items-center gap-1.5 text-[9px] font-mono uppercase tracking-[0.16em] text-muted-foreground/60">
+                          <div className="mb-1.5 flex items-center gap-1.5 text-micro font-mono uppercase tracking-[0.16em] text-muted-foreground">
                             <SparklesIcon className="h-3 w-3" /> what's next
                           </div>
                           <div className="flex flex-wrap gap-1.5">
@@ -507,9 +507,9 @@ export function ChatView() {
                                   setInput(s.description || s.title)
                                   textareaRef.current?.focus()
                                 }}
-                                className="group flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-1.5 text-[11.5px] text-zinc-300 transition-colors hover:border-white/25 hover:bg-white/[0.06] hover:text-zinc-100"
+                                className="group flex items-center gap-1.5 rounded-lg border border-foreground/8 bg-foreground/3 px-2.5 py-1.5 text-xs text-foreground/85 transition-colors hover:border-foreground/25 hover:bg-foreground/6 hover:text-foreground"
                               >
-                                <ArrowUp className="h-3 w-3 shrink-0 rotate-45 text-muted-foreground/50 transition-colors group-hover:text-zinc-300" />
+                                <ArrowUp className="h-3 w-3 shrink-0 rotate-45 text-muted-foreground transition-colors group-hover:text-foreground/85" />
                                 <span className="max-w-64 truncate">{s.title}</span>
                               </button>
                             ))}
@@ -518,7 +518,7 @@ export function ChatView() {
                       )}
                       {improveChips.length > 0 && (
                         <div className="mt-2">
-                          <div className="mb-1.5 flex items-center gap-1.5 text-[9px] font-mono uppercase tracking-[0.16em] text-muted-foreground/60">
+                          <div className="mb-1.5 flex items-center gap-1.5 text-micro font-mono uppercase tracking-[0.16em] text-muted-foreground">
                             <Wrench className="h-3 w-3" /> improve this app
                           </div>
                           <div className="flex flex-wrap gap-1.5">
@@ -530,9 +530,9 @@ export function ChatView() {
                                   setInput(s.description || s.title)
                                   textareaRef.current?.focus()
                                 }}
-                                className="group flex items-center gap-1.5 rounded-lg border border-sky-400/15 bg-sky-400/[0.04] px-2.5 py-1.5 text-[11.5px] text-sky-200/80 transition-colors hover:border-sky-400/35 hover:bg-sky-400/[0.08] hover:text-sky-100"
+                                className="group flex items-center gap-1.5 rounded-lg border border-info/15 bg-info/4 px-2.5 py-1.5 text-xs text-info transition-colors hover:border-info/35 hover:bg-info/8 hover:text-info"
                               >
-                                <Wrench className="h-3 w-3 shrink-0 text-sky-300/50 transition-colors group-hover:text-sky-200" />
+                                <Wrench className="h-3 w-3 shrink-0 text-info transition-colors group-hover:text-info" />
                                 <span className="max-w-64 truncate">{s.title}</span>
                               </button>
                             ))}
@@ -547,11 +547,11 @@ export function ChatView() {
               {/* live voice user draft bubble */}
               {voice.liveInputTranscript && (
                 <div className="flex justify-end" aria-live="polite">
-                  <div className="max-w-[85%] rounded-2xl rounded-br-md border border-emerald-400/25 bg-emerald-400/[0.08] px-4 py-2.5">
-                    <div className="mb-1 flex items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-wider text-emerald-300/80">
+                  <div className="max-w-[85%] rounded-2xl rounded-br-md border border-success/25 bg-success/8 px-4 py-2.5">
+                    <div className="mb-1 flex items-center gap-1.5 font-mono text-micro uppercase tracking-wider text-success">
                       <Mic className="h-2.5 w-2.5" /> voice input
                     </div>
-                    <p className="whitespace-pre-wrap text-[13.5px] leading-relaxed text-foreground">
+                    <p className="whitespace-pre-wrap text-ui leading-relaxed text-foreground">
                       {voice.liveInputTranscript}
                     </p>
                   </div>
@@ -568,18 +568,18 @@ export function ChatView() {
                   />
                   <div className="min-w-0 flex-1">
                     {voice.activeTool && (
-                      <div className="mb-1.5 inline-flex items-center gap-1.5 rounded-md border border-amber-400/30 bg-amber-400/[0.08] px-2 py-0.5 font-mono text-[10.5px] text-amber-200">
+                      <div className="mb-1.5 inline-flex items-center gap-1.5 rounded-md border border-warning/30 bg-warning/8 px-2 py-0.5 font-mono text-micro text-warning">
                         <Loader2 className="h-3 w-3 animate-spin" />
                         <span>Executing {voice.activeTool.tool}…</span>
                       </div>
                     )}
                     {voice.agentState === 'thinking' && !voice.liveOutputTranscript && !voice.activeTool && (
                       <div className="flex h-7 items-center">
-                        <span className="shimmer-text text-[13px]">Thinking…</span>
+                        <span className="shimmer-text text-ui">Thinking…</span>
                       </div>
                     )}
                     {voice.liveOutputTranscript && (
-                      <p className="whitespace-pre-wrap text-[13.5px] leading-relaxed text-foreground">
+                      <p className="whitespace-pre-wrap text-ui leading-relaxed text-foreground">
                         {voice.liveOutputTranscript}
                       </p>
                     )}
@@ -596,7 +596,7 @@ export function ChatView() {
                 (!conversation || conversation.messages.length === 0) && (
                   <div className="flex gap-3" aria-live="polite">
                     <AssistantAvatar thinking={voice.status === 'connecting'} />
-                    <div className="flex h-7 items-center font-mono text-xs text-zinc-400">
+                    <div className="flex h-7 items-center font-mono text-xs text-muted-foreground">
                       {voice.status === 'connecting'
                         ? `Connecting Eva Live voice (${voice.voiceName})…`
                         : `Eva listening (${voice.voiceName}) — ask anything, review the team, hire specialists, or create bots & skills.`}
@@ -609,7 +609,7 @@ export function ChatView() {
                 <div className="flex gap-3" aria-live="polite">
                   <AssistantAvatar thinking />
                   <div className="flex h-7 items-center">
-                    <span className="shimmer-text text-[13px]">Thinking…</span>
+                    <span className="shimmer-text text-ui">Thinking…</span>
                   </div>
                 </div>
               )}

@@ -157,7 +157,7 @@ export function LiveBrowserPanel() {
             type="button"
             onClick={() => setViewSource('browser')}
             className={cn(
-              'inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium transition-colors',
+              'inline-flex items-center gap-1 px-2 py-1 text-micro font-medium transition-colors',
               viewSource === 'browser'
                 ? 'bg-primary/12 text-primary'
                 : 'text-muted-foreground hover:text-foreground'
@@ -170,7 +170,7 @@ export function LiveBrowserPanel() {
             type="button"
             onClick={() => setViewSource('windows')}
             className={cn(
-              'inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium transition-colors',
+              'inline-flex items-center gap-1 px-2 py-1 text-micro font-medium transition-colors',
               viewSource === 'windows'
                 ? 'bg-primary/12 text-primary'
                 : 'text-muted-foreground hover:text-foreground'
@@ -191,7 +191,7 @@ export function LiveBrowserPanel() {
                 const res = await captureWindowsScreen()
                 if (!res.ok && res.error) setErrorMsg(res.error)
               }}
-              className="inline-flex h-6 items-center gap-1 rounded border border-border bg-background px-2 font-mono text-[10.5px] text-foreground hover:bg-muted disabled:opacity-40"
+              className="inline-flex h-6 items-center gap-1 rounded border border-border bg-background px-2 font-mono text-micro text-foreground hover:bg-muted disabled:opacity-40"
             >
               <RefreshCw className={cn('h-3 w-3', computerBusy && 'animate-spin')} />
               Capture PC
@@ -204,10 +204,10 @@ export function LiveBrowserPanel() {
                 disabled={computerBusy}
                 onClick={() => void controlAutomationSession(isPaused ? 'resume' : 'pause')}
                 className={cn(
-                  'inline-flex h-6 items-center gap-1 rounded border px-2 font-mono text-[10.5px] font-medium transition-colors disabled:opacity-40',
+                  'inline-flex h-6 items-center gap-1 rounded border px-2 font-mono text-micro font-medium transition-colors disabled:opacity-40',
                   isPaused
-                    ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                    : 'border-amber-500/35 bg-amber-500/10 text-amber-700 dark:text-amber-300'
+                    ? 'border-success/40 bg-success/15 text-success'
+                    : 'border-warning/35 bg-warning/10 text-warning'
                 )}
               >
                 {isPaused ? <Play className="h-2.5 w-2.5" /> : <Pause className="h-2.5 w-2.5" />}
@@ -220,9 +220,9 @@ export function LiveBrowserPanel() {
                   void controlAutomationSession(isTakeover ? 'release_takeover' : 'takeover')
                 }
                 className={cn(
-                  'inline-flex h-6 items-center gap-1 rounded border px-2 font-mono text-[10.5px] font-medium transition-colors disabled:opacity-40',
+                  'inline-flex h-6 items-center gap-1 rounded border px-2 font-mono text-micro font-medium transition-colors disabled:opacity-40',
                   isTakeover
-                    ? 'border-sky-500/40 bg-sky-500/15 text-sky-600 dark:text-sky-300'
+                    ? 'border-info/40 bg-info/15 text-info'
                     : 'border-border bg-background text-foreground hover:bg-muted'
                 )}
               >
@@ -233,7 +233,7 @@ export function LiveBrowserPanel() {
                 type="button"
                 disabled={computerBusy}
                 onClick={() => void controlAutomationSession('stop')}
-                className="inline-flex h-6 items-center gap-1 rounded border border-destructive/35 bg-destructive/10 px-2 font-mono text-[10.5px] font-medium text-destructive hover:bg-destructive/20 disabled:opacity-40"
+                className="inline-flex h-6 items-center gap-1 rounded border border-destructive/35 bg-destructive/10 px-2 font-mono text-micro font-medium text-destructive hover:bg-destructive/20 disabled:opacity-40"
               >
                 <Square className="h-2.5 w-2.5" />
                 Stop
@@ -280,7 +280,7 @@ export function LiveBrowserPanel() {
             onChange={(e) => setUrlInput(e.target.value)}
             placeholder="https://example.com"
             aria-label="Browser URL"
-            className="h-7 w-full rounded-md border border-border bg-background pr-2 pl-8 font-mono text-xs text-foreground outline-none focus:border-sky-400/60"
+            className="h-7 w-full rounded-md border border-border bg-background pr-2 pl-8 font-mono text-xs text-foreground outline-none focus:border-info/60"
           />
         </div>
 
@@ -311,19 +311,19 @@ export function LiveBrowserPanel() {
         onSubmit={handleAutopilotSubmit}
         className="flex items-center gap-1.5 border-b border-border bg-card/30 px-3 py-1.5"
       >
-        <Sparkles className="h-3.5 w-3.5 shrink-0 text-sky-400" />
+        <Sparkles className="h-3.5 w-3.5 shrink-0 text-info" />
         <input
           type="text"
           value={autopilotInput}
           onChange={(e) => setAutopilotInput(e.target.value)}
           placeholder='Eva Autopilot or Play (e.g. "open youtube.com and play rafta rafta")…'
           aria-label="Eva browser autopilot or media goal"
-          className="h-6 min-w-0 flex-1 bg-transparent text-xs text-foreground outline-none placeholder:text-muted-foreground/70"
+          className="h-6 min-w-0 flex-1 bg-transparent text-xs text-foreground outline-none placeholder:text-muted-foreground"
         />
         <button
           type="submit"
           disabled={busy || !autopilotInput.trim()}
-          className="inline-flex h-6 shrink-0 items-center gap-1 rounded border border-sky-400/35 bg-sky-500/15 px-2 text-[11px] font-medium text-sky-300 transition-colors hover:bg-sky-500/25 disabled:opacity-40"
+          className="inline-flex h-6 shrink-0 items-center gap-1 rounded border border-info/35 bg-info/15 px-2 text-micro font-medium text-info transition-colors hover:bg-info/25 disabled:opacity-40"
         >
           <Play className="h-2.5 w-2.5" />
           Run
@@ -337,7 +337,7 @@ export function LiveBrowserPanel() {
       )}
 
       {/* Main viewport stage */}
-      <div className="nice-scroll relative flex min-h-0 flex-1 flex-col overflow-auto bg-zinc-950/80 p-3">
+      <div className="nice-scroll relative flex min-h-0 flex-1 flex-col overflow-auto bg-nx-deep/80 p-3">
         {viewSource === 'windows' ? (
           desktopFrame?.imageBase64 ? (
             <div className="flex flex-col gap-2">
@@ -352,7 +352,7 @@ export function LiveBrowserPanel() {
                   )}
                 />
               </div>
-              <div className="flex items-center justify-between font-mono text-[11px] text-muted-foreground">
+              <div className="flex items-center justify-between font-mono text-micro text-muted-foreground">
                 <span className="truncate">
                   {desktopFrame.deviceName} · {desktopFrame.windowTitle || 'Windows Desktop'}
                 </span>
@@ -364,7 +364,7 @@ export function LiveBrowserPanel() {
           ) : (
             <div className="my-auto flex flex-col items-center justify-center px-4 py-10 text-center">
               <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-card">
-                <Laptop className="h-5 w-5 text-emerald-400" />
+                <Laptop className="h-5 w-5 text-success" />
               </div>
               <h3 className="mt-3 text-sm font-semibold text-foreground">Windows PC Live Workspace</h3>
               <p className="mt-1 max-w-sm text-xs leading-relaxed text-muted-foreground">
@@ -378,7 +378,7 @@ export function LiveBrowserPanel() {
                   const res = await captureWindowsScreen()
                   if (!res.ok && res.error) setErrorMsg(res.error)
                 }}
-                className="mt-4 inline-flex h-8 items-center gap-1.5 rounded-md border border-emerald-500/40 bg-emerald-500/15 px-3 text-xs font-medium text-emerald-700 hover:bg-emerald-500/25 disabled:opacity-50 dark:text-emerald-300"
+                className="mt-4 inline-flex h-8 items-center gap-1.5 rounded-md border border-success/40 bg-success/15 px-3 text-xs font-medium text-success hover:bg-success/25 disabled:opacity-50 "
               >
                 <RefreshCw className={cn('h-3.5 w-3.5', computerBusy && 'animate-spin')} />
                 Capture Windows Screen
@@ -388,7 +388,7 @@ export function LiveBrowserPanel() {
         ) : !frame ? (
           <div className="my-auto flex flex-col items-center justify-center px-4 py-10 text-center">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-card">
-              <Globe className="h-5 w-5 text-sky-400" />
+              <Globe className="h-5 w-5 text-info" />
             </div>
             <h3 className="mt-3 text-sm font-semibold text-foreground">Live Playwright Browser &amp; Media</h3>
             <p className="mt-1 max-w-sm text-xs leading-relaxed text-muted-foreground">
@@ -404,7 +404,7 @@ export function LiveBrowserPanel() {
                     setUrlInput(q.url)
                     void runAction({ action: 'navigate', url: q.url })
                   }}
-                  className="rounded-md border border-border bg-card px-2.5 py-1.5 font-mono text-[11px] text-foreground transition-colors hover:border-sky-400/50 hover:bg-accent disabled:opacity-50"
+                  className="rounded-md border border-border bg-card px-2.5 py-1.5 font-mono text-micro text-foreground transition-colors hover:border-info/50 hover:bg-accent disabled:opacity-50"
                 >
                   {q.label}
                 </button>
@@ -414,14 +414,14 @@ export function LiveBrowserPanel() {
         ) : showingMediaPlayer && frame.mediaEmbedUrl ? (
           <div data-live-media-player="1" className="flex flex-col gap-2.5">
             {/* Now Playing header strip */}
-            <div className="flex items-center justify-between gap-2 rounded-lg border border-sky-400/30 bg-sky-500/10 px-3 py-2">
+            <div className="flex items-center justify-between gap-2 rounded-lg border border-info/30 bg-info/10 px-3 py-2">
               <div className="flex min-w-0 items-center gap-2">
-                <Music className="h-4 w-4 shrink-0 text-sky-400" />
+                <Music className="h-4 w-4 shrink-0 text-info" />
                 <div className="min-w-0">
                   <div className="truncate text-xs font-semibold text-foreground">
                     {frame.mediaTitle || frame.title || 'Now Playing on YouTube'}
                   </div>
-                  <div className="truncate font-mono text-[10px] text-sky-300/80">
+                  <div className="truncate font-mono text-micro text-info">
                     Live Interactive Audio &amp; Video · {frame.url}
                   </div>
                 </div>
@@ -433,7 +433,7 @@ export function LiveBrowserPanel() {
                     target="_blank"
                     rel="noopener noreferrer"
                     title="Open video on YouTube"
-                    className="inline-flex h-6 items-center gap-1 rounded border border-border bg-background px-2 font-mono text-[10px] text-muted-foreground hover:bg-accent hover:text-foreground"
+                    className="inline-flex h-6 items-center gap-1 rounded border border-border bg-background px-2 font-mono text-micro text-muted-foreground hover:bg-accent hover:text-foreground"
                   >
                     <ExternalLink className="h-3 w-3" />
                     YouTube
@@ -443,7 +443,7 @@ export function LiveBrowserPanel() {
                   <button
                     type="button"
                     onClick={() => setShowDomOverride(true)}
-                    className="rounded border border-border bg-background px-2 py-1 font-mono text-[10px] text-muted-foreground hover:bg-accent hover:text-foreground"
+                    className="rounded border border-border bg-background px-2 py-1 font-mono text-micro text-muted-foreground hover:bg-accent hover:text-foreground"
                   >
                     DOM View
                   </button>
@@ -473,20 +473,20 @@ export function LiveBrowserPanel() {
               />
             </div>
 
-            <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+            <div className="flex items-center justify-between text-micro text-muted-foreground">
               <span className="truncate font-mono">Eva Autopilot · Coucou Dance Sync Active</span>
-              <span className="font-mono text-[10px] text-sky-400">ID: {frame.mediaVideoId}</span>
+              <span className="font-mono text-micro text-info">ID: {frame.mediaVideoId}</span>
             </div>
           </div>
         ) : (
           <div className="flex flex-col gap-2">
             {frame.mediaEmbedUrl && (
-              <div className="flex items-center justify-between rounded-md border border-sky-400/30 bg-sky-500/10 px-2.5 py-1.5 text-[11px]">
-                <span className="truncate text-sky-200">Media ready: {frame.mediaTitle || 'YouTube'}</span>
+              <div className="flex items-center justify-between rounded-md border border-info/30 bg-info/10 px-2.5 py-1.5 text-micro">
+                <span className="truncate text-info">Media ready: {frame.mediaTitle || 'YouTube'}</span>
                 <button
                   type="button"
                   onClick={() => setShowDomOverride(false)}
-                  className="rounded border border-sky-400/40 bg-sky-500/20 px-2 py-0.5 font-mono text-[10px] text-sky-100 hover:bg-sky-500/30"
+                  className="rounded border border-info/40 bg-info/20 px-2 py-0.5 font-mono text-micro text-info hover:bg-info/30"
                 >
                   Show Player
                 </button>
@@ -522,14 +522,14 @@ export function LiveBrowserPanel() {
                     top: `${(frame.cursorY / Math.max(1, frame.height)) * 100}%`,
                   }}
                 >
-                  <MousePointer2 className="h-4 w-4 fill-sky-400 text-zinc-950 drop-shadow" />
+                  <MousePointer2 className="h-4 w-4 fill-info text-foreground drop-shadow" />
                 </div>
               )}
 
               {busy && (
-                <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/25">
-                  <div className="flex items-center gap-1.5 rounded-md border border-border bg-popover/95 px-2.5 py-1 font-mono text-[11px] text-foreground">
-                    <Loader2 className="h-3.5 w-3.5 animate-spin text-sky-400" />
+                <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-nx-deep/50">
+                  <div className="flex items-center gap-1.5 rounded-md border border-border bg-popover/95 px-2.5 py-1 font-mono text-micro text-foreground">
+                    <Loader2 className="h-3.5 w-3.5 animate-spin text-info" />
                     Eva driving browser…
                   </div>
                 </div>
@@ -537,7 +537,7 @@ export function LiveBrowserPanel() {
             </div>
 
             {/* Metadata footer + scroll controls */}
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-micro text-muted-foreground">
               <div className="min-w-0 truncate font-mono">
                 <span className="text-foreground">{frame.title || 'Untitled'}</span>
                 <span className="mx-1.5">·</span>
@@ -557,7 +557,7 @@ export function LiveBrowserPanel() {
                   disabled={busy}
                   onClick={() => void runAction({ action: 'scroll', deltaY: -420 })}
                   aria-label="Scroll page up"
-                  className="inline-flex h-6 items-center gap-1 rounded border border-border bg-card px-2 font-mono text-[10px] hover:bg-accent disabled:opacity-40"
+                  className="inline-flex h-6 items-center gap-1 rounded border border-border bg-card px-2 font-mono text-micro hover:bg-accent disabled:opacity-40"
                 >
                   <ArrowUp className="h-3 w-3" /> Up
                 </button>
@@ -566,7 +566,7 @@ export function LiveBrowserPanel() {
                   disabled={busy}
                   onClick={() => void runAction({ action: 'scroll', deltaY: 420 })}
                   aria-label="Scroll page down"
-                  className="inline-flex h-6 items-center gap-1 rounded border border-border bg-card px-2 font-mono text-[10px] hover:bg-accent disabled:opacity-40"
+                  className="inline-flex h-6 items-center gap-1 rounded border border-border bg-card px-2 font-mono text-micro hover:bg-accent disabled:opacity-40"
                 >
                   <ArrowDown className="h-3 w-3" /> Down
                 </button>
@@ -576,7 +576,7 @@ export function LiveBrowserPanel() {
             {/* Interactive DOM element quick-click strip */}
             {frame.elements.length > 0 && (
               <div className="rounded-lg border border-border bg-card/50 p-2">
-                <div className="mb-1.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                <div className="mb-1.5 font-mono text-micro uppercase tracking-wider text-muted-foreground">
                   Detected Interactive Targets ({frame.elements.length})
                 </div>
                 <div className="flex flex-wrap gap-1">
@@ -587,7 +587,7 @@ export function LiveBrowserPanel() {
                       disabled={busy}
                       onClick={() => void runAction({ action: 'click', x: el.x, y: el.y })}
                       title={`${el.tag} @ (${el.x}, ${el.y})`}
-                      className="max-w-44 truncate rounded border border-border bg-background px-2 py-0.5 font-mono text-[10.5px] text-foreground transition-colors hover:border-sky-400/50 hover:bg-accent disabled:opacity-40"
+                      className="max-w-44 truncate rounded border border-border bg-background px-2 py-0.5 font-mono text-micro text-foreground transition-colors hover:border-info/50 hover:bg-accent disabled:opacity-40"
                     >
                       {el.text || el.tag}
                     </button>
@@ -611,7 +611,7 @@ export function LiveBrowserPanel() {
             onChange={(e) => setTypeInput(e.target.value)}
             placeholder="Click an input above, then type here & press Enter…"
             aria-label="Type into focused browser element"
-            className="h-7 min-w-0 flex-1 rounded-md border border-border bg-background px-2.5 text-xs text-foreground outline-none focus:border-sky-400/60"
+            className="h-7 min-w-0 flex-1 rounded-md border border-border bg-background px-2.5 text-xs text-foreground outline-none focus:border-info/60"
           />
           <button
             type="submit"

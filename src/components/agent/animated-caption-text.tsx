@@ -49,7 +49,7 @@ function computeAudioLockedRevealCount(text: string, syncProgress: number): numb
 export function AnimatedCaptionText({
   text,
   styleMode,
-  accentColor = '#38bdf8',
+  accentColor = 'hsl(var(--nx-accent))',
   replayKey = 0,
   syncProgress,
   className,

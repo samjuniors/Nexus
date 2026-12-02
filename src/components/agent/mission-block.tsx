@@ -63,21 +63,21 @@ function ImageGeneratingCard({ prompt, size }: { prompt: string; size?: string }
     return () => clearInterval(t)
   }, [])
   return (
-    <div className="overflow-hidden rounded-lg border border-white/[0.08] bg-black/25">
-      <div className="relative flex aspect-square max-h-72 w-full max-w-xs items-center justify-center overflow-hidden bg-white/[0.02]">
+    <div className="overflow-hidden rounded-lg border border-foreground/8 bg-nx-deep/50">
+      <div className="relative flex aspect-square max-h-72 w-full max-w-xs items-center justify-center overflow-hidden bg-foreground/2">
         <div className="shimmer-line absolute inset-0" />
         <div className="relative flex flex-col items-center gap-2.5 text-center px-6">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] shimmer-ring">
-            <ImageIcon className="h-5 w-5 text-zinc-300" />
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-foreground/10 bg-foreground/5 shimmer-ring">
+            <ImageIcon className="h-5 w-5 text-foreground/85" />
           </div>
-          <span className="shimmer-text-soft text-[12px] font-medium">Creating image…</span>
-          <span className="font-mono text-[9.5px] text-muted-foreground/60">
+          <span className="shimmer-text-soft text-xs font-medium">Creating image…</span>
+          <span className="font-mono text-micro text-muted-foreground">
             {size ?? '1024×1024'} · {elapsed}s
           </span>
         </div>
       </div>
-      <div className="border-t border-white/[0.06] px-3 py-2">
-        <p className="line-clamp-2 text-[11px] leading-snug text-muted-foreground">{prompt}</p>
+      <div className="border-t border-foreground/8 px-3 py-2">
+        <p className="line-clamp-2 text-micro leading-snug text-muted-foreground">{prompt}</p>
       </div>
     </div>
   )
@@ -87,7 +87,7 @@ function ImageGeneratingCard({ prompt, size }: { prompt: string; size?: string }
 function ImageResultCard({ url, prompt }: { url: string; prompt: string }) {
   const [broken, setBroken] = useState(false)
   return (
-    <figure className="w-fit overflow-hidden rounded-lg border border-border bg-muted/40 dark:border-white/[0.08] dark:bg-black/25">
+    <figure className="w-fit overflow-hidden rounded-lg border border-border bg-muted/40 dark:border-foreground/8 dark:bg-nx-deep/50">
       {broken ? (
         <div className="flex h-44 w-72 flex-col items-center justify-center gap-2 px-4 text-center text-xs text-muted-foreground">
           <ImageIcon className="h-5 w-5 opacity-60" />
@@ -106,18 +106,18 @@ function ImageResultCard({ url, prompt }: { url: string; prompt: string }) {
             referrerPolicy="no-referrer"
             onError={() => setBroken(true)}
           />
-          <span className="absolute right-2 top-2 flex items-center gap-1 rounded-md border border-white/15 bg-black/60 px-2 py-1 text-[10px] font-mono text-zinc-200 opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
+          <span className="absolute right-2 top-2 flex items-center gap-1 rounded-md border border-foreground/15 bg-nx-deep/85 px-2 py-1 text-micro font-mono text-foreground opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
             <Maximize2 className="h-3 w-3" /> open
           </span>
         </a>
       )}
-      <figcaption className="flex items-center gap-2 border-t border-border/70 px-3 py-1.5 dark:border-white/[0.06]">
-        <ImageIcon className="h-3 w-3 shrink-0 text-zinc-500" />
-        <span className="line-clamp-1 text-[10.5px] text-muted-foreground">{prompt}</span>
+      <figcaption className="flex items-center gap-2 border-t border-border/70 px-3 py-1.5 dark:border-foreground/8">
+        <ImageIcon className="h-3 w-3 shrink-0 text-muted-foreground" />
+        <span className="line-clamp-1 text-micro text-muted-foreground">{prompt}</span>
         <a
           href={url}
           download
-          className="ml-auto flex shrink-0 items-center gap-1 text-[10.5px] text-muted-foreground transition-colors hover:text-foreground"
+          className="ml-auto flex shrink-0 items-center gap-1 text-micro text-muted-foreground transition-colors hover:text-foreground"
         >
           <Download className="h-3 w-3" /> save
         </a>
@@ -140,13 +140,13 @@ function ToolDisplay({ display }: { display: Record<string, unknown> | null | un
             href={r.url}
             target="_blank"
             rel="noreferrer"
-            className="block rounded-md border border-white/6 bg-black/25 px-2.5 py-2 hover:border-white/20 transition-colors"
+            className="block rounded-md border border-foreground/8 bg-nx-deep/50 px-2.5 py-2 hover:border-foreground/20 transition-colors"
           >
             <div className="flex items-baseline justify-between gap-2">
-              <span className="text-[12.5px] font-medium text-zinc-100 truncate">{r.title}</span>
-              <span className="terminal-label text-[8px] text-muted-foreground shrink-0">{r.host}</span>
+              <span className="text-ui font-medium text-foreground truncate">{r.title}</span>
+              <span className="terminal-label text-micro text-muted-foreground shrink-0">{r.host}</span>
             </div>
-            <p className="text-[11px] text-muted-foreground line-clamp-2 mt-0.5">{r.snippet}</p>
+            <p className="text-micro text-muted-foreground line-clamp-2 mt-0.5">{r.snippet}</p>
           </a>
         ))}
       </div>
@@ -166,11 +166,11 @@ function ToolDisplay({ display }: { display: Record<string, unknown> | null | un
             <img
               src={it.url}
               alt={it.caption ?? 'Search result'}
-              className="h-28 w-full rounded-md border border-border object-cover dark:border-white/10"
+              className="h-28 w-full rounded-md border border-border object-cover dark:border-foreground/10"
               loading="lazy"
               referrerPolicy="no-referrer"
             />
-            {it.caption && <figcaption className="text-[10px] text-muted-foreground line-clamp-1">{it.caption}</figcaption>}
+            {it.caption && <figcaption className="text-micro text-muted-foreground line-clamp-1">{it.caption}</figcaption>}
           </figure>
         ))}
       </div>
@@ -180,13 +180,13 @@ function ToolDisplay({ display }: { display: Record<string, unknown> | null | un
   if (kind === 'code') {
     return (
       <div className="space-y-1.5">
-        <pre className="nice-scroll overflow-x-auto rounded-md bg-black/40 border border-white/5 p-2.5 text-[11px] font-mono text-zinc-200">
+        <pre className="nice-scroll overflow-x-auto rounded-md bg-nx-deep/70 border border-foreground/8 p-2.5 text-micro font-mono text-foreground">
           {String(display.code ?? '')}
         </pre>
         <pre
           className={cn(
-            'nice-scroll overflow-x-auto rounded-md border p-2.5 text-[11px] font-mono whitespace-pre-wrap',
-            display.ok ? 'border-white/5 bg-black/30 text-zinc-300' : 'border-red-400/30 bg-red-400/5 text-red-200'
+            'nice-scroll overflow-x-auto rounded-md border p-2.5 text-micro font-mono whitespace-pre-wrap',
+            display.ok ? 'border-foreground/8 bg-nx-deep/70 text-foreground/85' : 'border-danger/30 bg-danger/5 text-danger'
           )}
         >
           {String(display.output ?? '')}
@@ -198,7 +198,7 @@ function ToolDisplay({ display }: { display: Record<string, unknown> | null | un
   if (kind === 'audio') {
     return (
       <div className="space-y-1">
-        <p className="text-[11px] text-muted-foreground line-clamp-2">{String(display.text ?? '')}</p>
+        <p className="text-micro text-muted-foreground line-clamp-2">{String(display.text ?? '')}</p>
         <audio controls src={String(display.url ?? '')} className="w-full h-8" preload="none" />
       </div>
     )
@@ -209,15 +209,15 @@ function ToolDisplay({ display }: { display: Record<string, unknown> | null | un
     const temperature = display.temperature as number | undefined
     const forecast = (display.forecast as { date: string; condition: string; min: number; max: number }[]) ?? []
     return (
-      <div className="rounded-lg border border-sky-400/20 bg-sky-400/[0.04] px-3 py-2.5">
+      <div className="rounded-lg border border-info/20 bg-info/4 px-3 py-2.5">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <span className="text-[13px] font-semibold text-zinc-100">{place}</span>
-          <span className="text-[20px] font-semibold tabular-nums text-zinc-50">
+          <span className="text-ui font-semibold text-foreground">{place}</span>
+          <span className="text-xl font-semibold tabular-nums text-foreground">
             {temperature !== undefined ? `${Math.round(temperature)}°C` : '—'}
           </span>
-          <span className="text-[12px] capitalize text-sky-200/90">{String(display.condition ?? '')}</span>
+          <span className="text-xs capitalize text-info">{String(display.condition ?? '')}</span>
         </div>
-        <div className="mt-1 font-mono text-[10px] text-muted-foreground">
+        <div className="mt-1 font-mono text-micro text-muted-foreground">
           feels {display.feelsLike !== undefined ? `${Math.round(display.feelsLike as number)}°C` : '—'} ·{' '}
           {display.humidity !== undefined ? `${Math.round(display.humidity as number)}% humidity` : '—'} ·{' '}
           {display.windKmh !== undefined ? `${Math.round(display.windKmh as number)} km/h wind` : '—'}
@@ -227,7 +227,7 @@ function ToolDisplay({ display }: { display: Record<string, unknown> | null | un
             {forecast.map((f) => (
               <span
                 key={f.date}
-                className="rounded border border-white/[0.08] bg-black/25 px-2 py-1 font-mono text-[9.5px] text-zinc-300"
+                className="rounded border border-foreground/8 bg-nx-deep/50 px-2 py-1 font-mono text-micro text-foreground/85"
               >
                 {f.date.slice(5)} {Math.round(f.min)}–{Math.round(f.max)}°C
               </span>
@@ -243,7 +243,7 @@ function ToolDisplay({ display }: { display: Record<string, unknown> | null | un
     return (
       <div className="flex flex-wrap gap-1.5">
         {files.map((f, i) => (
-          <span key={i} className="inline-flex items-center gap-1.5 rounded border border-white/10 bg-black/25 px-2 py-1 text-[11px] font-mono text-zinc-300">
+          <span key={i} className="inline-flex items-center gap-1.5 rounded border border-foreground/10 bg-nx-deep/50 px-2 py-1 text-micro font-mono text-foreground/85">
             <FileText className="h-3 w-3" /> {f}
           </span>
         ))}
@@ -253,7 +253,7 @@ function ToolDisplay({ display }: { display: Record<string, unknown> | null | un
 
   const text = String((display as { text?: string }).text ?? '')
   if (text) {
-    return <p className="whitespace-pre-wrap text-[12px] text-zinc-300 max-h-44 overflow-y-auto nice-scroll">{text}</p>
+    return <p className="whitespace-pre-wrap text-xs text-foreground/85 max-h-44 overflow-y-auto nice-scroll">{text}</p>
   }
   return null
 }
@@ -347,35 +347,35 @@ export function MissionBlock({ run, live }: { run: RunDTO; live: boolean }) {
           .join(' · ')
 
   return (
-    <section aria-label="Agent activity trace" className="overflow-hidden rounded-xl border border-white/[0.07] bg-white/[0.02]">
+    <section aria-label="Agent activity trace" className="overflow-hidden rounded-xl border border-foreground/8 bg-foreground/2">
       {/* summary header — always visible, toggles the trace */}
       <button
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left transition-colors hover:bg-white/[0.03]"
+        className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left transition-colors hover:bg-foreground/3"
       >
         <span
           className={cn(
             'h-1.5 w-1.5 shrink-0 rounded-full',
-            isWorking ? 'bg-zinc-300 pulse-dot' : isError ? 'bg-red-400' : isDone ? 'bg-emerald-400/80' : 'bg-zinc-500'
+            isWorking ? 'bg-foreground/70 pulse-dot' : isError ? 'bg-danger' : isDone ? 'bg-success/80' : 'bg-muted-foreground'
           )}
         />
         {isWorking ? (
-          <span className="shimmer-text-soft min-w-0 flex-1 truncate text-[12px] font-medium">{summary}</span>
+          <span className="shimmer-text-soft min-w-0 flex-1 truncate text-xs font-medium">{summary}</span>
         ) : (
-          <span className={cn('min-w-0 flex-1 truncate text-[12px]', isError ? 'text-red-300' : 'text-muted-foreground')}>
+          <span className={cn('min-w-0 flex-1 truncate text-xs', isError ? 'text-danger' : 'text-muted-foreground')}>
             <span className="text-foreground/70">{STATUS_LABEL[run.status] ?? 'Agent'}{' '}</span>
             {summary}
           </span>
         )}
-        <ChevronRight className={cn('h-3.5 w-3.5 shrink-0 text-muted-foreground/60 transition-transform', open && 'rotate-90')} />
+        <ChevronRight className={cn('h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform', open && 'rotate-90')} />
       </button>
 
       {reasoningChainItem && (
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/60 bg-muted/20 px-3.5 py-1.5 text-[11px]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/60 bg-muted/20 px-3.5 py-1.5 text-micro">
           <div className="flex min-w-0 items-center gap-2 text-muted-foreground">
-            <GitBranch className="h-3.5 w-3.5 shrink-0 text-sky-500" />
-            <span className="truncate font-mono text-[10.5px] tabular-nums">
+            <GitBranch className="h-3.5 w-3.5 shrink-0 text-info" />
+            <span className="truncate font-mono text-micro tabular-nums">
               {reasoningChainItem.decisionCount} decision{reasoningChainItem.decisionCount === 1 ? '' : 's'}
               {reasoningChainItem.correctionCount > 0
                 ? ` · ${reasoningChainItem.correctionCount} self-correction${reasoningChainItem.correctionCount === 1 ? '' : 's'}`
@@ -390,7 +390,7 @@ export function MissionBlock({ run, live }: { run: RunDTO; live: boolean }) {
           <button
             type="button"
             onClick={() => openReasoningForChain(reasoningChainItem.id)}
-            className="shrink-0 font-mono text-[10.5px] font-medium text-sky-600 transition-colors hover:underline dark:text-sky-400"
+            className="shrink-0 font-mono text-micro font-medium text-info transition-colors hover:underline "
           >
             Inspect chain
           </button>
@@ -398,11 +398,11 @@ export function MissionBlock({ run, live }: { run: RunDTO; live: boolean }) {
       )}
 
       {open && (
-        <div className="space-y-4 border-t border-white/[0.06] p-4">
+        <div className="space-y-4 border-t border-foreground/8 p-4">
           {/* planning state */}
           {events.length === 0 && (
-            <div className="flex items-center gap-2.5 text-[13px] text-muted-foreground">
-              <Loader2 className="h-4 w-4 animate-spin text-zinc-400" />
+            <div className="flex items-center gap-2.5 text-ui text-muted-foreground">
+              <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
               <span className="blink-cursor">Analyzing task and selecting capabilities</span>
             </div>
           )}
@@ -411,8 +411,8 @@ export function MissionBlock({ run, live }: { run: RunDTO; live: boolean }) {
           {analysisData && (
             <div className="space-y-3">
               <div className="flex items-start gap-2.5">
-                <Cpu className="mt-0.5 h-4 w-4 shrink-0 text-zinc-400" />
-                <p className="text-[13px] leading-relaxed text-zinc-300">{analysisData.analysis}</p>
+                <Cpu className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
+                <p className="text-ui leading-relaxed text-foreground/85">{analysisData.analysis}</p>
               </div>
 
               {/* capability chips */}
@@ -426,9 +426,9 @@ export function MissionBlock({ run, live }: { run: RunDTO; live: boolean }) {
                         <span
                           key={i}
                           title={d.reason}
-                          className="inline-flex max-w-full items-center gap-1.5 rounded border border-white/[0.08] bg-white/[0.04] px-2 py-1 text-[10.5px] font-mono text-zinc-300"
+                          className="inline-flex max-w-full items-center gap-1.5 rounded border border-foreground/8 bg-foreground/4 px-2 py-1 text-micro font-mono text-foreground/85"
                         >
-                          <span className="terminal-label text-[8px] text-muted-foreground/80">{CAP_LABELS[d.type] ?? 'CAP'}</span>
+                          <span className="terminal-label text-micro text-muted-foreground">{CAP_LABELS[d.type] ?? 'CAP'}</span>
                           <span className="truncate">{d.name}</span>
                         </span>
                       )
@@ -438,28 +438,28 @@ export function MissionBlock({ run, live }: { run: RunDTO; live: boolean }) {
 
               {/* plan checklist */}
               {steps.length > 0 && (
-                <div className="rounded-lg border border-white/[0.06] bg-black/20 p-3">
-                  <div className="terminal-label mb-2 text-[9px] text-muted-foreground/70">plan</div>
+                <div className="rounded-lg border border-foreground/8 bg-nx-deep/50 p-3">
+                  <div className="terminal-label mb-2 text-micro text-muted-foreground">plan</div>
                   <ol className="space-y-1.5">
                     {steps.map((s, i) => {
                       const done = doneStepIds.has(s.id)
                       const active = startedStepIds.has(s.id) && !done
                       return (
-                        <li key={s.id} className="flex items-start gap-2.5 text-[12.5px]">
+                        <li key={s.id} className="flex items-start gap-2.5 text-ui">
                           {done ? (
-                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-zinc-500" />
+                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
                           ) : active ? (
-                            <Loader2 className="mt-0.5 h-4 w-4 shrink-0 animate-spin text-zinc-300" />
+                            <Loader2 className="mt-0.5 h-4 w-4 shrink-0 animate-spin text-foreground/85" />
                           ) : (
-                            <CircleDashed className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground/40" />
+                            <CircleDashed className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
                           )}
                           <div className="min-w-0 flex-1">
-                            <span className={cn('leading-snug', done ? 'text-zinc-500' : active ? 'text-foreground' : 'text-muted-foreground')}>
-                              <span className="font-mono text-[10px] text-muted-foreground/60 mr-1.5">{String(i + 1).padStart(2, '0')}</span>
+                            <span className={cn('leading-snug', done ? 'text-muted-foreground' : active ? 'text-foreground' : 'text-muted-foreground')}>
+                              <span className="font-mono text-micro text-muted-foreground mr-1.5">{String(i + 1).padStart(2, '0')}</span>
                               {s.description}
                             </span>
                             {s.assignee !== 'Lead Agent' && s.assignee !== 'Eva' && (
-                              <Badge variant="outline" className="ml-2 h-4 border-white/[0.1] bg-white/[0.04] px-1.5 text-[9px] text-zinc-300">
+                              <Badge variant="outline" className="ml-2 h-4 border-foreground/10 bg-foreground/4 px-1.5 text-micro text-foreground/85">
                                 <UserRound className="mr-1 h-2.5 w-2.5" /> {s.assignee}
                               </Badge>
                             )}
@@ -475,16 +475,16 @@ export function MissionBlock({ run, live }: { run: RunDTO; live: boolean }) {
 
           {/* live feed */}
           {feed.length > 0 && (
-            <div className="space-y-2.5 border-l-2 border-white/[0.07] pl-3.5 ml-1">
+            <div className="space-y-2.5 border-l-2 border-foreground/8 pl-3.5 ml-1">
               {feed.map((f, i) => {
                 if (f.kind === 'thought') {
                   const d = evData<{ actor: string; text: string }>(f.e)
                   return (
-                    <div key={i} className="flex items-start gap-2 text-[12px]">
-                      <ChevronRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground/50" />
+                    <div key={i} className="flex items-start gap-2 text-xs">
+                      <ChevronRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                       <span className="text-muted-foreground">
-                        <span className="font-mono text-[10.5px] text-zinc-400">{d.actor}</span>
-                        <span className="mx-1.5 text-muted-foreground/40">·</span>
+                        <span className="font-mono text-micro text-muted-foreground">{d.actor}</span>
+                        <span className="mx-1.5 text-muted-foreground">·</span>
                         {d.text}
                       </span>
                     </div>
@@ -493,11 +493,11 @@ export function MissionBlock({ run, live }: { run: RunDTO; live: boolean }) {
                 if (f.kind === 'subagent') {
                   const d = evData<{ name: string; role: string }>(f.e)
                   return (
-                    <div key={i} className="flex items-start gap-2.5 rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-2">
-                      <UserRound className="mt-0.5 h-4 w-4 shrink-0 text-zinc-400" />
+                    <div key={i} className="flex items-start gap-2.5 rounded-lg border border-foreground/8 bg-foreground/3 px-3 py-2">
+                      <UserRound className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
                       <div className="min-w-0">
-                        <div className="terminal-label text-[9px] text-zinc-400">subagent — {d.name}</div>
-                        <p className="text-[12px] text-zinc-300">{d.role}</p>
+                        <div className="terminal-label text-micro text-muted-foreground">subagent — {d.name}</div>
+                        <p className="text-xs text-foreground/85">{d.role}</p>
                       </div>
                     </div>
                   )
@@ -505,11 +505,11 @@ export function MissionBlock({ run, live }: { run: RunDTO; live: boolean }) {
                 if (f.kind === 'memory') {
                   const d = evData<{ content: string; type: string }>(f.e)
                   return (
-                    <div key={i} className="flex items-start gap-2.5 rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-2">
-                      <Brain className="mt-0.5 h-4 w-4 shrink-0 text-zinc-400" />
+                    <div key={i} className="flex items-start gap-2.5 rounded-lg border border-foreground/8 bg-foreground/3 px-3 py-2">
+                      <Brain className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
                       <div className="min-w-0">
-                        <div className="terminal-label text-[9px] text-zinc-400">memory saved [{d.type}]</div>
-                        <p className="text-[12px] text-zinc-300">{d.content}</p>
+                        <div className="terminal-label text-micro text-muted-foreground">memory saved [{d.type}]</div>
+                        <p className="text-xs text-foreground/85">{d.content}</p>
                       </div>
                     </div>
                   )
@@ -517,13 +517,13 @@ export function MissionBlock({ run, live }: { run: RunDTO; live: boolean }) {
                 if (f.kind === 'brain') {
                   const d = evData<{ note?: string; recalled?: number; lessons?: number }>(f.e)
                   return (
-                    <div key={i} className="flex items-start gap-2.5 rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-2">
-                      <Brain className="mt-0.5 h-4 w-4 shrink-0 text-zinc-400" />
+                    <div key={i} className="flex items-start gap-2.5 rounded-lg border border-foreground/8 bg-foreground/3 px-3 py-2">
+                      <Brain className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
                       <div className="min-w-0">
-                        <div className="terminal-label text-[9px] text-zinc-400">
+                        <div className="terminal-label text-micro text-muted-foreground">
                           {f.e.type === 'coach' ? 'coach — lessons applied' : 'nexus brain — memory recalled'}
                         </div>
-                        <p className="text-[12px] text-zinc-300">
+                        <p className="text-xs text-foreground/85">
                           {f.e.type === 'coach'
                             ? `${d.lessons ?? 0} lesson${(d.lessons ?? 0) === 1 ? '' : 's'} from past missions injected into this plan`
                             : d.note ?? `${d.recalled ?? 0} memories recalled`}
@@ -535,9 +535,9 @@ export function MissionBlock({ run, live }: { run: RunDTO; live: boolean }) {
                 if (f.kind === 'error') {
                   const d = evData<{ message: string }>(f.e)
                   return (
-                    <div key={i} className="flex items-start gap-2.5 rounded-lg border border-red-400/25 bg-red-400/6 px-3 py-2">
-                      <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-red-300" />
-                      <p className="text-[12px] text-red-200">{d.message}</p>
+                    <div key={i} className="flex items-start gap-2.5 rounded-lg border border-danger/25 bg-danger/6 px-3 py-2">
+                      <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-danger" />
+                      <p className="text-xs text-danger">{d.message}</p>
                     </div>
                   )
                 }
@@ -554,9 +554,9 @@ export function MissionBlock({ run, live }: { run: RunDTO; live: boolean }) {
                   return (
                     <div key={i} className="space-y-2">
                       {!rd && (
-                        <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
+                        <div className="flex items-center gap-2 text-micro text-muted-foreground">
                           <Wrench className="h-3.5 w-3.5" />
-                          <span className="font-mono text-zinc-300">Generate Image</span>
+                          <span className="font-mono text-foreground/85">Generate Image</span>
                           <span>via {d.actor}</span>
                         </div>
                       )}
@@ -564,12 +564,12 @@ export function MissionBlock({ run, live }: { run: RunDTO; live: boolean }) {
                         isWorking ? (
                           <ImageGeneratingCard prompt={imagePrompt} size={String(d.args?.size ?? '')} />
                         ) : (
-                          <div className="rounded-lg border border-white/[0.08] bg-black/25 px-3 py-2.5 text-[12px] text-muted-foreground">
+                          <div className="rounded-lg border border-foreground/8 bg-nx-deep/50 px-3 py-2.5 text-xs text-muted-foreground">
                             Image generation was interrupted before completing.
                           </div>
                         )
                       ) : (
-                        <div className="rounded-lg border border-red-400/25 bg-red-400/6 px-3 py-2.5 text-[12px] text-red-200">
+                        <div className="rounded-lg border border-danger/25 bg-danger/6 px-3 py-2.5 text-xs text-danger">
                           Image generation failed — {rd.summary}
                         </div>
                       )}
@@ -578,34 +578,34 @@ export function MissionBlock({ run, live }: { run: RunDTO; live: boolean }) {
                 }
 
                 return (
-                  <div key={i} className="rounded-lg border border-white/[0.08] bg-white/[0.02] overflow-hidden">
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-white/[0.06] bg-white/[0.03] px-3 py-1.5">
-                      <Wrench className="h-3.5 w-3.5 text-zinc-400" />
-                      <span className="font-mono text-[11px] text-zinc-200">{d.toolName ?? d.tool}</span>
-                      <span className="text-[10px] text-muted-foreground">via {d.actor}</span>
+                  <div key={i} className="rounded-lg border border-foreground/8 bg-foreground/2 overflow-hidden">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-foreground/8 bg-foreground/3 px-3 py-1.5">
+                      <Wrench className="h-3.5 w-3.5 text-muted-foreground" />
+                      <span className="font-mono text-micro text-foreground">{d.toolName ?? d.tool}</span>
+                      <span className="text-micro text-muted-foreground">via {d.actor}</span>
                       <span className="ml-auto">
                         {!f.pair ? (
-                          <Loader2 className="h-3.5 w-3.5 animate-spin text-zinc-300" />
+                          <Loader2 className="h-3.5 w-3.5 animate-spin text-foreground/85" />
                         ) : rd?.ok ? (
-                          <Zap className="h-3.5 w-3.5 text-zinc-400" />
+                          <Zap className="h-3.5 w-3.5 text-muted-foreground" />
                         ) : (
-                          <ShieldAlert className="h-3.5 w-3.5 text-red-300" />
+                          <ShieldAlert className="h-3.5 w-3.5 text-danger" />
                         )}
                       </span>
                     </div>
                     <div className="px-3 py-2.5 space-y-2">
                       {isImageTool ? null : (
-                        <p className="font-mono text-[10.5px] text-muted-foreground truncate">
+                        <p className="font-mono text-micro text-muted-foreground truncate">
                           {JSON.stringify(d.args ?? {}).slice(0, 160)}
                         </p>
                       )}
                       {rd ? (
                         <>
-                          <p className="text-[11px] text-zinc-400">{rd.summary}</p>
+                          <p className="text-micro text-muted-foreground">{rd.summary}</p>
                           <ToolDisplay display={rd.display} />
                         </>
                       ) : (
-                        <p className="text-[11px] text-muted-foreground blink-cursor">executing</p>
+                        <p className="text-micro text-muted-foreground blink-cursor">executing</p>
                       )}
                     </div>
                   </div>

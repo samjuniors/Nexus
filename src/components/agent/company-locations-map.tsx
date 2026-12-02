@@ -41,35 +41,35 @@ const KIND_META: Record<
     pinBg: '#2563eb',
     pinBorder: '#1d4ed8',
     pinGlyph: '#ffffff',
-    dotClass: 'bg-blue-600',
+    dotClass: 'bg-info',
   },
   office: {
     label: 'Office',
     pinBg: '#0d9488',
     pinBorder: '#0f766e',
     pinGlyph: '#ffffff',
-    dotClass: 'bg-teal-600',
+    dotClass: 'bg-success',
   },
   warehouse: {
     label: 'Warehouse / Ops',
     pinBg: '#d97706',
     pinBorder: '#b45309',
     pinGlyph: '#ffffff',
-    dotClass: 'bg-amber-600',
+    dotClass: 'bg-warning',
   },
   client_hub: {
     label: 'Client Hub',
     pinBg: '#7c3aed',
     pinBorder: '#6d28d9',
     pinGlyph: '#ffffff',
-    dotClass: 'bg-violet-600',
+    dotClass: 'bg-eva',
   },
   market: {
     label: 'Target Market',
     pinBg: '#e11d48',
     pinBorder: '#be123c',
     pinGlyph: '#ffffff',
-    dotClass: 'bg-rose-600',
+    dotClass: 'bg-danger',
   },
 }
 
@@ -114,16 +114,16 @@ function CompanyLocationMarker({
         <InfoWindow anchor={marker} onCloseClick={onClose}>
           <div className="min-w-44 max-w-64 p-0.5 text-slate-900">
             <div className="text-xs font-semibold leading-snug">{location.label}</div>
-            <div className="mt-0.5 text-[10px] font-medium uppercase tracking-wider text-slate-500">
+            <div className="mt-0.5 text-micro font-medium uppercase tracking-wider text-slate-500">
               {meta.label}
             </div>
-            <p className="mt-1 text-[11px] leading-snug text-slate-700">{location.address}</p>
+            <p className="mt-1 text-micro leading-snug text-slate-700">{location.address}</p>
             {location.notes && (
-              <p className="mt-1 border-t border-slate-200 pt-1 text-[11px] text-slate-600">
+              <p className="mt-1 border-t border-slate-200 pt-1 text-micro text-slate-600">
                 {location.notes}
               </p>
             )}
-            <div className="mt-1 font-mono text-[10px] tabular-nums text-slate-400">
+            <div className="mt-1 font-mono text-micro tabular-nums text-slate-400">
               {location.lat.toFixed(5)}, {location.lng.toFixed(5)}
             </div>
           </div>
@@ -351,7 +351,7 @@ export function CompanyLocationsMap({
               {companyName} — Office &amp; Geographic Operations Map
             </h2>
           </div>
-          <div className="flex flex-wrap items-center gap-3 text-[11px] text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-3 text-micro text-muted-foreground">
             {(Object.keys(KIND_META) as CompanyLocationKind[]).map((k) => (
               <span key={k} className="inline-flex items-center gap-1.5">
                 <span className={cn('h-2 w-2 rounded-full', KIND_META[k].dotClass)} />
@@ -419,7 +419,7 @@ export function CompanyLocationsMap({
                   setLngStr(s.lng.toFixed(6))
                   setPlaceId(s.placeId)
                 }}
-                className="rounded-md border border-border bg-background px-2.5 py-1 text-[11px] text-foreground transition-colors hover:border-primary/40 hover:bg-primary/5"
+                className="rounded-md border border-border bg-background px-2.5 py-1 text-micro text-foreground transition-colors hover:border-primary/40 hover:bg-primary/5"
               >
                 {s.formattedAddress}
               </button>
@@ -482,11 +482,11 @@ export function CompanyLocationsMap({
                 Interactive Google Map Ready to Activate
               </h3>
               <p className="mt-1.5 max-w-md text-xs leading-relaxed text-muted-foreground">
-                Configure <code className="rounded bg-muted px-1 py-0.5 font-mono text-[11px]">NEXT_PUBLIC_GOOGLE_MAPS_API_KEY</code> in your environment to render interactive Google Maps with Advanced Markers, click-to-pin, and address geocoding. You can still record and manage company locations on the right.
+                Configure <code className="rounded bg-muted px-1 py-0.5 font-mono text-micro">NEXT_PUBLIC_GOOGLE_MAPS_API_KEY</code> in your environment to render interactive Google Maps with Advanced Markers, click-to-pin, and address geocoding. You can still record and manage company locations on the right.
               </p>
             </div>
           )}
-          <div className="flex items-center justify-between border-t border-border bg-muted/20 px-3.5 py-2 text-[11px] text-muted-foreground">
+          <div className="flex items-center justify-between border-t border-border bg-muted/20 px-3.5 py-2 text-micro text-muted-foreground">
             <span>
               {MAPS_BROWSER_API_KEY
                 ? 'Click anywhere on the map to capture coordinates, or search an address above.'
@@ -510,7 +510,7 @@ export function CompanyLocationsMap({
             </div>
 
             <div className="space-y-1">
-              <Label htmlFor="loc-label" className="text-[11px]">
+              <Label htmlFor="loc-label" className="text-micro">
                 Site Name
               </Label>
               <Input
@@ -525,7 +525,7 @@ export function CompanyLocationsMap({
 
             <div className="grid grid-cols-2 gap-2">
               <div className="space-y-1">
-                <Label htmlFor="loc-kind" className="text-[11px]">
+                <Label htmlFor="loc-kind" className="text-micro">
                   Category
                 </Label>
                 <select
@@ -542,7 +542,7 @@ export function CompanyLocationsMap({
                 </select>
               </div>
               <div className="space-y-1">
-                <Label htmlFor="loc-notes" className="text-[11px]">
+                <Label htmlFor="loc-notes" className="text-micro">
                   Team / Notes
                 </Label>
                 <Input
@@ -556,7 +556,7 @@ export function CompanyLocationsMap({
             </div>
 
             <div className="space-y-1">
-              <Label htmlFor="loc-address" className="text-[11px]">
+              <Label htmlFor="loc-address" className="text-micro">
                 Address
               </Label>
               <Input
@@ -570,7 +570,7 @@ export function CompanyLocationsMap({
 
             <div className="grid grid-cols-2 gap-2">
               <div className="space-y-1">
-                <Label htmlFor="loc-lat" className="text-[11px]">
+                <Label htmlFor="loc-lat" className="text-micro">
                   Latitude
                 </Label>
                 <Input
@@ -587,7 +587,7 @@ export function CompanyLocationsMap({
                 />
               </div>
               <div className="space-y-1">
-                <Label htmlFor="loc-lng" className="text-[11px]">
+                <Label htmlFor="loc-lng" className="text-micro">
                   Longitude
                 </Label>
                 <Input
@@ -623,7 +623,7 @@ export function CompanyLocationsMap({
                 <Building2 className="h-3.5 w-3.5 text-primary" />
                 <span>Saved Sites</span>
               </div>
-              <span className="font-mono text-[10.5px] tabular-nums text-muted-foreground">
+              <span className="font-mono text-micro tabular-nums text-muted-foreground">
                 {locations.length}
               </span>
             </div>
@@ -656,10 +656,10 @@ export function CompanyLocationsMap({
                           <span className={cn('h-2 w-2 shrink-0 rounded-full', meta.dotClass)} />
                           <span className="truncate">{loc.label}</span>
                         </div>
-                        <div className="mt-0.5 truncate text-[11px] text-muted-foreground">
+                        <div className="mt-0.5 truncate text-micro text-muted-foreground">
                           {loc.address}
                         </div>
-                        <div className="mt-0.5 font-mono text-[10px] tabular-nums text-muted-foreground/80">
+                        <div className="mt-0.5 font-mono text-micro tabular-nums text-muted-foreground">
                           {meta.label} · {loc.lat.toFixed(4)}, {loc.lng.toFixed(4)}
                         </div>
                       </button>

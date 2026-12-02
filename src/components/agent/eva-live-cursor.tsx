@@ -55,16 +55,16 @@ export function EvaLiveCursor() {
       {cursor.clicking && (
         <span
           key={pulseKey}
-          className="absolute -top-3 -left-3 h-7 w-7 animate-ping rounded-full border-2 border-sky-400/80 bg-sky-400/20"
+          className="absolute -top-3 -left-3 h-7 w-7 animate-ping rounded-full border-2 border-info/80 bg-info/20"
         />
       )}
 
       {/* Pointer arrow */}
-      <MousePointer2 className="h-5 w-5 -translate-x-0.5 -translate-y-0.5 fill-sky-400 text-zinc-950 drop-shadow-[0_2px_6px_rgba(56,189,248,0.65)]" />
+      <MousePointer2 className="h-5 w-5 -translate-x-0.5 -translate-y-0.5 fill-info text-foreground drop-shadow-[0_2px_6px_rgba(56,189,248,0.65)]" />
 
       {/* Crisp actor & action tag */}
-      <div className="mt-1 ml-3 inline-flex items-center gap-1.5 rounded-md border border-sky-400/40 bg-zinc-950/92 px-2 py-0.5 font-mono text-[10.5px] font-medium whitespace-nowrap text-sky-200 shadow-lg">
-        <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
+      <div className="mt-1 ml-3 inline-flex items-center gap-1.5 rounded-md border border-info/40 bg-nx-deep/92 px-2 py-0.5 font-mono text-micro font-medium whitespace-nowrap text-info shadow-lg">
+        <span className="h-1.5 w-1.5 rounded-full bg-info" />
         <span>{cursor.label || cursor.actor || 'Eva'}</span>
       </div>
     </div>

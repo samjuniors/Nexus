@@ -118,9 +118,9 @@ function NavButton({
       title={collapsed ? item.label : undefined}
       aria-label={item.label}
       className={cn(
-        'group flex w-full items-center rounded-lg border text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+        'group flex w-full items-center rounded-lg border text-ui transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
         collapsed ? 'justify-center px-0 py-2' : 'gap-2.5 px-2.5 py-2',
-        !collapsed && indented && 'ml-2.5 w-[calc(100%-0.625rem)] py-1.5 text-[12.5px]',
+        !collapsed && indented && 'ml-2.5 w-[calc(100%-0.625rem)] py-1.5 text-ui',
         active
           ? 'border-primary/25 bg-primary/10 font-medium text-foreground'
           : 'border-transparent text-muted-foreground hover:bg-muted/60 hover:text-foreground'
@@ -129,7 +129,7 @@ function NavButton({
       <Icon className={cn('h-4 w-4 shrink-0', active && 'text-primary')} />
       {!collapsed && <span className="flex-1 truncate text-left">{item.label}</span>}
       {!collapsed && badge !== undefined && badge > 0 && (
-        <span className="font-mono text-[10px] tabular-nums text-muted-foreground">
+        <span className="font-mono text-micro tabular-nums text-muted-foreground">
           {badge}
         </span>
       )}
@@ -143,7 +143,7 @@ function SectionHeading({ label, collapsed }: { label: string; collapsed: boolea
   }
   return (
     <div className="px-2.5 pt-3.5 pb-1">
-      <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground/70">
+      <span className="text-micro font-medium uppercase tracking-wider text-muted-foreground">
         {label}
       </span>
     </div>
@@ -221,10 +221,10 @@ export function Sidebar({ onOpenCommandPalette }: { onOpenCommandPalette?: () =>
           </div>
           {!collapsed && (
             <div className="min-w-0">
-              <div className="truncate text-[13.5px] font-semibold tracking-tight text-foreground">
+              <div className="truncate text-ui font-semibold tracking-tight text-foreground">
                 Nexus
               </div>
-              <div className="truncate font-mono text-[9.5px] text-muted-foreground">
+              <div className="truncate font-mono text-micro text-muted-foreground">
                 {brainConnected ? 'overlay active' : 'spine mode'}
               </div>
             </div>
@@ -253,7 +253,7 @@ export function Sidebar({ onOpenCommandPalette }: { onOpenCommandPalette?: () =>
             onClick={onOpenCommandPalette}
             title="Command Bar (⌘K)"
             className={cn(
-              'flex w-full items-center rounded-lg border border-border/70 bg-background/40 text-[12px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground',
+              'flex w-full items-center rounded-lg border border-border/70 bg-background/40 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground',
               collapsed ? 'justify-center py-2' : 'gap-2.5 px-2.5 py-1.5'
             )}
           >
@@ -261,7 +261,7 @@ export function Sidebar({ onOpenCommandPalette }: { onOpenCommandPalette?: () =>
             {!collapsed && (
               <>
                 <span className="flex-1 truncate text-left">Quick command</span>
-                <kbd className="font-mono text-[9.5px] text-muted-foreground/80">⌘K</kbd>
+                <kbd className="font-mono text-micro text-muted-foreground">⌘K</kbd>
               </>
             )}
           </button>
@@ -273,7 +273,7 @@ export function Sidebar({ onOpenCommandPalette }: { onOpenCommandPalette?: () =>
           aria-pressed={layoutMode === 'focus'}
           title="Instant Voice Focus mode"
           className={cn(
-            'flex w-full items-center rounded-lg border text-[12.5px] font-medium transition-colors',
+            'flex w-full items-center rounded-lg border text-ui font-medium transition-colors',
             collapsed ? 'justify-center py-2' : 'gap-2.5 px-2.5 py-2',
             layoutMode === 'focus'
               ? 'border-nx-accent/40 bg-nx-accent/12 text-nx-accent'
@@ -284,7 +284,7 @@ export function Sidebar({ onOpenCommandPalette }: { onOpenCommandPalette?: () =>
           {!collapsed && (
             <>
               <span className="flex-1 truncate text-left">Voice Focus</span>
-              <span className="font-mono text-[9.5px] text-muted-foreground">
+              <span className="font-mono text-micro text-muted-foreground">
                 {layoutMode === 'focus' ? 'On' : 'Zen'}
               </span>
             </>
@@ -314,7 +314,7 @@ export function Sidebar({ onOpenCommandPalette }: { onOpenCommandPalette?: () =>
             onClick={() => customizeStore.toggle()}
             aria-expanded={customizeOpen || customizeActive}
             className={cn(
-              'flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-[12px] transition-colors',
+              'flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors',
               customizeActive ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
             )}
           >
@@ -322,7 +322,7 @@ export function Sidebar({ onOpenCommandPalette }: { onOpenCommandPalette?: () =>
               className={cn('h-3.5 w-3.5 transition-transform', !(customizeOpen || customizeActive) && '-rotate-90')}
             />
             <span className="flex-1 text-left">Capabilities</span>
-            <span className="font-mono text-[10px] tabular-nums text-muted-foreground">
+            <span className="font-mono text-micro tabular-nums text-muted-foreground">
               {(badges.tools ?? 0) + (badges.plugins ?? 0)}
             </span>
           </button>
@@ -364,7 +364,7 @@ export function Sidebar({ onOpenCommandPalette }: { onOpenCommandPalette?: () =>
               title={collapsed ? title : undefined}
               aria-label={title}
               className={cn(
-                'relative flex w-full items-center rounded-lg border text-[12.5px] transition-colors',
+                'relative flex w-full items-center rounded-lg border text-ui transition-colors',
                 collapsed ? 'justify-center py-2' : 'gap-2.5 px-2.5 py-2',
                 active
                   ? 'border-nx-accent/35 bg-nx-accent/10 font-medium text-nx-accent'
@@ -376,15 +376,15 @@ export function Sidebar({ onOpenCommandPalette }: { onOpenCommandPalette?: () =>
               {!collapsed && count > 0 && (
                 <span
                   className={cn(
-                    'font-mono text-[10px] tabular-nums',
-                    mode === 'permissions' ? 'text-amber-600 dark:text-amber-400' : 'text-muted-foreground'
+                    'font-mono text-micro tabular-nums',
+                    mode === 'permissions' ? 'text-warning' : 'text-muted-foreground'
                   )}
                 >
                   {count}
                 </span>
               )}
               {collapsed && mode === 'permissions' && pendingPermissions > 0 && (
-                <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-amber-500" />
+                <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-warning" />
               )}
             </button>
           )

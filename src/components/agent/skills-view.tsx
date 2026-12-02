@@ -135,20 +135,20 @@ export function SkillsView() {
               <Button
                 size="sm"
                 variant="outline"
-                className="h-8 gap-1.5 border-white/10 bg-transparent px-2.5 text-[11.5px]"
+                className="h-8 gap-1.5 border-foreground/10 bg-transparent px-2.5 text-xs"
                 disabled={restoreBusy}
                 onClick={() => void restoreDefaults()}
               >
                 {restoreBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Undo2 className="h-3.5 w-3.5" />}
                 Restore defaults
               </Button>
-              <Button size="sm" className="h-8 gap-1.5 px-2.5 text-[11.5px]" onClick={() => setCreateOpen(true)}>
+              <Button size="sm" className="h-8 gap-1.5 px-2.5 text-xs" onClick={() => setCreateOpen(true)}>
                 <Plus className="h-3.5 w-3.5" />
                 New skill
               </Button>
             </div>
           </div>
-          <p className="text-[13px] text-muted-foreground">
+          <p className="text-ui text-muted-foreground">
             Knowledge packs. When a task matches a skill, the agent automatically loads it — just like a human
             expert pulling out the right playbook. Uninstalled defaults can be restored or reinstalled from the
             Marketplace.
@@ -163,12 +163,12 @@ export function SkillsView() {
                 key={s.id}
                 className={cn(
                   'rounded-xl border p-4 transition-colors',
-                  s.enabled ? 'border-white/10 bg-card' : 'border-white/6 bg-black/20 opacity-60'
+                  s.enabled ? 'border-foreground/10 bg-card' : 'border-foreground/8 bg-nx-deep/50 opacity-60'
                 )}
               >
                 <div className="flex items-start justify-between gap-2">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.1] bg-white/[0.04]">
-                    <Icon className="h-4.5 w-4.5 text-zinc-300" />
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-foreground/10 bg-foreground/4">
+                    <Icon className="h-4.5 w-4.5 text-foreground/85" />
                   </div>
                   <div className="flex items-center gap-2.5">
                     <Switch
@@ -178,7 +178,7 @@ export function SkillsView() {
                       aria-label={`Toggle ${s.name}`}
                     />
                     <button
-                      className="text-muted-foreground transition-colors hover:text-red-300 disabled:opacity-40"
+                      className="text-muted-foreground transition-colors hover:text-danger disabled:opacity-40"
                       disabled={busyId === s.id}
                       onClick={() => setConfirm({ id: s.id, name: s.name })}
                       aria-label={`Uninstall ${s.name}`}
@@ -188,13 +188,13 @@ export function SkillsView() {
                   </div>
                 </div>
                 <h3 className="mt-3 text-sm font-medium">{s.name}</h3>
-                <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">{s.description}</p>
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{s.description}</p>
                 <div className="mt-3 flex items-center justify-between">
-                  <Badge variant="outline" className="h-4 px-1.5 text-[9px] border-white/15 bg-white/5 text-muted-foreground">
+                  <Badge variant="outline" className="h-4 px-1.5 text-micro border-foreground/15 bg-foreground/5 text-muted-foreground">
                     {s.category}
                   </Badge>
-                  <span className="inline-flex items-center gap-1 text-[10.5px] text-muted-foreground">
-                    <Zap className="h-3 w-3 text-zinc-400" /> loaded {s.usageCount}×
+                  <span className="inline-flex items-center gap-1 text-micro text-muted-foreground">
+                    <Zap className="h-3 w-3 text-muted-foreground" /> loaded {s.usageCount}×
                   </span>
                 </div>
               </div>
@@ -217,7 +217,7 @@ export function SkillsView() {
                   <Button
                     size="sm"
                     variant="outline"
-                    className="h-8 gap-1.5 border-white/10 bg-transparent text-xs"
+                    className="h-8 gap-1.5 border-foreground/10 bg-transparent text-xs"
                     disabled={restoreBusy}
                     onClick={() => void restoreDefaults()}
                   >
@@ -227,7 +227,7 @@ export function SkillsView() {
                   <Button
                     size="sm"
                     variant="outline"
-                    className="h-8 gap-1.5 border-white/10 bg-transparent text-xs"
+                    className="h-8 gap-1.5 border-foreground/10 bg-transparent text-xs"
                     onClick={() => setTab('marketplace')}
                   >
                     <Store className="h-3.5 w-3.5" />
@@ -242,7 +242,7 @@ export function SkillsView() {
 
       {/* uninstall confirm */}
       <AlertDialog open={confirm !== null} onOpenChange={(open) => !open && setConfirm(null)}>
-        <AlertDialogContent className="border-white/10 bg-card">
+        <AlertDialogContent className="border-foreground/10 bg-card">
           <AlertDialogHeader>
             <AlertDialogTitle>Remove skill {confirm?.name}?</AlertDialogTitle>
             <AlertDialogDescription>
@@ -251,8 +251,8 @@ export function SkillsView() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel className="border-white/10 bg-transparent">Cancel</AlertDialogCancel>
-            <AlertDialogAction className="gap-1.5 bg-red-500/90 text-white hover:bg-red-500" onClick={() => void remove()}>
+            <AlertDialogCancel className="border-foreground/10 bg-transparent">Cancel</AlertDialogCancel>
+            <AlertDialogAction className="gap-1.5 bg-danger/90 text-status-foreground hover:bg-danger" onClick={() => void remove()}>
               <Trash2 className="h-3.5 w-3.5" />
               Remove
             </AlertDialogAction>
@@ -262,7 +262,7 @@ export function SkillsView() {
 
       {/* create skill dialog */}
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
-        <DialogContent className="border-white/10 bg-card sm:max-w-lg">
+        <DialogContent className="border-foreground/10 bg-card sm:max-w-lg">
           <DialogHeader>
             <DialogTitle>Create a custom skill</DialogTitle>
             <DialogDescription>
@@ -271,34 +271,34 @@ export function SkillsView() {
           </DialogHeader>
           <div className="space-y-3.5">
             <div className="space-y-1.5">
-              <Label htmlFor="skill-name" className="text-[12px]">Name</Label>
+              <Label htmlFor="skill-name" className="text-xs">Name</Label>
               <Input
                 id="skill-name"
                 value={form.name}
                 onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                 placeholder="e.g. SEO Optimizer"
-                className="border-white/10 bg-black/40 text-[13px] focus-visible:ring-primary/40"
+                className="border-foreground/10 bg-nx-deep/70 text-ui focus-visible:ring-primary/40"
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="skill-desc" className="text-[12px]">Description</Label>
+              <Label htmlFor="skill-desc" className="text-xs">Description</Label>
               <Input
                 id="skill-desc"
                 value={form.description}
                 onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
                 placeholder="What this skill helps with"
-                className="border-white/10 bg-black/40 text-[13px] focus-visible:ring-primary/40"
+                className="border-foreground/10 bg-nx-deep/70 text-ui focus-visible:ring-primary/40"
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="skill-prompt" className="text-[12px]">Prompt</Label>
+              <Label htmlFor="skill-prompt" className="text-xs">Prompt</Label>
               <Textarea
                 id="skill-prompt"
                 value={form.prompt}
                 onChange={(e) => setForm((f) => ({ ...f, prompt: e.target.value }))}
                 placeholder="Expertise the agent should apply when this skill is loaded…"
                 rows={5}
-                className="resize-y border-white/10 bg-black/40 font-mono text-[11.5px] focus-visible:ring-primary/40"
+                className="resize-y border-foreground/10 bg-nx-deep/70 font-mono text-xs focus-visible:ring-primary/40"
               />
             </div>
           </div>

@@ -421,7 +421,7 @@ export function OrgView() {
     const nodes = childrenMap.get(parentId) ?? []
     if (nodes.length === 0) return null
     return (
-      <div className={cn('space-y-2', depth > 0 && 'ml-5 border-l border-white/[0.08] pl-4')}>
+      <div className={cn('space-y-2', depth > 0 && 'ml-5 border-l border-foreground/8 pl-4')}>
         {nodes.map((emp) => {
           const isSelected = selected?.id === emp.id
           const reports = childrenMap.get(emp.id) ?? []
@@ -437,7 +437,7 @@ export function OrgView() {
                   'flex w-full items-center gap-3 rounded-xl border p-3 text-left transition-colors',
                   isSelected
                     ? 'border-primary/40 bg-primary/10'
-                    : 'border-white/[0.08] bg-black/25 hover:border-white/[0.16] hover:bg-white/[0.03]'
+                    : 'border-foreground/8 bg-nx-deep/50 hover:border-foreground/16 hover:bg-foreground/3'
                 )}
               >
                 <MochiEyes
@@ -455,33 +455,33 @@ export function OrgView() {
                 />
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-[13px] font-medium text-zinc-100">{emp.name}</span>
+                    <span className="text-ui font-medium text-foreground">{emp.name}</span>
                     <Badge
                       variant="outline"
-                      className="h-4 border-white/15 bg-white/[0.04] px-1.5 text-[9.5px] text-zinc-300"
+                      className="h-4 border-foreground/15 bg-foreground/4 px-1.5 text-micro text-foreground/85"
                     >
                       {emp.kind}
                     </Badge>
                     <Badge
                       variant="outline"
                       className={cn(
-                        'h-4 px-1.5 text-[9.5px]',
+                        'h-4 px-1.5 text-micro',
                         emp.status === 'active'
-                          ? 'border-emerald-400/25 bg-emerald-400/10 text-emerald-300'
-                          : 'border-amber-400/25 bg-amber-400/10 text-amber-300'
+                          ? 'border-success/25 bg-success/10 text-success'
+                          : 'border-warning/25 bg-warning/10 text-warning'
                       )}
                     >
                       {emp.status}
                     </Badge>
                   </div>
-                  <div className="mt-0.5 truncate text-[11.5px] text-muted-foreground">
+                  <div className="mt-0.5 truncate text-xs text-muted-foreground">
                     {emp.title} · {emp.department}
                   </div>
                 </div>
-                <div className="shrink-0 text-right font-mono text-[10.5px] tabular-nums text-muted-foreground">
+                <div className="shrink-0 text-right font-mono text-micro tabular-nums text-muted-foreground">
                   <div>{emp.tasksCompleted} tasks</div>
                   {reports.length > 0 && (
-                    <div className="text-[9.5px] text-zinc-500">{reports.length} reports</div>
+                    <div className="text-micro text-muted-foreground">{reports.length} reports</div>
                   )}
                 </div>
               </button>
@@ -502,11 +502,11 @@ export function OrgView() {
             <div className="flex items-center gap-2.5">
               <Users className="h-5 w-5 text-primary" />
               <h1 className="text-lg font-semibold tracking-tight">AI Organization &amp; Bots</h1>
-              <Badge variant="outline" className="border-white/15 bg-white/[0.04] font-mono text-[10px]">
+              <Badge variant="outline" className="border-foreground/15 bg-foreground/4 font-mono text-micro">
                 {stats.activeCount} active
               </Badge>
             </div>
-            <p className="mt-1 text-[13px] text-muted-foreground">
+            <p className="mt-1 text-ui text-muted-foreground">
               Persistent AI employees, subagents, and autonomous bots under Eva (Lead Agent). Eva &amp; subagents can review, hire, or spin up new bots automatically based on task needs.
             </p>
           </div>
@@ -514,7 +514,7 @@ export function OrgView() {
             <Button
               size="sm"
               variant="outline"
-              className="gap-1.5 border-white/15 bg-white/[0.04] text-xs"
+              className="gap-1.5 border-foreground/15 bg-foreground/4 text-xs"
               disabled={reviewing}
               onClick={() => void handleReviewOrg()}
             >
@@ -547,7 +547,7 @@ export function OrgView() {
                   <ShieldCheck className="h-4 w-4 text-primary" />
                   <h2 className="text-sm font-semibold">Eva Org Review — {reviewResult.scopeLabel}</h2>
                 </div>
-                <p className="mt-0.5 text-[11.5px] text-muted-foreground">
+                <p className="mt-0.5 text-xs text-muted-foreground">
                   {reviewResult.review.active} active / {reviewResult.review.total} total ({reviewResult.review.employees} employees · {reviewResult.review.bots} bots · {reviewResult.review.subagents} subagents · {reviewResult.review.totalTasksCompleted} tasks)
                 </p>
               </div>
@@ -562,34 +562,34 @@ export function OrgView() {
               </Button>
             </div>
 
-            <div className="md-body rounded-lg border border-white/[0.08] bg-black/30 p-3 text-xs leading-relaxed text-zinc-200">
+            <div className="md-body rounded-lg border border-foreground/8 bg-nx-deep/70 p-3 text-xs leading-relaxed text-foreground">
               <Markdown>{reviewResult.assessment}</Markdown>
             </div>
 
             {reviewResult.review.recommendations.length > 0 && (
               <div className="space-y-2">
-                <div className="text-[11px] font-medium text-muted-foreground">
+                <div className="text-micro font-medium text-muted-foreground">
                   Recommended Hires &amp; Bots
                 </div>
                 <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                   {reviewResult.review.recommendations.map((rec) => (
                     <div
                       key={`${rec.suggestedKind}-${rec.suggestedName}`}
-                      className="flex flex-col justify-between gap-2 rounded-lg border border-white/[0.08] bg-black/25 p-3"
+                      className="flex flex-col justify-between gap-2 rounded-lg border border-foreground/8 bg-nx-deep/50 p-3"
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-medium text-zinc-100">{rec.suggestedName}</span>
-                          <Badge variant="outline" className="h-4 border-white/15 px-1.5 text-[9.5px]">
+                          <span className="text-xs font-medium text-foreground">{rec.suggestedName}</span>
+                          <Badge variant="outline" className="h-4 border-foreground/15 px-1.5 text-micro">
                             {rec.suggestedKind}
                           </Badge>
                         </div>
-                        <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">{rec.reason}</p>
+                        <p className="mt-1 text-micro leading-relaxed text-muted-foreground">{rec.reason}</p>
                       </div>
                       <Button
                         size="sm"
                         variant="outline"
-                        className="h-7 w-full gap-1 border-white/15 bg-white/[0.04] text-[11px]"
+                        className="h-7 w-full gap-1 border-foreground/15 bg-foreground/4 text-micro"
                         onClick={() => applyRecommendationToModal(rec)}
                       >
                         <UserPlus className="h-3 w-3" />
@@ -609,13 +609,13 @@ export function OrgView() {
             <div className="font-mono text-lg font-semibold tabular-nums text-foreground">
               {stats.activeCount} / {stats.total}
             </div>
-            <div className="text-[11px] text-muted-foreground">Active Agents &amp; Bots</div>
+            <div className="text-micro text-muted-foreground">Active Agents &amp; Bots</div>
           </div>
           <div className="rounded-xl border border-border bg-card/40 p-3.5">
             <div className="font-mono text-lg font-semibold tabular-nums text-foreground">
               {companySnapshot?.metrics.openTickets ?? 0}
             </div>
-            <div className="text-[11px] text-muted-foreground">
+            <div className="text-micro text-muted-foreground">
               Open Machine Tickets
               {(companySnapshot?.metrics.approvalPending ?? 0) > 0
                 ? ` · ${companySnapshot?.metrics.approvalPending} gate`
@@ -629,23 +629,19 @@ export function OrgView() {
                 {' '}/ ${companySnapshot?.metrics.monthlyBudgetUsd ?? 250}
               </span>
             </div>
-            <div className="text-[11px] text-muted-foreground">Monthly Company Spend</div>
+            <div className="text-micro text-muted-foreground">Monthly Company Spend</div>
           </div>
           <div className="rounded-xl border border-border bg-card/40 p-3.5">
             <div className="font-mono text-lg font-semibold tabular-nums text-foreground">
               {companySnapshot?.metrics.totalHeartbeats ?? 0}
             </div>
-            <div className="text-[11px] text-muted-foreground">Heartbeats Executed</div>
+            <div className="text-micro text-muted-foreground">Heartbeats Executed</div>
           </div>
         </div>
 
         {/* Paperclip Control Plane Sub-Tabs */}
-        <div
-          role="tablist"
-          aria-label="Paperclip company sections"
-          className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2"
-        >
-          <div className="flex flex-wrap items-center gap-1">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2">
+          <div role="tablist" aria-label="Paperclip company sections" className="flex flex-wrap items-center gap-1">
             {PAPERCLIP_SUBTABS.map(({ id, label, icon: Icon }) => {
               const active = companyTab === id
               return (
@@ -659,7 +655,7 @@ export function OrgView() {
                   className={cn(
                     'inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors',
                     active
-                      ? 'border-sky-500/40 bg-sky-500/12 text-sky-600 dark:text-sky-400'
+                      ? 'border-info/40 bg-info/12 text-info'
                       : 'border-transparent text-muted-foreground hover:bg-muted/60 hover:text-foreground'
                   )}
                 >
@@ -679,12 +675,12 @@ export function OrgView() {
                 'Paperclip heartbeat wave completed'
               )
             }
-            className="h-7 gap-1.5 whitespace-nowrap text-[11px]"
+            className="h-7 gap-1.5 whitespace-nowrap text-micro"
           >
             {companyBusy ? (
               <Loader2 className="h-3 w-3 animate-spin" />
             ) : (
-              <Activity className="h-3 w-3 text-emerald-500" />
+              <Activity className="h-3 w-3 text-success" />
             )}
             Pulse Company
           </Button>
@@ -727,10 +723,10 @@ export function OrgView() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search name, role, title, department..."
               aria-label="Search Org members"
-              className="h-8 border-white/[0.08] bg-black/30 pl-8 text-xs"
+              className="h-8 border-foreground/8 bg-nx-deep/70 pl-8 text-xs"
             />
           </div>
-          <div className="flex overflow-hidden rounded-lg border border-white/[0.08] bg-black/25">
+          <div className="flex overflow-hidden rounded-lg border border-foreground/8 bg-nx-deep/50">
             {(
               [
                 { id: 'all', label: 'All' },
@@ -743,7 +739,7 @@ export function OrgView() {
                 type="button"
                 onClick={() => setKindFilter(f.id)}
                 className={cn(
-                  'px-3 py-1.5 text-[11px] font-medium transition-colors',
+                  'px-3 py-1.5 text-micro font-medium transition-colors',
                   kindFilter === f.id
                     ? 'bg-primary/15 text-primary'
                     : 'text-muted-foreground hover:text-foreground'
@@ -753,13 +749,13 @@ export function OrgView() {
               </button>
             ))}
           </div>
-          <div className="flex overflow-hidden rounded-lg border border-white/[0.08] bg-black/25">
+          <div className="flex overflow-hidden rounded-lg border border-foreground/8 bg-nx-deep/50">
             <button
               type="button"
               onClick={() => setViewMode('tree')}
               aria-label="Org tree view"
               className={cn(
-                'flex items-center gap-1 px-2.5 py-1.5 text-[11px]',
+                'flex items-center gap-1 px-2.5 py-1.5 text-micro',
                 viewMode === 'tree' ? 'bg-primary/15 text-primary' : 'text-muted-foreground hover:text-foreground'
               )}
             >
@@ -771,7 +767,7 @@ export function OrgView() {
               onClick={() => setViewMode('grid')}
               aria-label="Directory grid view"
               className={cn(
-                'flex items-center gap-1 px-2.5 py-1.5 text-[11px]',
+                'flex items-center gap-1 px-2.5 py-1.5 text-micro',
                 viewMode === 'grid' ? 'bg-primary/15 text-primary' : 'text-muted-foreground hover:text-foreground'
               )}
             >
@@ -783,8 +779,8 @@ export function OrgView() {
 
         {/* Main Workspace Split */}
         {employees.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-white/[0.1] bg-black/20 p-10 text-center">
-            <Users className="mx-auto h-8 w-8 text-muted-foreground/60" />
+          <div className="rounded-xl border border-dashed border-foreground/10 bg-nx-deep/50 p-10 text-center">
+            <Users className="mx-auto h-8 w-8 text-muted-foreground" />
             <h2 className="mt-3 text-sm font-medium">No AI employees or bots yet</h2>
             <p className="mx-auto mt-1 max-w-md text-xs text-muted-foreground">
               Hire specialized AI engineers, researchers, QA auditors, or autonomous bots that report under Eva (Lead Agent).
@@ -795,7 +791,7 @@ export function OrgView() {
             </Button>
           </div>
         ) : filtered.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-white/[0.1] bg-black/20 p-8 text-center">
+          <div className="rounded-xl border border-dashed border-foreground/10 bg-nx-deep/50 p-8 text-center">
             <p className="text-xs text-muted-foreground">No Org members match your current filter.</p>
           </div>
         ) : (
@@ -803,7 +799,7 @@ export function OrgView() {
             {/* Left: Hierarchy / Grid */}
             <div className="space-y-3 lg:col-span-7">
               {viewMode === 'tree' ? (
-                <div className="space-y-3 rounded-xl border border-white/[0.08] bg-black/20 p-4">
+                <div className="space-y-3 rounded-xl border border-foreground/8 bg-nx-deep/50 p-4">
                   {/* Lead Root */}
                   <div className="flex items-center gap-3 rounded-xl border border-primary/25 bg-primary/[0.06] p-3">
                     <MochiEyes
@@ -815,17 +811,17 @@ export function OrgView() {
                     />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
-                        <span className="text-[13px] font-semibold text-zinc-100">Eva — Lead Agent</span>
-                        <Badge variant="outline" className="h-4 border-primary/30 text-[9px] text-primary">
+                        <span className="text-ui font-semibold text-foreground">Eva — Lead Agent</span>
+                        <Badge variant="outline" className="h-4 border-primary/30 text-micro text-primary">
                           root orchestrator
                         </Badge>
                       </div>
-                      <p className="text-[11px] text-muted-foreground">
+                      <p className="text-micro text-muted-foreground">
                         Plans missions, reviews roster performance, hires specialists, and coordinates all Org departments.
                       </p>
                     </div>
                   </div>
-                  <div className="ml-4 border-l border-white/[0.08] pl-4">{renderTreeNodes('ROOT', 0)}</div>
+                  <div className="ml-4 border-l border-foreground/8 pl-4">{renderTreeNodes('ROOT', 0)}</div>
                 </div>
               ) : (
                 <div className="grid gap-2.5 sm:grid-cols-2">
@@ -843,7 +839,7 @@ export function OrgView() {
                           'flex flex-col rounded-xl border p-3.5 text-left transition-colors',
                           isSelected
                             ? 'border-primary/40 bg-primary/10'
-                            : 'border-white/[0.08] bg-black/25 hover:border-white/[0.16]'
+                            : 'border-foreground/8 bg-nx-deep/50 hover:border-foreground/16'
                         )}
                       >
                         <div className="flex items-start justify-between gap-2">
@@ -861,20 +857,20 @@ export function OrgView() {
                               trackGaze={false}
                               label={`${emp.name} eyes`}
                             />
-                            <span className="text-[13px] font-medium text-zinc-100">{emp.name}</span>
+                            <span className="text-ui font-medium text-foreground">{emp.name}</span>
                           </div>
                           <span
                             className={cn(
                               'h-2 w-2 rounded-full',
-                              emp.status === 'active' ? 'bg-emerald-400' : 'bg-zinc-600'
+                              emp.status === 'active' ? 'bg-success' : 'bg-muted-foreground'
                             )}
                           />
                         </div>
-                        <div className="mt-1 text-[11px] text-muted-foreground">
+                        <div className="mt-1 text-micro text-muted-foreground">
                           {emp.title} · {emp.department}
                         </div>
-                        <p className="mt-2 line-clamp-2 text-[11.5px] leading-relaxed text-zinc-400">{emp.role}</p>
-                        <div className="mt-auto pt-2.5 font-mono text-[10px] tabular-nums text-muted-foreground">
+                        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted-foreground">{emp.role}</p>
+                        <div className="mt-auto pt-2.5 font-mono text-micro tabular-nums text-muted-foreground">
                           {emp.tasksCompleted} completed · {emp.kind}
                         </div>
                       </button>
@@ -887,8 +883,8 @@ export function OrgView() {
             {/* Right: Selected Member Inspector & Direct Task Runner */}
             <div className="lg:col-span-5">
               {selected ? (
-                <div className="space-y-4 rounded-xl border border-white/[0.08] bg-black/25 p-4">
-                  <div className="flex flex-wrap items-start justify-between gap-2.5 border-b border-white/[0.06] pb-3">
+                <div className="space-y-4 rounded-xl border border-foreground/8 bg-nx-deep/50 p-4">
+                  <div className="flex flex-wrap items-start justify-between gap-2.5 border-b border-foreground/8 pb-3">
                     <div className="flex min-w-0 flex-1 items-center gap-3">
                       <MochiEyes
                         expression={
@@ -910,8 +906,8 @@ export function OrgView() {
                       />
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <h2 className="text-sm font-semibold text-zinc-100">{selected.name}</h2>
-                          <Badge variant="outline" className="h-4 border-white/15 text-[9.5px]">
+                          <h2 className="text-sm font-semibold text-foreground">{selected.name}</h2>
+                          <Badge variant="outline" className="h-4 border-foreground/15 text-micro">
                             {selected.kind}
                           </Badge>
                         </div>
@@ -924,7 +920,7 @@ export function OrgView() {
                       <Button
                         size="sm"
                         variant="outline"
-                        className="h-7 gap-1 border-white/15 bg-white/[0.04] px-2 text-[10.5px]"
+                        className="h-7 gap-1 border-foreground/15 bg-foreground/4 px-2 text-micro"
                         disabled={reviewing}
                         onClick={() => void handleReviewOrg(selected)}
                         title={`Have Eva review ${selected.name}`}
@@ -941,11 +937,11 @@ export function OrgView() {
                     </div>
                   </div>
 
-                  <p className="text-xs leading-relaxed text-zinc-300">{selected.role}</p>
+                  <p className="text-xs leading-relaxed text-foreground/85">{selected.role}</p>
 
                   {/* Reporting line selector */}
                   <div className="space-y-1.5">
-                    <Label htmlFor="org-reports-to" className="text-[11px] text-muted-foreground">
+                    <Label htmlFor="org-reports-to" className="text-micro text-muted-foreground">
                       Reports To
                     </Label>
                     <select
@@ -953,7 +949,7 @@ export function OrgView() {
                       value={selected.reportsToId ?? ''}
                       disabled={busyId === selected.id}
                       onChange={(e) => void handleUpdateReportsTo(selected.id, e.target.value || null)}
-                      className="h-8 w-full rounded-lg border border-white/[0.1] bg-black/40 px-2.5 text-xs text-zinc-200 focus:border-primary focus:outline-none"
+                      className="h-8 w-full rounded-lg border border-foreground/10 bg-nx-deep/70 px-2.5 text-xs text-foreground focus:border-primary focus:outline-none"
                     >
                       <option value="">Eva — Lead Agent (Top-Level)</option>
                       {employees
@@ -969,7 +965,7 @@ export function OrgView() {
                   {/* Assigned Skills & Tools */}
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div className="space-y-1.5">
-                      <div className="flex items-center gap-1 text-[11px] text-muted-foreground">
+                      <div className="flex items-center gap-1 text-micro text-muted-foreground">
                         <Sparkles className="h-3 w-3" /> Skills
                       </div>
                       <div className="flex flex-wrap gap-1">
@@ -977,18 +973,18 @@ export function OrgView() {
                           parseJsonArray(selected.skillsJson).map((s) => (
                             <span
                               key={s}
-                              className="rounded border border-white/[0.08] bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px] text-zinc-300"
+                              className="rounded border border-foreground/8 bg-foreground/4 px-1.5 py-0.5 font-mono text-micro text-foreground/85"
                             >
                               {s}
                             </span>
                           ))
                         ) : (
-                          <span className="text-[11px] text-muted-foreground/60">Default team skills</span>
+                          <span className="text-micro text-muted-foreground">Default team skills</span>
                         )}
                       </div>
                     </div>
                     <div className="space-y-1.5">
-                      <div className="flex items-center gap-1 text-[11px] text-muted-foreground">
+                      <div className="flex items-center gap-1 text-micro text-muted-foreground">
                         <Wrench className="h-3 w-3" /> Preferred Tools
                       </div>
                       <div className="flex flex-wrap gap-1">
@@ -996,13 +992,13 @@ export function OrgView() {
                           parseJsonArray(selected.toolsJson).map((t) => (
                             <span
                               key={t}
-                              className="rounded border border-white/[0.08] bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px] text-zinc-300"
+                              className="rounded border border-foreground/8 bg-foreground/4 px-1.5 py-0.5 font-mono text-micro text-foreground/85"
                             >
                               {t}
                             </span>
                           ))
                         ) : (
-                          <span className="text-[11px] text-muted-foreground/60">All armed tools</span>
+                          <span className="text-micro text-muted-foreground">All armed tools</span>
                         )}
                       </div>
                     </div>
@@ -1011,16 +1007,16 @@ export function OrgView() {
                   {/* System Instructions preview */}
                   {selected.systemPrompt && (
                     <div className="space-y-1">
-                      <div className="text-[11px] text-muted-foreground">Operating Instructions</div>
-                      <p className="rounded-lg border border-white/[0.06] bg-black/35 p-2.5 font-mono text-[10.5px] leading-relaxed text-zinc-400">
+                      <div className="text-micro text-muted-foreground">Operating Instructions</div>
+                      <p className="rounded-lg border border-foreground/8 bg-nx-deep/70 p-2.5 font-mono text-micro leading-relaxed text-muted-foreground">
                         {selected.systemPrompt}
                       </p>
                     </div>
                   )}
 
                   {/* Quick Delegate Runner */}
-                  <div className="space-y-2 border-t border-white/[0.06] pt-3">
-                    <Label htmlFor="delegate-task" className="text-[11px] font-medium text-zinc-200">
+                  <div className="space-y-2 border-t border-foreground/8 pt-3">
+                    <Label htmlFor="delegate-task" className="text-micro font-medium text-foreground">
                       Delegate Direct Task to {selected.name}
                     </Label>
                     <Textarea
@@ -1029,13 +1025,13 @@ export function OrgView() {
                       onChange={(e) => setDelegateTask(e.target.value)}
                       placeholder={`Ask ${selected.name} to review, analyze, or draft something...`}
                       rows={3}
-                      className="resize-none border-white/[0.1] bg-black/40 text-xs"
+                      className="resize-none border-foreground/10 bg-nx-deep/70 text-xs"
                     />
                     <div className="flex items-center justify-between gap-2">
                       <Button
                         size="sm"
                         variant="ghost"
-                        className="h-7 gap-1 px-2 text-[11px] text-red-400 hover:bg-red-500/10 hover:text-red-300"
+                        className="h-7 gap-1 px-2 text-micro text-danger hover:bg-danger/10 hover:text-danger"
                         disabled={busyId === selected.id}
                         onClick={() => void handleDelete(selected)}
                       >
@@ -1053,14 +1049,14 @@ export function OrgView() {
                       </Button>
                     </div>
                     {delegateOutput && (
-                      <div className="max-h-60 overflow-y-auto rounded-lg border border-emerald-400/20 bg-emerald-400/[0.04] p-3 text-xs leading-relaxed whitespace-pre-wrap text-zinc-200 nice-scroll">
+                      <div className="max-h-60 overflow-y-auto rounded-lg border border-success/20 bg-success/4 p-3 text-xs leading-relaxed whitespace-pre-wrap text-foreground nice-scroll">
                         {delegateOutput}
                       </div>
                     )}
                   </div>
                 </div>
               ) : (
-                <div className="rounded-xl border border-white/[0.08] bg-black/20 p-6 text-center text-xs text-muted-foreground">
+                <div className="rounded-xl border border-foreground/8 bg-nx-deep/50 p-6 text-center text-xs text-muted-foreground">
                   Select an AI employee or bot to inspect and run delegated tasks.
                 </div>
               )}
@@ -1086,14 +1082,14 @@ export function OrgView() {
 
           {/* 1-click starter templates */}
           <div className="space-y-1.5">
-            <div className="text-[11px] text-muted-foreground">Quick Role Templates</div>
+            <div className="text-micro text-muted-foreground">Quick Role Templates</div>
             <div className="flex flex-wrap gap-1.5">
               {ROLE_TEMPLATES.map((tpl) => (
                 <button
                   key={tpl.label}
                   type="button"
                   onClick={() => applyTemplate(tpl)}
-                  className="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] text-zinc-300 transition-colors hover:border-primary/40 hover:text-primary"
+                  className="rounded-md border border-foreground/10 bg-foreground/4 px-2.5 py-1 text-micro text-foreground/85 transition-colors hover:border-primary/40 hover:text-primary"
                 >
                   {tpl.label}
                 </button>
@@ -1109,7 +1105,7 @@ export function OrgView() {
                 value={formName}
                 onChange={(e) => setFormName(e.target.value)}
                 placeholder="e.g. Atlas Architect"
-                className="h-8 border-white/10 bg-black/40 text-xs"
+                className="h-8 border-foreground/10 bg-nx-deep/70 text-xs"
               />
             </div>
             <div className="space-y-1.5">
@@ -1118,7 +1114,7 @@ export function OrgView() {
                 id="emp-kind"
                 value={formKind}
                 onChange={(e) => setFormKind(e.target.value as 'employee' | 'bot' | 'subagent')}
-                className="h-8 w-full rounded-md border border-white/10 bg-black/40 px-2.5 text-xs text-zinc-200"
+                className="h-8 w-full rounded-md border border-foreground/10 bg-nx-deep/70 px-2.5 text-xs text-foreground"
               >
                 <option value="employee">AI Employee</option>
                 <option value="bot">Autonomous Bot (+callable tool)</option>
@@ -1132,7 +1128,7 @@ export function OrgView() {
                 value={formTitle}
                 onChange={(e) => setFormTitle(e.target.value)}
                 placeholder="e.g. Principal Backend Engineer"
-                className="h-8 border-white/10 bg-black/40 text-xs"
+                className="h-8 border-foreground/10 bg-nx-deep/70 text-xs"
               />
             </div>
             <div className="space-y-1.5">
@@ -1142,7 +1138,7 @@ export function OrgView() {
                 value={formDept}
                 onChange={(e) => setFormDept(e.target.value)}
                 placeholder="Engineering, QA, Research..."
-                className="h-8 border-white/10 bg-black/40 text-xs"
+                className="h-8 border-foreground/10 bg-nx-deep/70 text-xs"
               />
             </div>
           </div>
@@ -1153,7 +1149,7 @@ export function OrgView() {
               id="emp-manager"
               value={formReportsTo}
               onChange={(e) => setFormReportsTo(e.target.value)}
-              className="h-8 w-full rounded-md border border-white/10 bg-black/40 px-2.5 text-xs text-zinc-200"
+              className="h-8 w-full rounded-md border border-foreground/10 bg-nx-deep/70 px-2.5 text-xs text-foreground"
             >
               <option value="">Eva — Lead Agent (Top-Level)</option>
               {employees.map((e) => (
@@ -1171,7 +1167,7 @@ export function OrgView() {
               value={formRole}
               onChange={(e) => setFormRole(e.target.value)}
               placeholder="What outcomes is this AI team member accountable for?"
-              className="h-8 border-white/10 bg-black/40 text-xs"
+              className="h-8 border-foreground/10 bg-nx-deep/70 text-xs"
             />
           </div>
 
@@ -1183,7 +1179,7 @@ export function OrgView() {
               onChange={(e) => setFormPrompt(e.target.value)}
               rows={3}
               placeholder="Detailed operating prompt, constraints, and verification expectations..."
-              className="border-white/10 bg-black/40 text-xs"
+              className="border-foreground/10 bg-nx-deep/70 text-xs"
             />
           </div>
 
@@ -1203,10 +1199,10 @@ export function OrgView() {
                         )
                       }
                       className={cn(
-                        'rounded border px-2 py-0.5 font-mono text-[10px] transition-colors',
+                        'rounded border px-2 py-0.5 font-mono text-micro transition-colors',
                         active
                           ? 'border-primary/40 bg-primary/15 text-primary'
-                          : 'border-white/10 bg-black/30 text-zinc-400'
+                          : 'border-foreground/10 bg-nx-deep/70 text-muted-foreground'
                       )}
                     >
                       {s.slug}
@@ -1233,10 +1229,10 @@ export function OrgView() {
                         )
                       }
                       className={cn(
-                        'rounded border px-2 py-0.5 font-mono text-[10px] transition-colors',
+                        'rounded border px-2 py-0.5 font-mono text-micro transition-colors',
                         active
                           ? 'border-primary/40 bg-primary/15 text-primary'
-                          : 'border-white/10 bg-black/30 text-zinc-400'
+                          : 'border-foreground/10 bg-nx-deep/70 text-muted-foreground'
                       )}
                     >
                       {t.slug}

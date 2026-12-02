@@ -152,7 +152,7 @@ export function TerminalPanel() {
       {/* Top Toolbar: Target Switcher, Shell Picker, Pair Windows PC, Controls */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-nx-border bg-nx-panel px-3 py-2">
         <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-          <div className="flex items-center rounded-md border border-nx-border bg-nx-deep p-0.5 text-[11px]">
+          <div className="flex items-center rounded-md border border-nx-border bg-nx-deep p-0.5 text-micro">
             <button
               type="button"
               onClick={() => void setTerminalTarget({ target: 'host' })}
@@ -216,7 +216,7 @@ export function TerminalPanel() {
                   shell: e.target.value as TerminalShellKind,
                 })
               }
-              className="h-7 rounded-md border border-nx-border bg-nx-deep px-2 font-mono text-[11px] text-foreground outline-none focus:border-nx-accent/60"
+              className="h-7 rounded-md border border-nx-border bg-nx-deep px-2 font-mono text-micro text-foreground outline-none focus:border-nx-accent/60"
             >
               {availableHostShells.map((sh) => (
                 <option key={sh} value={sh}>
@@ -233,7 +233,7 @@ export function TerminalPanel() {
             onClick={() => setPairOpen((v) => !v)}
             title="Pair a Windows PC via PowerShell"
             className={cn(
-              'inline-flex h-7 items-center gap-1.5 rounded-md border px-2 text-[11px] font-medium transition-colors',
+              'inline-flex h-7 items-center gap-1.5 rounded-md border px-2 text-micro font-medium transition-colors',
               pairOpen
                 ? 'border-nx-accent/50 bg-nx-accent/15 text-nx-accent'
                 : 'border-nx-border bg-nx-card text-muted-foreground hover:bg-nx-surface hover:text-foreground'
@@ -248,7 +248,7 @@ export function TerminalPanel() {
               type="button"
               onClick={() => void interruptTerminal()}
               title="Interrupt running command (Ctrl+C)"
-              className="inline-flex h-7 items-center gap-1 rounded-md border border-nx-red/40 bg-nx-red/15 px-2 text-[11px] font-medium text-nx-red transition-colors hover:bg-nx-red/25"
+              className="inline-flex h-7 items-center gap-1 rounded-md border border-nx-red/40 bg-nx-red/15 px-2 text-micro font-medium text-nx-red transition-colors hover:bg-nx-red/25"
             >
               <Square className="h-3 w-3" />
               <span>Stop</span>
@@ -279,7 +279,7 @@ export function TerminalPanel() {
       </div>
 
       {/* Real Binary & Working Directory Metadata Strip */}
-      <div className="flex items-center justify-between gap-2 border-b border-nx-border/80 bg-nx-deep px-3 py-1.5 font-mono text-[11px] text-muted-foreground">
+      <div className="flex items-center justify-between gap-2 border-b border-nx-border/80 bg-nx-deep px-3 py-1.5 font-mono text-micro text-muted-foreground">
         <div className="flex min-w-0 items-center gap-2">
           <span
             className={cn(
@@ -290,12 +290,12 @@ export function TerminalPanel() {
           <span className="shrink-0 font-semibold text-foreground">
             {isWindowsTarget ? 'powershell.exe' : (snapshot?.shellBinary ?? 'bash')}
           </span>
-          <span className="text-muted-foreground/50">·</span>
+          <span className="text-muted-foreground">·</span>
           <span className="truncate text-muted-foreground" title={snapshot?.cwd ?? ''}>
             {snapshot?.cwd ?? '...'}
           </span>
         </div>
-        <span className="shrink-0 text-[10px] text-muted-foreground/80">
+        <span className="shrink-0 text-micro text-muted-foreground">
           {isRunning
             ? `Running: ${snapshot?.runningCommand?.slice(0, 32) ?? '...'}`
             : isWindowsTarget
@@ -312,7 +312,7 @@ export function TerminalPanel() {
               <div className="font-semibold text-foreground">
                 Pair a Real Windows PC via PowerShell
               </div>
-              <p className="mt-0.5 text-[11px] text-muted-foreground">
+              <p className="mt-0.5 text-micro text-muted-foreground">
                 Mint a pairing token and run the 1-line command in your Windows PowerShell (Node.js 22+). Once connected, both you and Eva execute real native Windows PowerShell commands right here.
               </p>
             </div>
@@ -346,7 +346,7 @@ export function TerminalPanel() {
             <button
               type="button"
               onClick={() => openSplit('devices', 'Devices')}
-              className="inline-flex h-8 items-center rounded-md border border-nx-border px-2.5 text-[11px] text-foreground/85 hover:bg-nx-surface"
+              className="inline-flex h-8 items-center rounded-md border border-nx-border px-2.5 text-micro text-foreground/85 hover:bg-nx-surface"
             >
               Manage Devices
             </button>
@@ -354,22 +354,22 @@ export function TerminalPanel() {
 
           {pairCmd && (
             <div className="mt-2.5 rounded-md border border-nx-border bg-nx-deep p-2.5">
-              <div className="flex items-center justify-between gap-2 text-[10px] uppercase tracking-wider text-muted-foreground">
+              <div className="flex items-center justify-between gap-2 text-micro uppercase tracking-wider text-muted-foreground">
                 <span>Run in Windows PowerShell</span>
                 <button
                   type="button"
                   onClick={() => handleCopy(pairCmd)}
-                  className="inline-flex items-center gap-1 rounded border border-nx-border bg-nx-card px-2 py-0.5 text-[11px] normal-case text-foreground hover:bg-nx-surface"
+                  className="inline-flex items-center gap-1 rounded border border-nx-border bg-nx-card px-2 py-0.5 text-micro normal-case text-foreground hover:bg-nx-surface"
                 >
                   {copied ? <Check className="h-3 w-3 text-nx-green" /> : <Copy className="h-3 w-3" />}
                   <span>{copied ? 'Copied' : 'Copy command'}</span>
                 </button>
               </div>
-              <pre className="mt-1.5 overflow-x-auto whitespace-pre-wrap break-all font-mono text-[11px] text-nx-accent">
+              <pre className="mt-1.5 overflow-x-auto whitespace-pre-wrap break-all font-mono text-micro text-nx-accent">
                 {pairCmd}
               </pre>
               {pairToken && (
-                <div className="mt-1.5 text-[10px] text-muted-foreground">
+                <div className="mt-1.5 text-micro text-muted-foreground">
                   Token issued ({pairToken.slice(0, 12)}…). Keep it private; revoke anytime in Devices.
                 </div>
               )}
@@ -382,7 +382,7 @@ export function TerminalPanel() {
       <div
         ref={viewportRef}
         onClick={() => inputRef.current?.focus()}
-        className="nice-scroll min-h-0 flex-1 cursor-text overflow-y-auto px-3.5 py-3 font-mono text-[12px] leading-relaxed"
+        className="nice-scroll min-h-0 flex-1 cursor-text overflow-y-auto px-3.5 py-3 font-mono text-xs leading-relaxed"
       >
         {!snapshot || snapshot.entries.length === 0 ? (
           <div className="py-8 text-center text-xs text-muted-foreground">
@@ -401,7 +401,7 @@ export function TerminalPanel() {
                   >
                     <span
                       className={cn(
-                        'shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide',
+                        'shrink-0 rounded px-1.5 py-0.5 text-micro font-semibold uppercase tracking-wide',
                         isEva
                           ? 'bg-nx-accent/15 text-nx-accent'
                           : 'bg-nx-surface text-foreground/85'
@@ -430,7 +430,7 @@ export function TerminalPanel() {
                 return (
                   <pre
                     key={entry.id}
-                    className="whitespace-pre-wrap break-words rounded border border-nx-border/80 bg-nx-card/70 px-2.5 py-1.5 text-[11px] text-muted-foreground"
+                    className="whitespace-pre-wrap break-words rounded border border-nx-border/80 bg-nx-card/70 px-2.5 py-1.5 text-micro text-muted-foreground"
                   >
                     {entry.text}
                   </pre>
@@ -448,7 +448,7 @@ export function TerminalPanel() {
             })}
 
             {isRunning && (
-              <div className="flex items-center gap-2 pt-1 text-[11px] text-nx-amber">
+              <div className="flex items-center gap-2 pt-1 text-micro text-nx-amber">
                 <Loader2 className="h-3 w-3 animate-spin" />
                 <span>Executing real process…</span>
               </div>
@@ -459,7 +459,7 @@ export function TerminalPanel() {
 
       {/* Quick Real Starter Commands */}
       <div className="flex items-center gap-1.5 overflow-x-auto border-t border-nx-border/70 bg-nx-deep px-3 py-1.5">
-        <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+        <span className="shrink-0 font-mono text-micro uppercase tracking-wider text-muted-foreground">
           Quick:
         </span>
         {quickCommands.map((q) => (
@@ -469,7 +469,7 @@ export function TerminalPanel() {
             disabled={isRunning}
             onClick={() => void handleRun(q.cmd)}
             title={q.cmd}
-            className="shrink-0 rounded border border-nx-border bg-nx-card px-2 py-0.5 font-mono text-[11px] text-foreground/85 transition-colors hover:border-nx-accent/40 hover:bg-nx-surface hover:text-foreground disabled:opacity-40"
+            className="shrink-0 rounded border border-nx-border bg-nx-card px-2 py-0.5 font-mono text-micro text-foreground/85 transition-colors hover:border-nx-accent/40 hover:bg-nx-surface hover:text-foreground disabled:opacity-40"
           >
             {q.label}
           </button>
@@ -500,14 +500,14 @@ export function TerminalPanel() {
               : `Enter real ${snapshot?.shell ?? 'bash'} command (e.g. ls -la, git status, node -v)…`
           }
           aria-label="Terminal command input"
-          className="min-w-0 flex-1 bg-transparent font-mono text-xs text-foreground placeholder:text-muted-foreground/70 outline-none disabled:opacity-50"
+          className="min-w-0 flex-1 bg-transparent font-mono text-xs text-foreground placeholder:text-muted-foreground outline-none disabled:opacity-50"
         />
         <button
           type="button"
           disabled={isRunning || !input.trim()}
           onClick={() => void handleRun()}
           aria-label="Run command"
-          className="inline-flex h-7 shrink-0 items-center gap-1 rounded-md bg-primary px-2.5 text-[11px] font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-35"
+          className="inline-flex h-7 shrink-0 items-center gap-1 rounded-md bg-primary px-2.5 text-micro font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-35"
         >
           {isRunning ? (
             <Loader2 className="h-3 w-3 animate-spin" />

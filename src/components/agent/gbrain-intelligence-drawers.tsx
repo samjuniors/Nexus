@@ -39,19 +39,19 @@ function findingMeta(kind: TruthAuditFinding['kind']): {
     case 'contradiction':
       return {
         label: 'Contradiction',
-        className: 'text-red-600 dark:text-red-400',
+        className: 'text-danger',
         icon: ShieldAlert,
       }
     case 'duplicate':
       return {
         label: 'Duplicate',
-        className: 'text-amber-600 dark:text-amber-400',
+        className: 'text-warning',
         icon: GitMerge,
       }
     case 'stale':
       return {
         label: 'Stale',
-        className: 'text-sky-600 dark:text-sky-400',
+        className: 'text-info',
         icon: Archive,
       }
   }
@@ -83,10 +83,10 @@ export function GBrainTruthAuditDrawer({
       <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
         <div className="min-w-0">
           <div className="flex items-center gap-1.5">
-            <ShieldAlert className="h-4 w-4 text-amber-500" />
+            <ShieldAlert className="h-4 w-4 text-warning" />
             <h3 className="text-xs font-semibold text-foreground">Truth Audit</h3>
           </div>
-          <p className="mt-0.5 text-[11px] text-muted-foreground">
+          <p className="mt-0.5 text-micro text-muted-foreground">
             Detect contradictions, duplicate nodes, and stale memories
           </p>
         </div>
@@ -126,7 +126,7 @@ export function GBrainTruthAuditDrawer({
 
       {/* Report Summary */}
       {report && (
-        <div className="flex flex-wrap items-center gap-1.5 border-b border-border/60 bg-background/50 px-4 py-2 font-mono text-[10.5px] tabular-nums text-muted-foreground">
+        <div className="flex flex-wrap items-center gap-1.5 border-b border-border/60 bg-background/50 px-4 py-2 font-mono text-micro tabular-nums text-muted-foreground">
           <span>{report.scannedEntities} nodes</span>
           <span>·</span>
           <span>{report.scannedMemories} memories</span>
@@ -134,8 +134,8 @@ export function GBrainTruthAuditDrawer({
           <span
             className={cn(
               report.counts.total > 0
-                ? 'font-medium text-amber-600 dark:text-amber-400'
-                : 'text-emerald-600 dark:text-emerald-400'
+                ? 'font-medium text-warning'
+                : 'text-success'
             )}
           >
             {report.counts.total} {report.counts.total === 1 ? 'finding' : 'findings'}
@@ -152,9 +152,9 @@ export function GBrainTruthAuditDrawer({
           </div>
         ) : !report || report.findings.length === 0 ? (
           <div className="rounded-lg border border-border bg-card p-5 text-center">
-            <CheckCircle2 className="mx-auto h-5 w-5 text-emerald-500" />
+            <CheckCircle2 className="mx-auto h-5 w-5 text-success" />
             <div className="mt-2 text-xs font-semibold text-foreground">GBrain truth is clean</div>
-            <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
+            <p className="mt-1 text-micro leading-relaxed text-muted-foreground">
               No conflicting facts, near-duplicate entities, or stale rules detected across{' '}
               {report?.scannedMemories ?? 0} memories and {report?.scannedEntities ?? 0} nodes.
             </p>
@@ -171,11 +171,11 @@ export function GBrainTruthAuditDrawer({
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <div className="flex items-center gap-1.5 text-[11px]">
+                    <div className="flex items-center gap-1.5 text-micro">
                       <Icon className={cn('h-3.5 w-3.5 shrink-0', meta.className)} />
                       <span className={cn('font-medium', meta.className)}>{meta.label}</span>
                       <span className="text-muted-foreground">·</span>
-                      <span className="font-mono text-[10px] uppercase text-muted-foreground">
+                      <span className="font-mono text-micro uppercase text-muted-foreground">
                         {finding.severity}
                       </span>
                     </div>
@@ -183,7 +183,7 @@ export function GBrainTruthAuditDrawer({
                   </div>
                 </div>
 
-                <p className="text-[11px] leading-relaxed text-muted-foreground">
+                <p className="text-micro leading-relaxed text-muted-foreground">
                   {finding.explanation}
                 </p>
 
@@ -195,18 +195,18 @@ export function GBrainTruthAuditDrawer({
                       className="rounded-md border border-border/70 bg-background/60 px-2.5 py-1.5"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-medium text-foreground">{item.label}</span>
+                        <span className="text-micro font-medium text-foreground">{item.label}</span>
                         {finding.entityIds.includes(item.id) && (
                           <button
                             type="button"
                             onClick={() => onFocusNode(item.id)}
-                            className="font-mono text-[10px] text-sky-600 hover:underline dark:text-sky-400"
+                            className="font-mono text-micro text-info hover:underline "
                           >
                             Focus
                           </button>
                         )}
                       </div>
-                      <p className="mt-0.5 line-clamp-3 text-[11px] leading-snug text-muted-foreground">
+                      <p className="mt-0.5 line-clamp-3 text-micro leading-snug text-muted-foreground">
                         {item.detail}
                       </p>
                     </div>
@@ -221,7 +221,7 @@ export function GBrainTruthAuditDrawer({
                       variant="outline"
                       disabled={resolving}
                       onClick={() => onResolve(finding, 'keep_newer')}
-                      className="h-7 gap-1 text-[11px]"
+                      className="h-7 gap-1 text-micro"
                     >
                       {resolving && <Loader2 className="h-3 w-3 animate-spin" />}
                       <span>Keep Newer</span>
@@ -233,7 +233,7 @@ export function GBrainTruthAuditDrawer({
                       variant="outline"
                       disabled={resolving}
                       onClick={() => onResolve(finding, 'merge_entities')}
-                      className="h-7 gap-1 text-[11px]"
+                      className="h-7 gap-1 text-micro"
                     >
                       {resolving ? (
                         <Loader2 className="h-3 w-3 animate-spin" />
@@ -249,7 +249,7 @@ export function GBrainTruthAuditDrawer({
                       variant="ghost"
                       disabled={resolving}
                       onClick={() => onResolve(finding, 'archive_stale')}
-                      className="h-7 gap-1 text-[11px] text-muted-foreground hover:text-foreground"
+                      className="h-7 gap-1 text-micro text-muted-foreground hover:text-foreground"
                     >
                       <Archive className="h-3 w-3" />
                       <span>Archive Stale</span>
@@ -326,10 +326,10 @@ export function GBrainContextPacksDrawer({
       <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
         <div className="min-w-0">
           <div className="flex items-center gap-1.5">
-            <Layers className="h-4 w-4 text-sky-500" />
+            <Layers className="h-4 w-4 text-info" />
             <h3 className="text-xs font-semibold text-foreground">Context Packs</h3>
           </div>
-          <p className="mt-0.5 text-[11px] text-muted-foreground">
+          <p className="mt-0.5 text-micro text-muted-foreground">
             Pin GBrain domains to bias Eva&apos;s chat, planner, and voice recall
           </p>
         </div>
@@ -344,7 +344,7 @@ export function GBrainContextPacksDrawer({
       </div>
 
       {/* Active Scope Summary */}
-      <div className="flex items-center justify-between border-b border-border/60 bg-background/50 px-4 py-2 font-mono text-[10.5px] tabular-nums text-muted-foreground">
+      <div className="flex items-center justify-between border-b border-border/60 bg-background/50 px-4 py-2 font-mono text-micro tabular-nums text-muted-foreground">
         <span>
           {activeCount > 0 ? `${activeCount} active pack${activeCount === 1 ? '' : 's'}` : 'All domains (unscoped)'}
         </span>
@@ -360,7 +360,7 @@ export function GBrainContextPacksDrawer({
             className={cn(
               'rounded-lg border p-3 transition-colors',
               pack.active
-                ? 'border-sky-500/40 bg-sky-500/8'
+                ? 'border-info/40 bg-info/8'
                 : 'border-border bg-card'
             )}
           >
@@ -371,11 +371,11 @@ export function GBrainContextPacksDrawer({
                     {pack.name}
                   </span>
                   {pack.builtIn && (
-                    <span className="font-mono text-[9.5px] text-muted-foreground">built-in</span>
+                    <span className="font-mono text-micro text-muted-foreground">built-in</span>
                   )}
                 </div>
                 {pack.description && (
-                  <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">
+                  <p className="mt-0.5 text-micro leading-snug text-muted-foreground">
                     {pack.description}
                   </p>
                 )}
@@ -401,7 +401,7 @@ export function GBrainContextPacksDrawer({
               </div>
             </div>
 
-            <div className="mt-2 flex flex-wrap items-center gap-2 text-[10.5px] text-muted-foreground">
+            <div className="mt-2 flex flex-wrap items-center gap-2 text-micro text-muted-foreground">
               {pack.categories.map((catId) => {
                 const meta = GBRAIN_CATEGORY_MAP[catId]
                 if (!meta) return null
@@ -446,7 +446,7 @@ export function GBrainContextPacksDrawer({
           />
 
           <div>
-            <div className="mb-1 text-[10.5px] text-muted-foreground">Include categories</div>
+            <div className="mb-1 text-micro text-muted-foreground">Include categories</div>
             <div className="grid grid-cols-2 gap-1">
               {GBRAIN_CATEGORIES.map((cat) => {
                 const checked = selectedCats.includes(cat.id)
@@ -457,9 +457,9 @@ export function GBrainContextPacksDrawer({
                     onClick={() => toggleCat(cat.id)}
                     aria-pressed={checked}
                     className={cn(
-                      'flex items-center gap-1.5 rounded-md border px-2 py-1 text-left text-[11px] transition-colors',
+                      'flex items-center gap-1.5 rounded-md border px-2 py-1 text-left text-micro transition-colors',
                       checked
-                        ? 'border-sky-500/40 bg-sky-500/10 font-medium text-foreground'
+                        ? 'border-info/40 bg-info/10 font-medium text-foreground'
                         : 'border-border text-muted-foreground hover:bg-muted/50'
                     )}
                   >
@@ -475,7 +475,7 @@ export function GBrainContextPacksDrawer({
           </div>
 
           {selectedNodeId && selectedNodeName && (
-            <label className="flex items-center gap-2 text-[11px] text-muted-foreground">
+            <label className="flex items-center gap-2 text-micro text-muted-foreground">
               <input
                 type="checkbox"
                 checked={includeSelectedNode}

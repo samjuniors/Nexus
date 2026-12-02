@@ -107,9 +107,9 @@ export function VoiceComposer({
           className={cn(
             'overflow-hidden rounded-2xl border bg-card transition-colors focus-within:border-ring/60',
             voice.isActive || vision.anyActive
-              ? 'border-sky-500/45'
+              ? 'border-info/45'
               : voiceBlockedOrError
-                ? 'border-amber-500/45'
+                ? 'border-warning/45'
                 : 'border-border'
           )}
         >
@@ -119,8 +119,8 @@ export function VoiceComposer({
               <div className="flex min-w-0 items-center gap-2">
                 {voiceBlockedOrError && !voice.isActive ? (
                   <>
-                    <AlertCircle className="h-3.5 w-3.5 shrink-0 text-amber-500" />
-                    <span className="truncate text-[11.5px] text-muted-foreground">
+                    <AlertCircle className="h-3.5 w-3.5 shrink-0 text-warning" />
+                    <span className="truncate text-xs text-muted-foreground">
                       {voice.lastError || 'Voice unavailable — type below'}
                     </span>
                   </>
@@ -130,15 +130,15 @@ export function VoiceComposer({
                       className={cn(
                         'h-2 w-2 shrink-0 rounded-full',
                         voice.isSpeaking
-                          ? 'bg-emerald-500 pulse-dot'
+                          ? 'bg-success pulse-dot'
                           : voice.agentState === 'thinking'
-                            ? 'bg-violet-500 pulse-dot'
+                            ? 'bg-eva pulse-dot'
                             : voice.muted
-                              ? 'bg-amber-500'
-                              : 'bg-sky-500 pulse-dot'
+                              ? 'bg-warning'
+                              : 'bg-info pulse-dot'
                       )}
                     />
-                    <span className="font-mono text-[11px] font-medium text-foreground">
+                    <span className="font-mono text-micro font-medium text-foreground">
                       {voice.status === 'connecting'
                         ? 'Connecting…'
                         : voice.isSpeaking
@@ -158,7 +158,7 @@ export function VoiceComposer({
                   <Button
                     size="sm"
                     variant="ghost"
-                    className="h-7 gap-1 px-2 text-[11.5px] text-sky-500 hover:text-sky-400"
+                    className="h-7 gap-1 px-2 text-xs text-info hover:text-info"
                     onClick={() => void voice.startVoice(activeConvId)}
                   >
                     <RefreshCw className="h-3 w-3" />
@@ -170,7 +170,7 @@ export function VoiceComposer({
                       <Button
                         size="sm"
                         variant="ghost"
-                        className="h-7 gap-1 px-2 text-[11px]"
+                        className="h-7 gap-1 px-2 text-micro"
                         onClick={voice.interruptAudio}
                         aria-label="Interrupt speech playback"
                       >
@@ -181,12 +181,12 @@ export function VoiceComposer({
                     <Button
                       size="sm"
                       variant="ghost"
-                      className="h-7 gap-1 px-2 text-[11px]"
+                      className="h-7 gap-1 px-2 text-micro"
                       onClick={voice.toggleMute}
                       aria-label={voice.muted ? 'Unmute microphone' : 'Mute microphone'}
                     >
                       {voice.muted ? (
-                        <MicOff className="h-3 w-3 text-amber-500" />
+                        <MicOff className="h-3 w-3 text-warning" />
                       ) : (
                         <Mic className="h-3 w-3" />
                       )}
@@ -195,7 +195,7 @@ export function VoiceComposer({
                     <Button
                       size="sm"
                       variant="destructive"
-                      className="h-7 gap-1 px-2 text-[11px]"
+                      className="h-7 gap-1 px-2 text-micro"
                       onClick={voice.stopVoice}
                       aria-label="End live voice session"
                     >
@@ -225,7 +225,7 @@ export function VoiceComposer({
                 className={cn(
                   'h-10 w-10 shrink-0 rounded-full',
                   vision.cameraActive
-                    ? 'bg-sky-500/15 text-sky-500'
+                    ? 'bg-info/15 text-info'
                     : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                 )}
               >
@@ -241,7 +241,7 @@ export function VoiceComposer({
               placeholder={placeholder}
               disabled={isRunning}
               rows={1}
-              className="max-h-28 min-h-[40px] flex-1 resize-none border-0 bg-transparent px-1.5 py-2 text-[14px] leading-snug text-foreground placeholder:text-muted-foreground/75 focus-visible:ring-0 focus-visible:ring-offset-0 disabled:opacity-50"
+              className="max-h-28 min-h-[40px] flex-1 resize-none border-0 bg-transparent px-1.5 py-2 text-sm leading-snug text-foreground placeholder:text-muted-foreground focus-visible:ring-0 focus-visible:ring-offset-0 disabled:opacity-50"
               aria-label="Message input"
             />
 
@@ -255,7 +255,7 @@ export function VoiceComposer({
                 onClick={() => wake.armNow()}
                 aria-label="Tap to unlock Eva wake ear"
                 title="Tap once to unlock Hey Eva ear"
-                className="h-10 w-10 shrink-0 rounded-full bg-amber-500/12 text-amber-500 hover:bg-amber-500/20"
+                className="h-10 w-10 shrink-0 rounded-full bg-warning/12 text-warning hover:bg-warning/20"
               >
                 <Ear className="h-4 w-4" />
               </Button>
@@ -324,7 +324,7 @@ export function VoiceComposer({
               placeholder={placeholder}
               disabled={isRunning}
               rows={2}
-              className="max-h-40 min-h-[52px] w-full resize-none border-0 bg-transparent px-1.5 py-1 text-[13.5px] leading-relaxed text-foreground placeholder:text-muted-foreground/80 focus-visible:ring-0 focus-visible:ring-offset-0 disabled:opacity-50"
+              className="max-h-40 min-h-[52px] w-full resize-none border-0 bg-transparent px-1.5 py-1 text-ui leading-relaxed text-foreground placeholder:text-muted-foreground focus-visible:ring-0 focus-visible:ring-offset-0 disabled:opacity-50"
               aria-label="Message input"
             />
 
@@ -341,9 +341,9 @@ export function VoiceComposer({
                   aria-label={vision.cameraActive ? 'Turn off Eva camera eye' : 'Turn on Eva camera eye'}
                   title={vision.cameraActive ? 'Camera Eye active — click to turn off' : 'Attach Camera Eye so Eva can see'}
                   className={cn(
-                    'h-7 gap-1.5 rounded-lg px-2 text-[11.5px] font-medium',
+                    'h-7 gap-1.5 rounded-lg px-2 text-xs font-medium',
                     vision.cameraActive
-                      ? 'bg-sky-500/15 text-sky-600 hover:bg-sky-500/20 dark:text-sky-400'
+                      ? 'bg-info/15 text-info hover:bg-info/20'
                       : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                   )}
                 >
@@ -361,9 +361,9 @@ export function VoiceComposer({
                   aria-label={vision.screenActive ? 'Turn off Eva screen eye' : 'Turn on Eva screen eye'}
                   title={vision.screenActive ? 'Screen Eye active — click to turn off' : 'Share screen/browser so Eva can see'}
                   className={cn(
-                    'h-7 gap-1.5 rounded-lg px-2 text-[11.5px] font-medium',
+                    'h-7 gap-1.5 rounded-lg px-2 text-xs font-medium',
                     vision.screenActive
-                      ? 'bg-sky-500/15 text-sky-600 hover:bg-sky-500/20 dark:text-sky-400'
+                      ? 'bg-info/15 text-info hover:bg-info/20'
                       : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                   )}
                 >
@@ -403,12 +403,12 @@ export function VoiceComposer({
                           : wake.error || 'Click once to unlock mic so Eva hears "Eva" or "Hey Eva"'
                     }
                     className={cn(
-                      'h-7 gap-1.5 rounded-lg px-2 text-[11.5px] font-medium',
+                      'h-7 gap-1.5 rounded-lg px-2 text-xs font-medium',
                       wake.sleepMode
-                        ? 'text-muted-foreground/75 hover:bg-muted hover:text-foreground'
+                        ? 'text-muted-foreground hover:bg-muted hover:text-foreground'
                         : wake.status === 'armed'
-                          ? 'bg-sky-500/12 text-sky-600 hover:bg-sky-500/20 dark:text-sky-400'
-                          : 'bg-amber-500/12 text-amber-600 hover:bg-amber-500/20 dark:text-amber-400'
+                          ? 'bg-info/12 text-info hover:bg-info/20'
+                          : 'bg-warning/12 text-warning hover:bg-warning/20'
                     )}
                   >
                     {wake.sleepMode ? (
@@ -419,8 +419,8 @@ export function VoiceComposer({
                         {wake.status === 'armed' && (
                           <span
                             className={cn(
-                              'ml-1 h-1.5 w-1.5 rounded-full bg-sky-500',
-                              wake.earLevel > 0.12 && 'scale-125 bg-emerald-400'
+                              'ml-1 h-1.5 w-1.5 rounded-full bg-info',
+                              wake.earLevel > 0.12 && 'scale-125 bg-success'
                             )}
                           />
                         )}

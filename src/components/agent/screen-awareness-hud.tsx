@@ -314,7 +314,7 @@ export function ScreenAwarenessHud({
       aria-modal="true"
       aria-label="Screen Awareness and Quick Dictation"
       data-screen-awareness-hud="1"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-scrim p-4 backdrop-blur-xs"
     >
       <div className="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-border bg-popover shadow-2xl">
         {/* Top tab bar */}
@@ -332,7 +332,7 @@ export function ScreenAwarenessHud({
             >
               <Monitor className="h-3.5 w-3.5" />
               Screen Awareness
-              <kbd className="ml-1 hidden font-mono text-[10px] text-muted-foreground sm:inline">
+              <kbd className="ml-1 hidden font-mono text-micro text-muted-foreground sm:inline">
                 Alt+Space
               </kbd>
             </button>
@@ -348,7 +348,7 @@ export function ScreenAwarenessHud({
             >
               <Mic className="h-3.5 w-3.5" />
               Quick Dictation
-              <kbd className="ml-1 hidden font-mono text-[10px] text-muted-foreground sm:inline">
+              <kbd className="ml-1 hidden font-mono text-micro text-muted-foreground sm:inline">
                 Alt+Shift+D
               </kbd>
             </button>
@@ -380,7 +380,7 @@ export function ScreenAwarenessHud({
                       type="button"
                       disabled={screenBusy}
                       onClick={() => void handleCaptureScreen('windows')}
-                      className="inline-flex h-7 items-center gap-1.5 rounded-md border border-emerald-500/35 bg-emerald-500/12 px-2.5 text-xs font-medium text-emerald-700 hover:bg-emerald-500/20 disabled:opacity-50 dark:text-emerald-300"
+                      className="inline-flex h-7 items-center gap-1.5 rounded-md border border-success/35 bg-success/12 px-2.5 text-xs font-medium text-success hover:bg-success/20 disabled:opacity-50 "
                     >
                       <Laptop className="h-3.5 w-3.5" />
                       Capture Windows PC
@@ -399,7 +399,7 @@ export function ScreenAwarenessHud({
               </div>
 
               {/* Screen preview */}
-              <div className="overflow-hidden rounded-lg border border-border bg-zinc-950">
+              <div className="overflow-hidden rounded-lg border border-border bg-nx-deep">
                 {capturedFrame?.dataUrl ? (
                   <img
                     src={capturedFrame.dataUrl}
@@ -425,7 +425,7 @@ export function ScreenAwarenessHud({
                       setScreenPrompt(q)
                       void handleAnalyzeScreen(q)
                     }}
-                    className="rounded-md border border-border bg-background px-2.5 py-1 text-[11px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-40"
+                    className="rounded-md border border-border bg-background px-2.5 py-1 text-micro text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-40"
                   >
                     {q}
                   </button>
@@ -469,7 +469,7 @@ export function ScreenAwarenessHud({
 
               {screenReply && (
                 <div className="space-y-2 rounded-lg border border-border bg-background p-3">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                  <div className="text-micro font-semibold uppercase tracking-wider text-muted-foreground">
                     Eva Screen Analysis
                   </div>
                   <p className="whitespace-pre-wrap text-xs leading-relaxed text-foreground">
@@ -479,7 +479,7 @@ export function ScreenAwarenessHud({
                     <button
                       type="button"
                       onClick={closeScreenHud}
-                      className="inline-flex h-7 items-center gap-1 rounded-md border border-border bg-card px-2.5 text-[11px] font-medium text-foreground hover:bg-muted"
+                      className="inline-flex h-7 items-center gap-1 rounded-md border border-border bg-card px-2.5 text-micro font-medium text-foreground hover:bg-muted"
                     >
                       Continue in Chat
                     </button>
@@ -523,7 +523,7 @@ export function ScreenAwarenessHud({
                     'inline-flex h-8 items-center gap-1.5 rounded-md border px-3 text-xs font-medium transition-colors disabled:opacity-50',
                     recording
                       ? 'border-destructive/50 bg-destructive/15 text-destructive'
-                      : 'border-emerald-500/40 bg-emerald-500/15 text-emerald-700 hover:bg-emerald-500/25 dark:text-emerald-300'
+                      : 'border-success/40 bg-success/15 text-success hover:bg-success/25'
                   )}
                 >
                   {recording ? (
@@ -540,7 +540,7 @@ export function ScreenAwarenessHud({
 
               {/* Rough draft / transcript box */}
               <div className="space-y-1.5">
-                <label className="block font-mono text-[10.5px] uppercase tracking-wider text-muted-foreground">
+                <label className="block font-mono text-micro uppercase tracking-wider text-muted-foreground">
                   Spoken / Raw Draft
                 </label>
                 <div className="flex gap-2">
@@ -557,12 +557,12 @@ export function ScreenAwarenessHud({
                     type="button"
                     disabled={dictationBusy || !rawDraft.trim()}
                     onClick={() => void processDictation({ rawText: rawDraft })}
-                    className="inline-flex h-7 items-center gap-1 rounded-md border border-border bg-background px-2.5 text-[11px] font-medium text-foreground hover:bg-muted disabled:opacity-40"
+                    className="inline-flex h-7 items-center gap-1 rounded-md border border-border bg-background px-2.5 text-micro font-medium text-foreground hover:bg-muted disabled:opacity-40"
                   >
                     {dictationBusy ? (
                       <Loader2 className="h-3 w-3 animate-spin" />
                     ) : (
-                      <Sparkles className="h-3 w-3 text-sky-500" />
+                      <Sparkles className="h-3 w-3 text-info" />
                     )}
                     Polish Text
                   </button>
@@ -576,7 +576,7 @@ export function ScreenAwarenessHud({
               )}
 
               {dictationNotice && (
-                <div className="rounded-md border border-emerald-500/35 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-700 dark:text-emerald-300">
+                <div className="rounded-md border border-success/35 bg-success/10 px-3 py-2 text-xs text-success ">
                   {dictationNotice}
                 </div>
               )}
@@ -584,11 +584,11 @@ export function ScreenAwarenessHud({
               {/* Polished paste-ready output */}
               <div className="space-y-2 rounded-lg border border-border bg-background p-3">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10.5px] uppercase tracking-wider text-muted-foreground">
+                  <span className="font-mono text-micro uppercase tracking-wider text-muted-foreground">
                     Formatted Output
                   </span>
                   {dictationBusy && (
-                    <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
+                    <span className="inline-flex items-center gap-1 text-micro text-muted-foreground">
                       <Loader2 className="h-3 w-3 animate-spin" /> Formatting…
                     </span>
                   )}
@@ -605,9 +605,9 @@ export function ScreenAwarenessHud({
                     type="button"
                     disabled={!formattedText.trim()}
                     onClick={handleCopyDictation}
-                    className="inline-flex h-7 items-center gap-1 rounded-md border border-border bg-background px-2.5 text-[11px] font-medium text-foreground hover:bg-muted disabled:opacity-40"
+                    className="inline-flex h-7 items-center gap-1 rounded-md border border-border bg-background px-2.5 text-micro font-medium text-foreground hover:bg-muted disabled:opacity-40"
                   >
-                    {copied ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
+                    {copied ? <Check className="h-3 w-3 text-success" /> : <Copy className="h-3 w-3" />}
                     {copied ? 'Copied' : 'Copy'}
                   </button>
                   {onInsertIntoChat && (
@@ -618,7 +618,7 @@ export function ScreenAwarenessHud({
                         onInsertIntoChat(formattedText.trim())
                         closeScreenHud()
                       }}
-                      className="inline-flex h-7 items-center gap-1 rounded-md border border-border bg-background px-2.5 text-[11px] font-medium text-foreground hover:bg-muted disabled:opacity-40"
+                      className="inline-flex h-7 items-center gap-1 rounded-md border border-border bg-background px-2.5 text-micro font-medium text-foreground hover:bg-muted disabled:opacity-40"
                     >
                       <MessageSquarePlus className="h-3 w-3" />
                       Insert into Chat
@@ -628,7 +628,7 @@ export function ScreenAwarenessHud({
                     type="button"
                     disabled={!formattedText.trim()}
                     onClick={() => void handleInjectToWindows()}
-                    className="inline-flex h-7 items-center gap-1.5 rounded-md border border-primary/40 bg-primary/15 px-3 text-[11px] font-medium text-primary hover:bg-primary/25 disabled:opacity-40"
+                    className="inline-flex h-7 items-center gap-1.5 rounded-md border border-primary/40 bg-primary/15 px-3 text-micro font-medium text-primary hover:bg-primary/25 disabled:opacity-40"
                   >
                     <Send className="h-3 w-3" />
                     {isElectron || onlineDesktop ? 'Paste into Active Windows App' : 'Copy for Windows App'}

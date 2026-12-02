@@ -101,7 +101,7 @@ export function DevicesPanel() {
       <div className="flex items-start justify-between gap-3 border-b border-border pb-3">
         <div>
           <div className="flex items-center gap-2">
-            <Laptop className="h-4 w-4 text-emerald-400" />
+            <Laptop className="h-4 w-4 text-success" />
             <h2 className="text-sm font-semibold">Connected Computers &amp; Phones</h2>
           </div>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
@@ -112,7 +112,7 @@ export function DevicesPanel() {
           <button
             type="button"
             onClick={() => openSplit('mobile', 'Android & Mobile Control')}
-            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-emerald-500/35 bg-emerald-500/12 px-2 py-1 font-mono text-[10.5px] text-emerald-600 hover:bg-emerald-500/20 dark:text-emerald-300"
+            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-success/35 bg-success/12 px-2 py-1 font-mono text-micro text-success hover:bg-success/20"
           >
             <Smartphone className="h-3 w-3" />
             Mobile Takeover
@@ -120,7 +120,7 @@ export function DevicesPanel() {
           <a
             href="/api/devices/mobile-runner"
             download="nexus-android-bridge.mjs"
-            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-border bg-secondary px-2 py-1 font-mono text-[10.5px] text-secondary-foreground hover:bg-accent"
+            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-border bg-secondary px-2 py-1 font-mono text-micro text-secondary-foreground hover:bg-accent"
           >
             <Download className="h-3 w-3" />
             ADB Bridge
@@ -128,7 +128,7 @@ export function DevicesPanel() {
           <a
             href="/api/devices/runner"
             download="nexus-companion.mjs"
-            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-border bg-secondary px-2 py-1 font-mono text-[10.5px] text-secondary-foreground hover:bg-accent"
+            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-border bg-secondary px-2 py-1 font-mono text-micro text-secondary-foreground hover:bg-accent"
           >
             <Download className="h-3 w-3" />
             Desktop Runner
@@ -144,15 +144,15 @@ export function DevicesPanel() {
         <div className="flex items-start justify-between gap-2">
           <div>
             <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
-              <MonitorSmartphone className="h-3.5 w-3.5 text-sky-500" />
+              <MonitorSmartphone className="h-3.5 w-3.5 text-info" />
               Electron Desktop Shell
               {isElectron && (
-                <span className="font-mono text-[10px] text-emerald-600 dark:text-emerald-400">
+                <span className="font-mono text-micro text-success ">
                   · Running Native
                 </span>
               )}
             </div>
-            <p className="mt-0.5 text-[11px] leading-relaxed text-muted-foreground">
+            <p className="mt-0.5 text-micro leading-relaxed text-muted-foreground">
               Launch Nexus as a native Windows, macOS, or Linux overlay with global hotkeys (<kbd className="font-mono">Alt+Space</kbd> Screen Awareness, <kbd className="font-mono">Alt+Shift+D</kbd> Quick Dictation, <kbd className="font-mono">Ctrl+Shift+E</kbd> Eva Focus).
             </p>
           </div>
@@ -162,9 +162,9 @@ export function DevicesPanel() {
                 type="button"
                 onClick={() => void handleTogglePin()}
                 className={cn(
-                  'inline-flex items-center gap-1 whitespace-nowrap rounded-md border px-2 py-1 text-[11px] font-medium transition-colors',
+                  'inline-flex items-center gap-1 whitespace-nowrap rounded-md border px-2 py-1 text-micro font-medium transition-colors',
                   alwaysOnTop
-                    ? 'border-sky-500/40 bg-sky-500/12 text-sky-600 dark:text-sky-400'
+                    ? 'border-info/40 bg-info/12 text-info'
                     : 'border-border bg-background text-muted-foreground hover:text-foreground'
                 )}
               >
@@ -175,7 +175,7 @@ export function DevicesPanel() {
             <a
               href="/api/devices/electron"
               download="nexus-electron-config.json"
-              className="inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-border bg-background px-2 py-1 font-mono text-[10.5px] text-foreground hover:bg-muted"
+              className="inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-border bg-background px-2 py-1 font-mono text-micro text-foreground hover:bg-muted"
             >
               <Download className="h-3 w-3" />
               Config
@@ -184,16 +184,16 @@ export function DevicesPanel() {
         </div>
 
         <div className="flex items-center justify-between gap-2 rounded-md border border-border bg-background px-2.5 py-1.5">
-          <code className="nice-scroll overflow-x-auto font-mono text-[10.5px] text-foreground">
+          <code className="nice-scroll overflow-x-auto font-mono text-micro text-foreground">
             {electronCommand}
           </code>
           <button
             type="button"
             onClick={() => copyText('electron', electronCommand)}
-            className="inline-flex shrink-0 items-center gap-1 rounded border border-border bg-muted/40 px-2 py-0.5 font-mono text-[10px] hover:bg-muted"
+            className="inline-flex shrink-0 items-center gap-1 rounded border border-border bg-muted/40 px-2 py-0.5 font-mono text-micro hover:bg-muted"
           >
             {copiedKey === 'electron' ? (
-              <Check className="h-3 w-3 text-emerald-500" />
+              <Check className="h-3 w-3 text-success" />
             ) : (
               <Copy className="h-3 w-3" />
             )}
@@ -207,7 +207,7 @@ export function DevicesPanel() {
         onSubmit={handlePair}
         className="mt-3 space-y-2.5 rounded-lg border border-border bg-card/40 p-3"
       >
-        <div className="font-mono text-[10.5px] uppercase tracking-wider text-muted-foreground">
+        <div className="font-mono text-micro uppercase tracking-wider text-muted-foreground">
           Pair Computer or Android Phone (Companion Bridge)
         </div>
         <div className="flex flex-wrap gap-2">
@@ -225,7 +225,7 @@ export function DevicesPanel() {
                     : 'e.g. MacBook Pro'
             }
             aria-label="Device name"
-            className="h-8 min-w-36 flex-1 rounded-md border border-border bg-background px-2.5 text-xs text-foreground outline-none focus:border-emerald-400/60"
+            className="h-8 min-w-36 flex-1 rounded-md border border-border bg-background px-2.5 text-xs text-foreground outline-none focus:border-success/60"
           />
           <select
             value={platform}
@@ -242,7 +242,7 @@ export function DevicesPanel() {
           <button
             type="submit"
             disabled={pairing}
-            className="inline-flex h-8 items-center gap-1 rounded-md border border-emerald-500/40 bg-emerald-500/15 px-3 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-500/25 disabled:opacity-50 dark:text-emerald-200"
+            className="inline-flex h-8 items-center gap-1 rounded-md border border-success/40 bg-success/15 px-3 text-xs font-medium text-success transition-colors hover:bg-success/25 disabled:opacity-50 "
           >
             <Plus className="h-3.5 w-3.5" />
             Pair
@@ -254,23 +254,23 @@ export function DevicesPanel() {
       {freshToken && (
         <div
           data-pairing-token-card="1"
-          className="mt-3 space-y-2 rounded-lg border border-emerald-500/35 bg-emerald-500/8 p-3"
+          className="mt-3 space-y-2 rounded-lg border border-success/35 bg-success/8 p-3"
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="flex items-center gap-1.5 font-mono text-[11px] font-semibold text-emerald-600 dark:text-emerald-300">
+            <span className="flex items-center gap-1.5 font-mono text-micro font-semibold text-success ">
               <Terminal className="h-3.5 w-3.5" />
               Paired: {freshToken.deviceName}
             </span>
             <button
               type="button"
               onClick={() => copyText('cmd', oneLineCommand)}
-              className="inline-flex items-center gap-1 rounded border border-border bg-background px-2 py-0.5 font-mono text-[10.5px] hover:bg-accent"
+              className="inline-flex items-center gap-1 rounded border border-border bg-background px-2 py-0.5 font-mono text-micro hover:bg-accent"
             >
-              {copiedKey === 'cmd' ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
+              {copiedKey === 'cmd' ? <Check className="h-3 w-3 text-success" /> : <Copy className="h-3 w-3" />}
               {copiedKey === 'cmd' ? 'Copied' : 'Copy Command'}
             </button>
           </div>
-          <p className="text-[11px] text-muted-foreground">
+          <p className="text-micro text-muted-foreground">
             {isFreshMobile
               ? 'Run this on a host with ADB + USB or Wireless Debugging enabled (requires Node 22+ and adb). Save this token now — it is hashed on the server.'
               : isFreshWindows
@@ -280,30 +280,30 @@ export function DevicesPanel() {
           {isFreshWindows && (
             <div className="space-y-1">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                <span className="font-mono text-micro uppercase tracking-wider text-muted-foreground">
                   Windows PowerShell
                 </span>
                 <button
                   type="button"
                   onClick={() => copyText('ps', windowsPsCommand)}
-                  className="inline-flex items-center gap-1 rounded border border-border bg-background px-2 py-0.5 font-mono text-[10px] hover:bg-accent"
+                  className="inline-flex items-center gap-1 rounded border border-border bg-background px-2 py-0.5 font-mono text-micro hover:bg-accent"
                 >
-                  {copiedKey === 'ps' ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
+                  {copiedKey === 'ps' ? <Check className="h-3 w-3 text-success" /> : <Copy className="h-3 w-3" />}
                   {copiedKey === 'ps' ? 'Copied' : 'Copy PowerShell'}
                 </button>
               </div>
-              <pre className="nice-scroll overflow-x-auto rounded-md border border-border bg-background p-2 font-mono text-[10.5px] leading-relaxed text-foreground">
+              <pre className="nice-scroll overflow-x-auto rounded-md border border-border bg-background p-2 font-mono text-micro leading-relaxed text-foreground">
                 {windowsPsCommand}
               </pre>
             </div>
           )}
           <div className="space-y-1">
             {isFreshWindows && (
-              <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+              <span className="font-mono text-micro uppercase tracking-wider text-muted-foreground">
                 Bash / Git Bash / macOS / Linux
               </span>
             )}
-            <pre className="nice-scroll overflow-x-auto rounded-md border border-border bg-background p-2 font-mono text-[10.5px] leading-relaxed text-foreground">
+            <pre className="nice-scroll overflow-x-auto rounded-md border border-border bg-background p-2 font-mono text-micro leading-relaxed text-foreground">
               {oneLineCommand}
             </pre>
           </div>
@@ -312,8 +312,8 @@ export function DevicesPanel() {
 
       {/* Synced Connected Folders & Allowed Apps Summary Strip */}
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-card/30 px-3 py-2">
-        <div className="flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
-          <FolderCheck className="h-3.5 w-3.5 text-emerald-500" />
+        <div className="flex flex-wrap items-center gap-2 text-micro text-muted-foreground">
+          <FolderCheck className="h-3.5 w-3.5 text-success" />
           <span className="font-mono tabular-nums text-foreground">
             {connectedFolders.filter((f) => f.enabled).length} folders
           </span>
@@ -326,7 +326,7 @@ export function DevicesPanel() {
         <button
           type="button"
           onClick={() => openSplit('permissions', 'Permissions & Access Controls')}
-          className="inline-flex items-center gap-1 rounded-md border border-border bg-background px-2 py-1 text-[11px] font-medium text-foreground hover:bg-muted"
+          className="inline-flex items-center gap-1 rounded-md border border-border bg-background px-2 py-1 text-micro font-medium text-foreground hover:bg-muted"
         >
           <Shield className="h-3 w-3" />
           Manage Allowlists
@@ -335,7 +335,7 @@ export function DevicesPanel() {
 
       {/* Paired devices list */}
       <div className="mt-4">
-        <div className="mb-2 flex items-center justify-between font-mono text-[10.5px] uppercase tracking-wider text-muted-foreground">
+        <div className="mb-2 flex items-center justify-between font-mono text-micro uppercase tracking-wider text-muted-foreground">
           <span>Paired Devices</span>
           <span className="tabular-nums">{devices.length}</span>
         </div>
@@ -353,17 +353,17 @@ export function DevicesPanel() {
                     <span
                       className={cn(
                         'h-2 w-2 shrink-0 rounded-full',
-                        dev.status === 'online' ? 'bg-emerald-400 pulse-dot' : 'bg-muted-foreground/40'
+                        dev.status === 'online' ? 'bg-success pulse-dot' : 'bg-muted-foreground/40'
                       )}
                     />
                     <span className="truncate text-xs font-semibold text-foreground">{dev.name}</span>
                     {dev.id === 'local_host' && (
-                      <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[9px] font-medium text-emerald-600 dark:text-emerald-400">
+                      <span className="rounded bg-success/15 px-1.5 py-0.5 font-mono text-micro font-medium text-success ">
                         Host PC
                       </span>
                     )}
                   </div>
-                  <div className="mt-0.5 font-mono text-[10.5px] text-muted-foreground">
+                  <div className="mt-0.5 font-mono text-micro text-muted-foreground">
                     {dev.platform} · {dev.status}
                     {dev.lastSeenAt && ` · seen ${new Date(dev.lastSeenAt).toLocaleTimeString()}`}
                   </div>
@@ -377,7 +377,7 @@ export function DevicesPanel() {
                         await captureWindowsScreen(dev.id)
                         openSplit('browser', `${dev.name} Live Workspace`)
                       }}
-                      className="inline-flex h-7 items-center gap-1 rounded-md border border-emerald-500/35 bg-emerald-500/10 px-2 font-mono text-[10.5px] text-emerald-700 hover:bg-emerald-500/20 disabled:opacity-40 dark:text-emerald-300"
+                      className="inline-flex h-7 items-center gap-1 rounded-md border border-success/35 bg-success/10 px-2 font-mono text-micro text-success hover:bg-success/20 disabled:opacity-40 "
                     >
                       <Monitor className="h-3 w-3" />
                       Capture Screen

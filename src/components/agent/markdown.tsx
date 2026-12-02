@@ -25,7 +25,7 @@ export function Markdown({ children }: { children: string }) {
           if (!match && !text.includes('\n')) {
             return (
               <code
-                className="rounded-[5px] border border-white/[0.07] bg-white/[0.06] px-1.5 py-0.5 font-mono text-[0.86em] text-zinc-200"
+                className="rounded-[5px] border border-foreground/8 bg-foreground/6 px-1.5 py-0.5 font-mono text-[0.86em] text-foreground"
                 {...props}
               >
                 {children}
@@ -44,7 +44,7 @@ export function Markdown({ children }: { children: string }) {
                 alt={String(alt ?? 'image')}
                 loading="lazy"
                 referrerPolicy="no-referrer"
-                className="my-2 max-h-96 w-auto max-w-full rounded-xl border border-border bg-muted/40 object-contain dark:border-white/[0.08] dark:bg-black/30"
+                className="my-2 max-h-96 w-auto max-w-full rounded-xl border border-border bg-muted/40 object-contain dark:border-foreground/8 dark:bg-nx-deep/70"
               />
             </a>
           )
@@ -54,7 +54,7 @@ export function Markdown({ children }: { children: string }) {
             href={String(href ?? '#')}
             target="_blank"
             rel="noreferrer"
-            className="text-zinc-300 underline decoration-zinc-500/60 underline-offset-2 transition-colors hover:text-zinc-100"
+            className="text-foreground/85 underline decoration-zinc-500/60 underline-offset-2 transition-colors hover:text-foreground"
           >
             {children}
           </a>

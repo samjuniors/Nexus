@@ -130,7 +130,7 @@ export function MobileNavDrawer() {
             type="button"
             onClick={goVoiceAgent}
             className={cn(
-              'flex min-h-[52px] items-center gap-3 rounded-2xl border px-3.5 text-left text-[13.5px] font-medium transition-colors active:scale-[0.98]',
+              'flex min-h-[52px] items-center gap-3 rounded-2xl border px-3.5 text-left text-ui font-medium transition-colors active:scale-[0.98]',
               layoutMode === 'focus'
                 ? 'border-nx-accent/45 bg-nx-accent/14 text-nx-accent'
                 : 'border-border/75 bg-background/65 text-foreground hover:bg-muted'
@@ -147,7 +147,7 @@ export function MobileNavDrawer() {
               setOpen(false)
               setSettingsOpen(true)
             }}
-            className="flex min-h-[52px] items-center gap-3 rounded-2xl border border-border/75 bg-background/65 px-3.5 text-left text-[13.5px] font-medium text-foreground transition-colors hover:bg-muted active:scale-[0.98]"
+            className="flex min-h-[52px] items-center gap-3 rounded-2xl border border-border/75 bg-background/65 px-3.5 text-left text-ui font-medium text-foreground transition-colors hover:bg-muted active:scale-[0.98]"
           >
             <Settings className="h-5 w-5 shrink-0 text-muted-foreground" />
             <span className="truncate">Settings</span>
@@ -168,13 +168,13 @@ export function MobileNavDrawer() {
             <div className="flex min-w-0 items-center gap-3">
               <Server className="h-5 w-5 shrink-0 text-nx-accent" />
               <div className="min-w-0">
-                <div className="text-[13.5px] font-semibold text-foreground">Switch Server URL</div>
-                <div className="truncate text-[11.5px] text-muted-foreground">
+                <div className="text-ui font-semibold text-foreground">Switch Server URL</div>
+                <div className="truncate text-xs text-muted-foreground">
                   {platform.serverUrl || 'Cloud, Wi-Fi LAN, or USB ADB'}
                 </div>
               </div>
             </div>
-            <span className="shrink-0 rounded-full bg-nx-accent/18 px-2.5 py-1 text-[11px] font-medium text-nx-accent">
+            <span className="shrink-0 rounded-full bg-nx-accent/18 px-2.5 py-1 text-micro font-medium text-nx-accent">
               APK
             </span>
           </button>
@@ -191,15 +191,15 @@ export function MobileNavDrawer() {
                 <div className="flex min-w-0 items-center gap-3">
                   <Download className="h-5 w-5 shrink-0 text-nx-accent" />
                   <div className="min-w-0">
-                    <div className="text-[13.5px] font-semibold text-foreground">Install Nexus Eva App</div>
-                    <div className="truncate text-[11.5px] text-muted-foreground">
+                    <div className="text-ui font-semibold text-foreground">Install Nexus Eva App</div>
+                    <div className="truncate text-xs text-muted-foreground">
                       Add to home screen for full-screen mobile experience
                     </div>
                   </div>
                 </div>
               </button>
               {iosGuideOpen && (
-                <p className="rounded-xl border border-border/70 bg-muted/40 px-3.5 py-2.5 text-[12px] text-muted-foreground">
+                <p className="rounded-xl border border-border/70 bg-muted/40 px-3.5 py-2.5 text-xs text-muted-foreground">
                   In Safari, tap the <strong>Share</strong> button and choose{' '}
                   <strong>Add to Home Screen</strong>.
                 </p>
@@ -210,7 +210,7 @@ export function MobileNavDrawer() {
 
         {/* Takeover & Live Tools — 2-column Material 3 cards */}
         <div>
-          <div className="mb-2 px-1 text-[11.5px] font-semibold uppercase tracking-wider text-muted-foreground">
+          <div className="mb-2 px-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             Takeover &amp; Live Tools
           </div>
           <div className="grid grid-cols-2 gap-2">
@@ -219,7 +219,7 @@ export function MobileNavDrawer() {
                 key={mode}
                 type="button"
                 onClick={() => goPanel(mode, title)}
-                className="flex min-h-[48px] items-center gap-2.5 rounded-2xl border border-border/65 bg-background/55 px-3 text-left text-[13px] font-medium text-foreground/95 transition-colors hover:bg-muted active:scale-[0.98]"
+                className="flex min-h-[48px] items-center gap-2.5 rounded-2xl border border-border/65 bg-background/55 px-3 text-left text-ui font-medium text-foreground/95 transition-colors hover:bg-muted active:scale-[0.98]"
               >
                 <Icon className="h-4 w-4 shrink-0 text-muted-foreground" />
                 <span className="truncate">{label}</span>
@@ -233,7 +233,7 @@ export function MobileNavDrawer() {
                   setOpen(false)
                   setGbrainGraphOpen(true)
                 }}
-                className="flex min-h-[48px] items-center gap-2.5 rounded-2xl border border-border/65 bg-background/55 px-3 text-left text-[13px] font-medium text-foreground/95 transition-colors hover:bg-muted active:scale-[0.98]"
+                className="flex min-h-[48px] items-center gap-2.5 rounded-2xl border border-border/65 bg-background/55 px-3 text-left text-ui font-medium text-foreground/95 transition-colors hover:bg-muted active:scale-[0.98]"
               >
                 <Network className="h-4 w-4 shrink-0 text-muted-foreground" />
                 <span className="truncate">GBrain Graph</span>
@@ -244,7 +244,7 @@ export function MobileNavDrawer() {
 
         {/* Workspace Views — Material 3 list rows */}
         <div>
-          <div className="mb-2 px-1 text-[11.5px] font-semibold uppercase tracking-wider text-muted-foreground">
+          <div className="mb-2 px-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             Workspace
           </div>
           <div className="divide-y divide-border/50 overflow-hidden rounded-2xl border border-border/70 bg-background/55">
@@ -259,7 +259,7 @@ export function MobileNavDrawer() {
                   onClick={() => goTab(tab)}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'flex min-h-[50px] w-full items-center gap-3.5 px-4 text-left text-[14px] transition-colors active:bg-muted/80',
+                    'flex min-h-[50px] w-full items-center gap-3.5 px-4 text-left text-sm transition-colors active:bg-muted/80',
                     active
                       ? 'bg-nx-accent/12 font-semibold text-foreground'
                       : 'text-foreground/85 hover:bg-muted/60'

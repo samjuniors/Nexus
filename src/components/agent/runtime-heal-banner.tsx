@@ -20,10 +20,10 @@ export function RuntimeHealBanner() {
     <div
       role="alert"
       data-runtime-heal-banner="1"
-      className="fixed bottom-4 left-4 z-50 w-full max-w-md rounded-xl border border-red-500/35 bg-card p-3.5 shadow-xl"
+      className="fixed bottom-4 left-4 z-50 w-full max-w-md rounded-xl border border-danger/35 bg-card p-3.5 shadow-xl"
     >
       <div className="flex items-start gap-2.5">
-        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-red-500" />
+        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-danger" />
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-semibold text-foreground">Runtime error detected</span>
@@ -36,7 +36,7 @@ export function RuntimeHealBanner() {
               <X className="h-3.5 w-3.5" />
             </button>
           </div>
-          <p className="mt-1 line-clamp-2 font-mono text-[11px] leading-relaxed text-muted-foreground break-words">
+          <p className="mt-1 line-clamp-2 font-mono text-micro leading-relaxed text-muted-foreground break-words">
             {alert.message}
           </p>
           <div className="mt-2.5 flex items-center gap-2">

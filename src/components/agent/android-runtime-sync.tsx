@@ -180,7 +180,7 @@ export function AndroidRuntimeSync({
       role="status"
       aria-live="polite"
       data-offline-banner="1"
-      className="fixed top-2 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full border border-amber-500/40 bg-card/95 px-3.5 py-1.5 text-xs font-medium text-amber-500 shadow-lg backdrop-blur-md"
+      className="fixed top-2 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full border border-warning/40 bg-card/95 px-3.5 py-1.5 text-xs font-medium text-warning shadow-lg backdrop-blur-md"
     >
       <WifiOff className="h-3.5 w-3.5 shrink-0" />
       <span>

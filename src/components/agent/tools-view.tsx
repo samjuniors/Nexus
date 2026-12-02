@@ -21,16 +21,16 @@ import { cn } from '@/lib/utils'
 
 function sourceBadge(source: string) {
   if (source === 'builtin') {
-    return <Badge variant="outline" className="h-4 px-1.5 text-[9px] border-white/15 bg-white/[0.04] text-zinc-300">built-in</Badge>
+    return <Badge variant="outline" className="h-4 px-1.5 text-micro border-foreground/15 bg-foreground/4 text-foreground/85">built-in</Badge>
   }
   if (source.startsWith('plugin:')) {
     return (
-      <Badge variant="outline" className="h-4 px-1.5 text-[9px] border-white/[0.1] bg-white/[0.04] text-zinc-300">
+      <Badge variant="outline" className="h-4 px-1.5 text-micro border-foreground/10 bg-foreground/4 text-foreground/85">
         plugin · {source.slice(7)}
       </Badge>
     )
   }
-  return <Badge variant="outline" className="h-4 px-1.5 text-[9px] border-white/15 bg-white/5 text-muted-foreground">{source}</Badge>
+  return <Badge variant="outline" className="h-4 px-1.5 text-micro border-foreground/15 bg-foreground/5 text-muted-foreground">{source}</Badge>
 }
 
 export function ToolsView() {
@@ -91,36 +91,36 @@ export function ToolsView() {
               {tools.filter((t) => t.enabled).length + mcpTools.length} armed
             </Badge>
           </div>
-          <p className="text-[13px] text-muted-foreground">
+          <p className="text-ui text-muted-foreground">
             Atomic capabilities the agent can call during missions. Plugin tools appear here once their plugin is
             installed; MCP tools follow their server.
           </p>
         </header>
 
         <section aria-label="Tool arsenal" className="space-y-3">
-          <h2 className="terminal-label text-[10px] text-muted-foreground">{'// arsenal'}</h2>
-          <div className="overflow-hidden rounded-xl border border-white/8">
-            <div className="hidden sm:grid grid-cols-[1.4fr_2.2fr_1fr_0.7fr_auto_auto] gap-3 border-b border-white/6 bg-black/30 px-4 py-2.5 text-left">
+          <h2 className="terminal-label text-micro text-muted-foreground">{'// arsenal'}</h2>
+          <div className="overflow-hidden rounded-xl border border-foreground/8">
+            <div className="hidden sm:grid grid-cols-[1.4fr_2.2fr_1fr_0.7fr_auto_auto] gap-3 border-b border-foreground/8 bg-nx-deep/70 px-4 py-2.5 text-left">
               {['Tool', 'What it does', 'Source', 'Uses', 'Armed', ''].map((h, i) => (
-                <span key={i} className="terminal-label text-[9px] text-muted-foreground">{h}</span>
+                <span key={i} className="terminal-label text-micro text-muted-foreground">{h}</span>
               ))}
             </div>
             {tools.map((t) => (
               <div
                 key={t.id}
                 className={cn(
-                  'grid grid-cols-[1.4fr_2.2fr] sm:grid-cols-[1.4fr_2.2fr_1fr_0.7fr_auto_auto] gap-3 items-center border-b border-white/4 px-4 py-3 last:border-0',
+                  'grid grid-cols-[1.4fr_2.2fr] sm:grid-cols-[1.4fr_2.2fr_1fr_0.7fr_auto_auto] gap-3 items-center border-b border-foreground/8 px-4 py-3 last:border-0',
                   !t.enabled && 'opacity-50'
                 )}
               >
                 <div className="min-w-0">
-                  <div className="text-[13px] font-medium truncate">{t.name}</div>
-                  <code className="font-mono text-[10px] text-zinc-300">{t.slug}()</code>
+                  <div className="text-ui font-medium truncate">{t.name}</div>
+                  <code className="font-mono text-micro text-foreground/85">{t.slug}()</code>
                 </div>
-                <p className="hidden sm:block text-[12px] text-muted-foreground line-clamp-2">{t.description}</p>
+                <p className="hidden sm:block text-xs text-muted-foreground line-clamp-2">{t.description}</p>
                 <div className="hidden sm:block">{sourceBadge(t.source)}</div>
-                <span className="hidden sm:inline-flex items-center gap-1 text-[11px] text-muted-foreground">
-                  <Zap className="h-3 w-3 text-zinc-400" />{t.usageCount}
+                <span className="hidden sm:inline-flex items-center gap-1 text-micro text-muted-foreground">
+                  <Zap className="h-3 w-3 text-muted-foreground" />{t.usageCount}
                 </span>
                 <Switch
                   checked={t.enabled}
@@ -130,7 +130,7 @@ export function ToolsView() {
                 />
                 {t.source !== 'builtin' ? (
                   <button
-                    className="text-muted-foreground transition-colors hover:text-red-300 disabled:opacity-40"
+                    className="text-muted-foreground transition-colors hover:text-danger disabled:opacity-40"
                     disabled={busyId === t.id}
                     onClick={() => setConfirm({ id: t.id, name: t.name })}
                     aria-label={`Remove ${t.name}`}
@@ -149,20 +149,20 @@ export function ToolsView() {
         </section>
 
         <section aria-label="MCP tools" className="space-y-3">
-          <h2 className="terminal-label text-[10px] text-muted-foreground">{'// mcp server tools'}</h2>
+          <h2 className="terminal-label text-micro text-muted-foreground">{'// mcp server tools'}</h2>
           <div className="grid gap-2.5 sm:grid-cols-2">
             {mcpTools.map((t) => (
-              <div key={t.slug} className="rounded-xl border border-amber-400/15 bg-amber-400/4 p-3.5">
+              <div key={t.slug} className="rounded-xl border border-warning/15 bg-warning/4 p-3.5">
                 <div className="flex items-center gap-2">
-                  <Server className="h-3.5 w-3.5 text-zinc-400" />
-                  <code className="font-mono text-[11.5px] text-zinc-300 truncate">{t.slug}()</code>
+                  <Server className="h-3.5 w-3.5 text-muted-foreground" />
+                  <code className="font-mono text-xs text-foreground/85 truncate">{t.slug}()</code>
                 </div>
-                <p className="mt-1.5 text-[12px] text-muted-foreground line-clamp-2">{t.description || 'No description'}</p>
-                <p className="mt-1.5 text-[10px] text-muted-foreground/70">exposed by {t.server}</p>
+                <p className="mt-1.5 text-xs text-muted-foreground line-clamp-2">{t.description || 'No description'}</p>
+                <p className="mt-1.5 text-micro text-muted-foreground">exposed by {t.server}</p>
               </div>
             ))}
             {mcpTools.length === 0 && (
-              <p className="col-span-2 rounded-xl border border-dashed border-white/10 p-6 text-center text-xs text-muted-foreground">
+              <p className="col-span-2 rounded-xl border border-dashed border-foreground/10 p-6 text-center text-xs text-muted-foreground">
                 No connected MCP servers — connect one in the MCP Servers tab.
               </p>
             )}
@@ -172,7 +172,7 @@ export function ToolsView() {
 
       {/* remove tool confirm */}
       <AlertDialog open={confirm !== null} onOpenChange={(open) => !open && setConfirm(null)}>
-        <AlertDialogContent className="border-white/10 bg-card">
+        <AlertDialogContent className="border-foreground/10 bg-card">
           <AlertDialogHeader>
             <AlertDialogTitle>Remove tool {confirm?.name}?</AlertDialogTitle>
             <AlertDialogDescription>
@@ -181,8 +181,8 @@ export function ToolsView() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel className="border-white/10 bg-transparent">Cancel</AlertDialogCancel>
-            <AlertDialogAction className="gap-1.5 bg-red-500/90 text-white hover:bg-red-500" onClick={() => void remove()}>
+            <AlertDialogCancel className="border-foreground/10 bg-transparent">Cancel</AlertDialogCancel>
+            <AlertDialogAction className="gap-1.5 bg-danger/90 text-status-foreground hover:bg-danger" onClick={() => void remove()}>
               <Trash2 className="h-3.5 w-3.5" />
               Remove
             </AlertDialogAction>

@@ -36,11 +36,11 @@ const ARTIFACT_GUIDE: EmptyStateGuideStep[] = [
 ]
 
 const KIND_META: Record<ArtifactDTO['kind'], { label: string; icon: typeof ImageIcon; accent: string }> = {
-  image: { label: 'Image', icon: ImageIcon, accent: 'text-sky-300/80' },
-  audio: { label: 'Audio', icon: Music, accent: 'text-violet-300/80' },
-  document: { label: 'Document', icon: FileText, accent: 'text-amber-300/80' },
-  data: { label: 'Data', icon: FileJson, accent: 'text-emerald-300/80' },
-  text: { label: 'Text', icon: FileText, accent: 'text-zinc-300/80' },
+  image: { label: 'Image', icon: ImageIcon, accent: 'text-info' },
+  audio: { label: 'Audio', icon: Music, accent: 'text-eva' },
+  document: { label: 'Document', icon: FileText, accent: 'text-warning' },
+  data: { label: 'Data', icon: FileJson, accent: 'text-success' },
+  text: { label: 'Text', icon: FileText, accent: 'text-foreground/85' },
 }
 
 type Filter = 'all' | ArtifactDTO['kind']
@@ -60,7 +60,7 @@ function ArtifactCard({ artifact }: { artifact: ArtifactDTO }) {
   const Icon = meta.icon
 
   return (
-    <div className="group relative overflow-hidden rounded-xl border border-white/[0.07] bg-white/[0.02] transition-colors hover:border-white/[0.16]">
+    <div className="group relative overflow-hidden rounded-xl border border-foreground/8 bg-foreground/2 transition-colors hover:border-foreground/16">
       {/* preview area */}
       {artifact.kind === 'image' ? (
         <a href={artifact.url} target="_blank" rel="noreferrer" className="block">
@@ -69,12 +69,12 @@ function ArtifactCard({ artifact }: { artifact: ArtifactDTO }) {
             alt={artifact.name}
             loading="lazy"
             referrerPolicy="no-referrer"
-            className="aspect-[4/3] w-full bg-black/30 object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+            className="aspect-[4/3] w-full bg-nx-deep/70 object-cover transition-transform duration-300 group-hover:scale-[1.03]"
           />
         </a>
       ) : artifact.kind === 'audio' ? (
-        <div className="flex aspect-[4/3] flex-col items-center justify-center gap-3 bg-black/20 px-4">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04]">
+        <div className="flex aspect-[4/3] flex-col items-center justify-center gap-3 bg-nx-deep/50 px-4">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-foreground/10 bg-foreground/4">
             <Music className={cn('h-5 w-5', meta.accent)} />
           </div>
           <audio controls src={artifact.url} preload="none" className="h-8 w-full" />
@@ -84,24 +84,24 @@ function ArtifactCard({ artifact }: { artifact: ArtifactDTO }) {
           href={artifact.url}
           target="_blank"
           rel="noreferrer"
-          className="flex aspect-[4/3] flex-col items-center justify-center gap-3 bg-black/20 px-4"
+          className="flex aspect-[4/3] flex-col items-center justify-center gap-3 bg-nx-deep/50 px-4"
         >
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04]">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-foreground/10 bg-foreground/4">
             <Icon className={cn('h-5 w-5', meta.accent)} />
           </div>
-          <span className="line-clamp-3 break-all text-center font-mono text-[10px] leading-relaxed text-muted-foreground">
+          <span className="line-clamp-3 break-all text-center font-mono text-micro leading-relaxed text-muted-foreground">
             {artifact.name}
           </span>
         </a>
       )}
 
       {/* footer */}
-      <div className="border-t border-white/[0.06] px-3 py-2.5">
+      <div className="border-t border-foreground/8 px-3 py-2.5">
         <div className="flex items-center gap-2">
           <Icon className={cn('h-3.5 w-3.5 shrink-0', meta.accent)} />
-          <span className="truncate font-mono text-[11px] text-zinc-200">{artifact.name}</span>
+          <span className="truncate font-mono text-micro text-foreground">{artifact.name}</span>
         </div>
-        <div className="mt-1 flex items-center gap-2 text-[9.5px] text-muted-foreground/70">
+        <div className="mt-1 flex items-center gap-2 text-micro text-muted-foreground">
           <span className="terminal-label">{meta.label}</span>
           <span>·</span>
           <span>{artifact.sizeLabel}</span>
@@ -116,14 +116,14 @@ function ArtifactCard({ artifact }: { artifact: ArtifactDTO }) {
           href={artifact.url}
           download={artifact.name}
           aria-label={`Download ${artifact.name}`}
-          className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/15 bg-black/60 text-zinc-300 backdrop-blur transition-colors hover:text-white"
+          className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/15 bg-black/60 text-white/85 backdrop-blur transition-colors hover:text-white"
         >
           <Download className="h-3.5 w-3.5" />
         </a>
         <button
           onClick={() => void deleteArtifact(artifact.name)}
           aria-label={`Delete ${artifact.name}`}
-          className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/15 bg-black/60 text-zinc-300 backdrop-blur transition-colors hover:border-red-400/40 hover:text-red-300"
+          className="flex h-7 w-7 items-center justify-center rounded-lg border border-foreground/15 bg-nx-deep/85 text-foreground/85 backdrop-blur transition-colors hover:border-danger/40 hover:text-danger"
         >
           <Trash2 className="h-3.5 w-3.5" />
         </button>
@@ -162,16 +162,16 @@ export function ArtifactsView() {
       <div className="mx-auto max-w-4xl px-4 py-6 md:px-6">
         {/* header */}
         <div className="flex flex-wrap items-center gap-2.5">
-          <FolderOpen className="h-4.5 w-4.5 text-zinc-400" />
+          <FolderOpen className="h-4.5 w-4.5 text-muted-foreground" />
           <h1 className="text-sm font-semibold tracking-tight">Artifacts</h1>
-          <span className="terminal-label ml-1 text-[9px] text-muted-foreground/70">
+          <span className="terminal-label ml-1 text-micro text-muted-foreground">
             everything the agent created
           </span>
           <span className="flex-1" />
           <Button
             variant="outline"
             size="sm"
-            className="h-7 gap-1.5 border-white/10 bg-transparent px-2.5 text-[11px]"
+            className="h-7 gap-1.5 border-foreground/10 bg-transparent px-2.5 text-micro"
             onClick={() => void onRefresh()}
             disabled={refreshing}
           >
@@ -187,14 +187,14 @@ export function ArtifactsView() {
               key={f.key}
               onClick={() => setFilter(f.key)}
               className={cn(
-                'flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11.5px] transition-colors',
+                'flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs transition-colors',
                 filter === f.key
-                  ? 'border-white/20 bg-white/[0.07] text-zinc-100'
-                  : 'border-white/[0.06] bg-transparent text-muted-foreground hover:border-white/15 hover:text-zinc-300'
+                  ? 'border-foreground/20 bg-foreground/7 text-foreground'
+                  : 'border-foreground/8 bg-transparent text-muted-foreground hover:border-foreground/15 hover:text-foreground/85'
               )}
             >
               {f.label}
-              <span className="font-mono text-[9.5px] text-muted-foreground/60">{counts[f.key] ?? 0}</span>
+              <span className="font-mono text-micro text-muted-foreground">{counts[f.key] ?? 0}</span>
             </button>
           ))}
         </div>
@@ -217,7 +217,7 @@ export function ArtifactsView() {
               <Button
                 size="sm"
                 variant="outline"
-                className="h-8 gap-1.5 border-white/10 bg-transparent text-xs"
+                className="h-8 gap-1.5 border-foreground/10 bg-transparent text-xs"
                 onClick={() => setFilter('all')}
               >
                 <RotateCcw className="h-3.5 w-3.5" />
@@ -242,7 +242,7 @@ export function ArtifactsView() {
                 <Button
                   size="sm"
                   variant="outline"
-                  className="h-8 gap-1.5 border-white/10 bg-transparent text-xs"
+                  className="h-8 gap-1.5 border-foreground/10 bg-transparent text-xs"
                   onClick={() => void onRefresh()}
                   disabled={refreshing}
                 >

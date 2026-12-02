@@ -81,7 +81,7 @@ export function Typewriter({
       {!done && (
         <span
           aria-hidden
-          className="mt-0.5 inline-block h-4 w-2 translate-y-0.5 animate-pulse rounded-[2px] bg-zinc-400/80"
+          className="mt-0.5 inline-block h-4 w-2 translate-y-0.5 animate-pulse rounded-[2px] bg-muted-foreground/80"
         />
       )}
     </div>

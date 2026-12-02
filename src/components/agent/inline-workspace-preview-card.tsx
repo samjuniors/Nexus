@@ -27,28 +27,28 @@ const STATUS_META: Record<
 > = {
   running: {
     label: 'Running in background',
-    dotClass: 'bg-emerald-500 animate-pulse',
-    textClass: 'text-emerald-600 dark:text-emerald-400',
+    dotClass: 'bg-success animate-pulse',
+    textClass: 'text-success',
   },
   paused: {
     label: 'Paused',
-    dotClass: 'bg-amber-500',
-    textClass: 'text-amber-600 dark:text-amber-400',
+    dotClass: 'bg-warning',
+    textClass: 'text-warning',
   },
   awaiting_approval: {
     label: 'Approval required',
-    dotClass: 'bg-amber-500 animate-pulse',
-    textClass: 'text-amber-600 dark:text-amber-400',
+    dotClass: 'bg-warning animate-pulse',
+    textClass: 'text-warning',
   },
   takeover: {
     label: 'Manual takeover',
-    dotClass: 'bg-sky-500',
-    textClass: 'text-sky-600 dark:text-sky-400',
+    dotClass: 'bg-info',
+    textClass: 'text-info',
   },
   completed: {
     label: 'Completed',
-    dotClass: 'bg-emerald-500',
-    textClass: 'text-emerald-600 dark:text-emerald-400',
+    dotClass: 'bg-success',
+    textClass: 'text-success',
   },
   error: {
     label: 'Attention needed',
@@ -160,14 +160,14 @@ export function InlineWorkspacePreviewCard() {
               {session && session.totalSteps > 0 && (
                 <>
                   <span className="text-muted-foreground">·</span>
-                  <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
+                  <span className="font-mono text-micro tabular-nums text-muted-foreground">
                     Step {Math.min(session.stepIndex, session.totalSteps)}/{session.totalSteps}
                   </span>
                 </>
               )}
             </div>
             {(session?.currentStep || browserFrame?.lastAction || desktopFrame?.lastAction) && (
-              <p className="mt-0.5 truncate text-[11.5px] text-muted-foreground">
+              <p className="mt-0.5 truncate text-xs text-muted-foreground">
                 {session?.currentStep ||
                   (effectiveTarget === 'windows' ? desktopFrame?.lastAction : browserFrame?.lastAction)}
               </p>
@@ -183,7 +183,7 @@ export function InlineWorkspacePreviewCard() {
                 type="button"
                 onClick={() => setViewTarget('browser')}
                 className={cn(
-                  'inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium transition-colors',
+                  'inline-flex items-center gap-1 px-2 py-1 text-micro font-medium transition-colors',
                   effectiveTarget === 'browser'
                     ? 'bg-muted text-foreground'
                     : 'text-muted-foreground hover:text-foreground'
@@ -196,7 +196,7 @@ export function InlineWorkspacePreviewCard() {
                 type="button"
                 onClick={() => setViewTarget('windows')}
                 className={cn(
-                  'inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium transition-colors',
+                  'inline-flex items-center gap-1 px-2 py-1 text-micro font-medium transition-colors',
                   effectiveTarget === 'windows'
                     ? 'bg-muted text-foreground'
                     : 'text-muted-foreground hover:text-foreground'
@@ -216,7 +216,7 @@ export function InlineWorkspacePreviewCard() {
                 effectiveTarget === 'windows' ? 'Windows PC & Browser Workspace' : 'Isolated Browser Workspace'
               )
             }
-            className="inline-flex h-7 items-center gap-1 rounded-md border border-border bg-background px-2 text-[11px] font-medium text-foreground transition-colors hover:bg-muted"
+            className="inline-flex h-7 items-center gap-1 rounded-md border border-border bg-background px-2 text-micro font-medium text-foreground transition-colors hover:bg-muted"
           >
             <Maximize2 className="h-3 w-3" />
             Expand Split
@@ -248,13 +248,13 @@ export function InlineWorkspacePreviewCard() {
       {activePermission && (
         <div
           data-inline-approval-bar="1"
-          className="flex flex-col gap-2 border-b border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col gap-2 border-b border-warning/30 bg-warning/10 px-3.5 py-2.5 sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="flex min-w-0 items-start gap-2">
-            <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
+            <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
             <div className="min-w-0">
               <div className="text-xs font-semibold text-foreground">{activePermission.title}</div>
-              <p className="mt-0.5 text-[11.5px] text-muted-foreground">
+              <p className="mt-0.5 text-xs text-muted-foreground">
                 {activePermission.actionSummary}
               </p>
             </div>
@@ -263,7 +263,7 @@ export function InlineWorkspacePreviewCard() {
             <button
               type="button"
               onClick={() => void respondPermission(activePermission.requestId, 'once')}
-              className="inline-flex h-7 items-center gap-1 rounded-md border border-emerald-500/40 bg-emerald-500/15 px-2.5 text-[11px] font-medium text-emerald-700 hover:bg-emerald-500/25 dark:text-emerald-300"
+              className="inline-flex h-7 items-center gap-1 rounded-md border border-success/40 bg-success/15 px-2.5 text-micro font-medium text-success hover:bg-success/25"
             >
               <Check className="h-3 w-3" />
               Approve Once
@@ -271,7 +271,7 @@ export function InlineWorkspacePreviewCard() {
             <button
               type="button"
               onClick={() => void respondPermission(activePermission.requestId, 'always')}
-              className="inline-flex h-7 items-center gap-1 rounded-md border border-border bg-background px-2.5 text-[11px] font-medium text-foreground hover:bg-muted"
+              className="inline-flex h-7 items-center gap-1 rounded-md border border-border bg-background px-2.5 text-micro font-medium text-foreground hover:bg-muted"
             >
               <CheckCheck className="h-3 w-3" />
               Always Allow
@@ -279,7 +279,7 @@ export function InlineWorkspacePreviewCard() {
             <button
               type="button"
               onClick={() => void respondPermission(activePermission.requestId, 'deny')}
-              className="inline-flex h-7 items-center gap-1 rounded-md border border-destructive/40 bg-destructive/10 px-2.5 text-[11px] font-medium text-destructive hover:bg-destructive/20"
+              className="inline-flex h-7 items-center gap-1 rounded-md border border-destructive/40 bg-destructive/10 px-2.5 text-micro font-medium text-destructive hover:bg-destructive/20"
             >
               Deny
             </button>
@@ -289,7 +289,7 @@ export function InlineWorkspacePreviewCard() {
 
       {/* Live 16:10 Viewport Preview */}
       {!collapsed && (
-        <div className="bg-zinc-950/90 p-2.5">
+        <div className="bg-nx-deep/90 p-2.5">
           <div className="relative overflow-hidden rounded-lg border border-border/80 bg-black">
             {effectiveTarget === 'windows' && desktopFrame?.imageBase64 ? (
               <img
@@ -321,7 +321,7 @@ export function InlineWorkspacePreviewCard() {
                       top: `${(browserFrame.cursorY / Math.max(1, browserFrame.height)) * 100}%`,
                     }}
                   >
-                    <MousePointer2 className="h-4 w-4 fill-sky-400 text-zinc-950 drop-shadow" />
+                    <MousePointer2 className="h-4 w-4 fill-info text-foreground drop-shadow" />
                   </div>
                 )}
               </>
@@ -334,7 +334,7 @@ export function InlineWorkspacePreviewCard() {
             )}
 
             {isTakeover && (
-              <div className="pointer-events-none absolute top-2 left-2 rounded border border-sky-400/40 bg-zinc-950/85 px-2 py-0.5 font-mono text-[10px] text-sky-300">
+              <div className="pointer-events-none absolute top-2 left-2 rounded border border-info/40 bg-nx-deep/85 px-2 py-0.5 font-mono text-micro text-info">
                 Takeover Active · Click viewport to interact directly
               </div>
             )}
@@ -344,7 +344,7 @@ export function InlineWorkspacePreviewCard() {
 
       {/* Footer control bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-muted/20 px-3.5 py-2">
-        <div className="min-w-0 truncate font-mono text-[11px] text-muted-foreground">
+        <div className="min-w-0 truncate font-mono text-micro text-muted-foreground">
           {effectiveTarget === 'windows' && desktopFrame
             ? `${desktopFrame.deviceName} · ${desktopFrame.windowTitle || 'Desktop'}`
             : browserFrame
@@ -358,7 +358,7 @@ export function InlineWorkspacePreviewCard() {
               type="button"
               disabled={computerBusy}
               onClick={() => void captureWindowsScreen(desktopFrame?.deviceId)}
-              className="inline-flex h-7 items-center gap-1 rounded-md border border-border bg-background px-2 text-[11px] font-medium text-foreground hover:bg-muted disabled:opacity-40"
+              className="inline-flex h-7 items-center gap-1 rounded-md border border-border bg-background px-2 text-micro font-medium text-foreground hover:bg-muted disabled:opacity-40"
             >
               <RefreshCw className={cn('h-3 w-3', computerBusy && 'animate-spin')} />
               Refresh Screen
@@ -372,10 +372,10 @@ export function InlineWorkspacePreviewCard() {
                 disabled={computerBusy}
                 onClick={() => void controlAutomationSession(isPaused ? 'resume' : 'pause')}
                 className={cn(
-                  'inline-flex h-7 items-center gap-1 rounded-md border px-2.5 text-[11px] font-medium transition-colors disabled:opacity-40',
+                  'inline-flex h-7 items-center gap-1 rounded-md border px-2.5 text-micro font-medium transition-colors disabled:opacity-40',
                   isPaused
-                    ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-700 hover:bg-emerald-500/25 dark:text-emerald-300'
-                    : 'border-amber-500/35 bg-amber-500/10 text-amber-700 hover:bg-amber-500/20 dark:text-amber-300'
+                    ? 'border-success/40 bg-success/15 text-success hover:bg-success/25'
+                    : 'border-warning/35 bg-warning/10 text-warning hover:bg-warning/20'
                 )}
               >
                 {isPaused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
@@ -389,9 +389,9 @@ export function InlineWorkspacePreviewCard() {
                   void controlAutomationSession(isTakeover ? 'release_takeover' : 'takeover')
                 }
                 className={cn(
-                  'inline-flex h-7 items-center gap-1 rounded-md border px-2.5 text-[11px] font-medium transition-colors disabled:opacity-40',
+                  'inline-flex h-7 items-center gap-1 rounded-md border px-2.5 text-micro font-medium transition-colors disabled:opacity-40',
                   isTakeover
-                    ? 'border-sky-500/40 bg-sky-500/15 text-sky-700 dark:text-sky-300'
+                    ? 'border-info/40 bg-info/15 text-info'
                     : 'border-border bg-background text-foreground hover:bg-muted'
                 )}
               >
@@ -403,7 +403,7 @@ export function InlineWorkspacePreviewCard() {
                 type="button"
                 disabled={computerBusy}
                 onClick={() => void controlAutomationSession('stop')}
-                className="inline-flex h-7 items-center gap-1 rounded-md border border-destructive/35 bg-destructive/10 px-2.5 text-[11px] font-medium text-destructive transition-colors hover:bg-destructive/20 disabled:opacity-40"
+                className="inline-flex h-7 items-center gap-1 rounded-md border border-destructive/35 bg-destructive/10 px-2.5 text-micro font-medium text-destructive transition-colors hover:bg-destructive/20 disabled:opacity-40"
               >
                 <Square className="h-3 w-3" />
                 Stop

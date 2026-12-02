@@ -182,7 +182,7 @@ export function SettingsModal() {
         triggerHaptic('selection')
         setOpen(false)
       }}
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/55 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-scrim p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
     >
       <div
         onClick={(e) => e.stopPropagation()}
@@ -199,7 +199,7 @@ export function SettingsModal() {
             <Settings className="h-4 w-4 text-muted-foreground" />
             <div>
               <h2 className="text-sm font-semibold tracking-tight text-foreground">Settings</h2>
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-micro text-muted-foreground">
                 Workspace appearance, Eva voice &amp; ear, companion character, and platform controls
               </p>
             </div>
@@ -255,8 +255,8 @@ export function SettingsModal() {
                   </h3>
                   <div className="mt-2.5 flex items-center justify-between gap-4 rounded-xl border border-border/80 bg-background/60 px-3.5 py-3">
                     <div>
-                      <div className="text-[13px] font-medium text-foreground">Theme</div>
-                      <div className="text-[11px] text-muted-foreground">
+                      <div className="text-ui font-medium text-foreground">Theme</div>
+                      <div className="text-micro text-muted-foreground">
                         Switch between dark and light workspace palettes
                       </div>
                     </div>
@@ -300,8 +300,8 @@ export function SettingsModal() {
                   <div className="mt-2.5 divide-y divide-border/70 rounded-xl border border-border/80 bg-background/60">
                     <div className="flex items-center justify-between gap-4 px-3.5 py-3">
                       <div>
-                        <div className="text-[13px] font-medium text-foreground">Slim Navigation Rail</div>
-                        <div className="text-[11px] text-muted-foreground">
+                        <div className="text-ui font-medium text-foreground">Slim Navigation Rail</div>
+                        <div className="text-micro text-muted-foreground">
                           Collapse sidebar into an icon-only rail for maximum chat width
                         </div>
                       </div>
@@ -323,8 +323,8 @@ export function SettingsModal() {
 
                     <div className="flex items-center justify-between gap-4 px-3.5 py-3">
                       <div>
-                        <div className="text-[13px] font-medium text-foreground">Voice Focus Mode</div>
-                        <div className="text-[11px] text-muted-foreground">
+                        <div className="text-ui font-medium text-foreground">Voice Focus Mode</div>
+                        <div className="text-micro text-muted-foreground">
                           Distraction-free companion stage for hands-free voice work
                         </div>
                       </div>
@@ -350,8 +350,8 @@ export function SettingsModal() {
 
                     <div className="flex items-center justify-between gap-4 px-3.5 py-3">
                       <div>
-                        <div className="text-[13px] font-medium text-foreground">Auto Hands-Free Voice Focus</div>
-                        <div className="text-[11px] text-muted-foreground">
+                        <div className="text-ui font-medium text-foreground">Auto Hands-Free Voice Focus</div>
+                        <div className="text-micro text-muted-foreground">
                           Automatically center Eva in Voice Focus Mode when live voice starts
                         </div>
                       </div>
@@ -372,8 +372,8 @@ export function SettingsModal() {
                     </div>
                     <div className="flex items-center justify-between gap-4 px-3.5 py-3">
                       <div>
-                        <div className="text-[13px] font-medium text-foreground">Mobile &amp; Tablet Start Screen</div>
-                        <div className="text-[11px] text-muted-foreground">
+                        <div className="text-ui font-medium text-foreground">Mobile &amp; Tablet Start Screen</div>
+                        <div className="text-micro text-muted-foreground">
                           Launch straight into the minimal Voice Agent first screen on phones and tablets
                         </div>
                       </div>
@@ -407,10 +407,10 @@ export function SettingsModal() {
                   <div className="mt-2.5 divide-y divide-border/70 rounded-xl border border-border/80 bg-background/60">
                     <div className="flex items-center justify-between gap-4 px-3.5 py-3">
                       <div className="min-w-0">
-                        <div className="text-[13px] font-medium text-foreground">
+                        <div className="text-ui font-medium text-foreground">
                           Active Runtime: {platform.label}
                         </div>
-                        <div className="truncate text-[11px] text-muted-foreground">
+                        <div className="truncate text-micro text-muted-foreground">
                           {platform.isAndroidApk
                             ? `${platform.deviceModel || 'Android Device'} · ${platform.serverUrl || 'Connected'}`
                             : 'Supports Android APK (/android), Desktop (/electron), and Web PWA'}
@@ -423,7 +423,7 @@ export function SettingsModal() {
                             setOpen(false)
                             openAndroidServerPicker()
                           }}
-                          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-nx-accent/40 bg-nx-accent/12 px-3 py-1.5 text-xs font-medium text-nx-accent transition-colors hover:bg-nx-accent/20 dark:text-nx-accent"
+                          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-nx-accent/40 bg-nx-accent/12 px-3 py-1.5 text-xs font-medium text-nx-accent transition-colors hover:bg-nx-accent/20"
                         >
                           <Server className="h-3.5 w-3.5" />
                           Switch Server
@@ -432,13 +432,13 @@ export function SettingsModal() {
                         <button
                           type="button"
                           onClick={() => void promptInstall()}
-                          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-nx-accent/40 bg-nx-accent/12 px-3 py-1.5 text-xs font-medium text-nx-accent transition-colors hover:bg-nx-accent/20 dark:text-nx-accent"
+                          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-nx-accent/40 bg-nx-accent/12 px-3 py-1.5 text-xs font-medium text-nx-accent transition-colors hover:bg-nx-accent/20"
                         >
                           <Download className="h-3.5 w-3.5" />
                           Install App
                         </button>
                       ) : (
-                        <span className="shrink-0 rounded-full border border-border bg-muted/50 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+                        <span className="shrink-0 rounded-full border border-border bg-muted/50 px-2.5 py-0.5 text-micro font-medium text-muted-foreground">
                           {isIOS && !isInstalled ? 'Safari Share → Home' : 'Ready'}
                         </span>
                       )}
@@ -446,8 +446,8 @@ export function SettingsModal() {
 
                     <div className="flex items-center justify-between gap-4 px-3.5 py-3">
                       <div>
-                        <div className="text-[13px] font-medium text-foreground">Tactile Haptics</div>
-                        <div className="text-[11px] text-muted-foreground">
+                        <div className="text-ui font-medium text-foreground">Tactile Haptics</div>
+                        <div className="text-micro text-muted-foreground">
                           Material 3 vibration pulses via native Android bridge or mobile browser
                         </div>
                       </div>
@@ -480,7 +480,7 @@ export function SettingsModal() {
                       }}
                       className="flex items-center gap-2 rounded-lg border border-border bg-background/60 px-3 py-2 text-xs font-medium text-foreground transition-colors hover:bg-muted"
                     >
-                      <Smartphone className="h-3.5 w-3.5 text-emerald-500" />
+                      <Smartphone className="h-3.5 w-3.5 text-success" />
                       Android &amp; Mobile Takeover
                     </button>
                     <button
@@ -533,8 +533,8 @@ export function SettingsModal() {
                   <div className="mt-2.5 divide-y divide-border/70 rounded-xl border border-border/80 bg-background/60">
                     <div className="flex items-center justify-between gap-4 px-3.5 py-3">
                       <div>
-                        <div className="text-[13px] font-medium text-foreground">Live Voice Timbre</div>
-                        <div className="text-[11px] text-muted-foreground">
+                        <div className="text-ui font-medium text-foreground">Live Voice Timbre</div>
+                        <div className="text-micro text-muted-foreground">
                           Gemini Live voice used when talking aloud with Eva
                         </div>
                       </div>
@@ -554,8 +554,8 @@ export function SettingsModal() {
 
                     <div className="flex items-center justify-between gap-4 px-3.5 py-3">
                       <div>
-                        <div className="text-[13px] font-medium text-foreground">Wake Phrase</div>
-                        <div className="text-[11px] text-muted-foreground">
+                        <div className="text-ui font-medium text-foreground">Wake Phrase</div>
+                        <div className="text-micro text-muted-foreground">
                           Hands-free trigger phrase for Eva&apos;s always-on ear
                         </div>
                       </div>
@@ -575,8 +575,8 @@ export function SettingsModal() {
 
                     <div className="flex items-center justify-between gap-4 px-3.5 py-3">
                       <div>
-                        <div className="text-[13px] font-medium text-foreground">Always-On Ear</div>
-                        <div className="text-[11px] text-muted-foreground">
+                        <div className="text-ui font-medium text-foreground">Always-On Ear</div>
+                        <div className="text-micro text-muted-foreground">
                           {wake.sleepMode
                             ? 'Eva is in Sleep Mode — ear paused'
                             : earNeedsUnlock
@@ -589,7 +589,7 @@ export function SettingsModal() {
                           <button
                             type="button"
                             onClick={onArmEar}
-                            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-amber-500/40 bg-amber-500/12 px-2.5 py-1.5 text-xs font-medium text-amber-700 dark:text-amber-300"
+                            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-warning/40 bg-warning/12 px-2.5 py-1.5 text-xs font-medium text-warning"
                           >
                             <Ear className="h-3.5 w-3.5 shrink-0" />
                             Arm Ear
@@ -619,8 +619,8 @@ export function SettingsModal() {
                   </h3>
                   <div className="mt-2.5 rounded-xl border border-border/80 bg-background/60 p-3.5">
                     <div className="mb-2.5">
-                      <div className="text-[13px] font-medium text-foreground">Voice Aura Pattern</div>
-                      <div className="text-[11px] text-muted-foreground">
+                      <div className="text-ui font-medium text-foreground">Voice Aura Pattern</div>
+                      <div className="text-micro text-muted-foreground">
                         Select the ambient animation behind Eva in Voice Focus Mode
                       </div>
                     </div>
@@ -647,7 +647,7 @@ export function SettingsModal() {
                             )}
                           >
                             <span className="text-xs font-medium">{opt.shortLabel}</span>
-                            <span className="mt-0.5 line-clamp-1 text-[10px] opacity-75">
+                            <span className="mt-0.5 line-clamp-1 text-micro">
                               {opt.label}
                             </span>
                           </button>
@@ -664,8 +664,8 @@ export function SettingsModal() {
                   <div className="mt-2.5 divide-y divide-border/70 rounded-xl border border-border/80 bg-background/60">
                     <div className="flex items-center justify-between gap-4 px-3.5 py-3">
                       <div>
-                        <div className="text-[13px] font-medium text-foreground">Live Captions</div>
-                        <div className="text-[11px] text-muted-foreground">
+                        <div className="text-ui font-medium text-foreground">Live Captions</div>
+                        <div className="text-micro text-muted-foreground">
                           Show live spoken captions at the bottom of Voice Focus Mode
                         </div>
                       </div>
@@ -689,10 +689,10 @@ export function SettingsModal() {
                     <div className="space-y-3 px-3.5 py-3">
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                          <div className="text-[13px] font-medium text-foreground">
+                          <div className="text-ui font-medium text-foreground">
                             Caption Animation Style
                           </div>
-                          <div className="text-[11px] text-muted-foreground">
+                          <div className="text-micro text-muted-foreground">
                             Choose how Eva&apos;s spoken words animate in Voice Focus Mode
                           </div>
                         </div>
@@ -735,7 +735,7 @@ export function SettingsModal() {
                         className="flex items-start justify-between gap-3 rounded-lg border border-border/70 bg-card/70 px-3 py-2.5"
                       >
                         <div className="min-w-0 flex-1">
-                          <div className="mb-1 flex items-center gap-2 text-[10px] font-mono text-muted-foreground">
+                          <div className="mb-1 flex items-center gap-2 text-micro font-mono text-muted-foreground">
                             <span className="uppercase tracking-wider">Eva · Preview</span>
                             <span aria-hidden>·</span>
                             <span>
@@ -746,7 +746,7 @@ export function SettingsModal() {
                             text="All systems nominal — ready whenever you want to speak."
                             styleMode={captionAnimationStyle}
                             replayKey={captionPreviewSeq}
-                            className="text-xs sm:text-[13px]"
+                            className="text-xs sm:text-ui"
                           />
                         </div>
                         <button
@@ -797,8 +797,8 @@ export function SettingsModal() {
                 <div className="divide-y divide-border/70 rounded-xl border border-border/80 bg-background/60">
                   <div className="flex items-center justify-between gap-4 px-3.5 py-3">
                     <div>
-                      <div className="text-[13px] font-medium text-foreground">Dance Mode</div>
-                      <div className="text-[11px] text-muted-foreground">
+                      <div className="text-ui font-medium text-foreground">Dance Mode</div>
+                      <div className="text-micro text-muted-foreground">
                         Play idle dance animation on the floating companion
                       </div>
                     </div>
@@ -820,8 +820,8 @@ export function SettingsModal() {
 
                   <div className="flex items-center justify-between gap-4 px-3.5 py-3">
                     <div>
-                      <div className="text-[13px] font-medium text-foreground">Companion Position</div>
-                      <div className="text-[11px] text-muted-foreground">
+                      <div className="text-ui font-medium text-foreground">Companion Position</div>
+                      <div className="text-micro text-muted-foreground">
                         Snap Eva back to the bottom-right corner if dragged elsewhere
                       </div>
                     </div>
@@ -843,8 +843,8 @@ export function SettingsModal() {
                 <div className="divide-y divide-border/70 rounded-xl border border-border/80 bg-background/60">
                   <div className="flex items-center justify-between gap-4 px-3.5 py-3">
                     <div>
-                      <div className="text-[13px] font-medium text-foreground">Portable NEXUS Brain</div>
-                      <div className="text-[11px] text-muted-foreground">
+                      <div className="text-ui font-medium text-foreground">Portable NEXUS Brain</div>
+                      <div className="text-micro text-muted-foreground">
                         {brainConnected
                           ? 'Attached — Brain, Memory, GBrain Graph & recall citations active'
                           : 'Detached — Brain, Memory & GBrain UI hidden automatically (Spine Core active)'}
@@ -858,8 +858,8 @@ export function SettingsModal() {
                       className={cn(
                         'shrink-0 whitespace-nowrap rounded-lg border px-3 py-1 text-xs font-medium transition-colors disabled:opacity-50',
                         brainConnected
-                          ? 'border-emerald-500/40 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
-                          : 'border-amber-500/40 bg-amber-500/12 text-amber-700 dark:text-amber-300'
+                          ? 'border-success/40 bg-success/12 text-success'
+                          : 'border-warning/40 bg-warning/12 text-warning'
                       )}
                     >
                       {brainConnected ? 'Detach Brain' : 'Attach Brain'}
@@ -869,8 +869,8 @@ export function SettingsModal() {
                   {/* Portable Brain Bundle Export / Import */}
                   <div className="flex flex-wrap items-center justify-between gap-3 px-3.5 py-3">
                     <div>
-                      <div className="text-[13px] font-medium text-foreground">Portable Brain Bundle</div>
-                      <div className="text-[11px] text-muted-foreground">
+                      <div className="text-ui font-medium text-foreground">Portable Brain Bundle</div>
+                      <div className="text-micro text-muted-foreground">
                         Export or import your full Brain (memories, GBrain entities, links &amp; prefs) as JSON
                       </div>
                     </div>
@@ -907,8 +907,8 @@ export function SettingsModal() {
                     <>
                       <div className="flex items-center justify-between gap-4 px-3.5 py-3">
                         <div>
-                          <div className="text-[13px] font-medium text-foreground">Chat Tone</div>
-                          <div className="text-[11px] text-muted-foreground">
+                          <div className="text-ui font-medium text-foreground">Chat Tone</div>
+                          <div className="text-micro text-muted-foreground">
                             Response density for direct answers
                           </div>
                         </div>
@@ -928,8 +928,8 @@ export function SettingsModal() {
 
                       <div className="flex items-center justify-between gap-4 px-3.5 py-3">
                         <div>
-                          <div className="text-[13px] font-medium text-foreground">Mission Verbosity</div>
-                          <div className="text-[11px] text-muted-foreground">
+                          <div className="text-ui font-medium text-foreground">Mission Verbosity</div>
+                          <div className="text-micro text-muted-foreground">
                             Detail level of step traces and reports
                           </div>
                         </div>
@@ -951,8 +951,8 @@ export function SettingsModal() {
 
                       <div className="flex items-center justify-between gap-4 px-3.5 py-3">
                         <div>
-                          <div className="text-[13px] font-medium text-foreground">Auto-Dream Consolidation</div>
-                          <div className="text-[11px] text-muted-foreground">
+                          <div className="text-ui font-medium text-foreground">Auto-Dream Consolidation</div>
+                          <div className="text-micro text-muted-foreground">
                             Periodically merge duplicate facts and update GBrain links
                           </div>
                         </div>
@@ -990,7 +990,7 @@ export function SettingsModal() {
                     }}
                     className="flex items-center gap-2 rounded-lg border border-border bg-background/60 px-3 py-2.5 text-xs font-medium text-foreground transition-colors hover:bg-muted"
                   >
-                    <Shield className="h-3.5 w-3.5 text-amber-500" />
+                    <Shield className="h-3.5 w-3.5 text-warning" />
                     Open Permissions Vault
                   </button>
                   <button
@@ -1001,7 +1001,7 @@ export function SettingsModal() {
                     }}
                     className="flex items-center gap-2 rounded-lg border border-border bg-background/60 px-3 py-2.5 text-xs font-medium text-foreground transition-colors hover:bg-muted"
                   >
-                    <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
+                    <ShieldCheck className="h-3.5 w-3.5 text-success" />
                     Open Self-Heal Studio
                   </button>
                 </div>

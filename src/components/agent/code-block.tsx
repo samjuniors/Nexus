@@ -66,15 +66,15 @@ export function CodeBlock({
   }
 
   return (
-    <div className="code-block group/code my-3 overflow-hidden rounded-xl border border-white/[0.08] bg-[#16181d]">
+    <div className="code-block group/code my-3 overflow-hidden rounded-xl border border-foreground/8 bg-[#16181d]">
       {/* header */}
-      <div className="flex items-center gap-2 border-b border-white/[0.06] bg-white/[0.03] px-3.5 py-1.5">
+      <div className="flex items-center gap-2 border-b border-foreground/8 bg-foreground/3 px-3.5 py-1.5">
         <span className="flex gap-1.5" aria-hidden>
           <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]/70" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]/70" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]/70" />
         </span>
-        <span className="ml-1 font-mono text-[10.5px] uppercase tracking-[0.14em] text-zinc-400">
+        <span className="ml-1 font-mono text-micro uppercase tracking-[0.14em] text-muted-foreground">
           {displayLang || 'code'}
         </span>
         <span className="flex-1" />
@@ -82,10 +82,10 @@ export function CodeBlock({
           onClick={() => void copy()}
           aria-label={copied ? 'Copied' : 'Copy code'}
           className={cn(
-            'flex items-center gap-1.5 rounded-md border px-2 py-1 text-[10.5px] font-mono transition-colors',
+            'flex items-center gap-1.5 rounded-md border px-2 py-1 text-micro font-mono transition-colors',
             copied
-              ? 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300'
-              : 'border-white/[0.08] bg-white/[0.03] text-zinc-400 hover:border-white/20 hover:text-zinc-200'
+              ? 'border-success/30 bg-success/10 text-success'
+              : 'border-foreground/8 bg-foreground/3 text-muted-foreground hover:border-foreground/20 hover:text-foreground'
           )}
         >
           {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}

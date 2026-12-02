@@ -241,7 +241,7 @@ export function SettingsConnectTab() {
           className={cn(
             'rounded-lg border px-3 py-2 text-xs',
             notice.ok
-              ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+              ? 'border-success/40 bg-success/10 text-success'
               : 'border-destructive/40 bg-destructive/10 text-destructive'
           )}
         >
@@ -254,17 +254,17 @@ export function SettingsConnectTab() {
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
             <div className="flex items-center gap-2">
-              <Zap className="h-4 w-4 text-amber-500" />
+              <Zap className="h-4 w-4 text-warning" />
               <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground">
                 Composio (250+ Apps)
               </h3>
               <span
                 className={cn(
-                  'rounded-full px-2 py-0.5 font-mono text-[10px] font-medium',
+                  'rounded-full px-2 py-0.5 font-mono text-micro font-medium',
                   composio?.configured && composio.enabled
-                    ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300'
+                    ? 'bg-success/15 text-success'
                     : composio?.configured
-                      ? 'bg-amber-500/15 text-amber-600 dark:text-amber-300'
+                      ? 'bg-warning/15 text-warning'
                       : 'bg-muted text-muted-foreground'
                 )}
               >
@@ -275,7 +275,7 @@ export function SettingsConnectTab() {
                     : 'Not Configured'}
               </span>
             </div>
-            <p className="mt-1 text-[11px] text-muted-foreground">
+            <p className="mt-1 text-micro text-muted-foreground">
               Connect your Composio Project API key or Composio MCP URL so Eva &amp; Company agents can
               discover and run Gmail, Slack, GitHub, Notion, Stripe, and other connected tools.
             </p>
@@ -285,7 +285,7 @@ export function SettingsConnectTab() {
               type="button"
               disabled={busy}
               onClick={() => void postConnect({ action: 'disconnect_composio' }, 'Composio disconnected.')}
-              className="inline-flex items-center gap-1 rounded-lg border border-destructive/30 px-2.5 py-1 text-[11px] font-medium text-destructive transition-colors hover:bg-destructive/10 disabled:opacity-50"
+              className="inline-flex items-center gap-1 rounded-lg border border-destructive/30 px-2.5 py-1 text-micro font-medium text-destructive transition-colors hover:bg-destructive/10 disabled:opacity-50"
             >
               <Trash2 className="h-3 w-3" />
               Disconnect
@@ -296,7 +296,7 @@ export function SettingsConnectTab() {
         <form onSubmit={(e) => void handleSaveComposio(e)} className="mt-3.5 space-y-3">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label htmlFor="composio-api-key" className="block text-[11px] font-medium text-foreground">
+              <label htmlFor="composio-api-key" className="block text-micro font-medium text-foreground">
                 Composio API Key
               </label>
               <input
@@ -315,7 +315,7 @@ export function SettingsConnectTab() {
             </div>
 
             <div>
-              <label htmlFor="composio-user-id" className="block text-[11px] font-medium text-foreground">
+              <label htmlFor="composio-user-id" className="block text-micro font-medium text-foreground">
                 Entity / User ID
               </label>
               <input
@@ -330,7 +330,7 @@ export function SettingsConnectTab() {
           </div>
 
           <div>
-            <label htmlFor="composio-mcp-url" className="block text-[11px] font-medium text-foreground">
+            <label htmlFor="composio-mcp-url" className="block text-micro font-medium text-foreground">
               Composio MCP URL <span className="text-muted-foreground">(optional)</span>
             </label>
             <input
@@ -344,7 +344,7 @@ export function SettingsConnectTab() {
           </div>
 
           <div>
-            <span className="block text-[11px] font-medium text-foreground">
+            <span className="block text-micro font-medium text-foreground">
               Preferred Toolkits <span className="text-muted-foreground">(optional tags)</span>
             </span>
             <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -357,9 +357,9 @@ export function SettingsConnectTab() {
                     onClick={() => toggleToolkit(slug)}
                     aria-pressed={active}
                     className={cn(
-                      'rounded-md border px-2 py-0.5 font-mono text-[10.5px] transition-colors',
+                      'rounded-md border px-2 py-0.5 font-mono text-micro transition-colors',
                       active
-                        ? 'border-sky-500/50 bg-sky-500/15 text-sky-600 dark:text-sky-300'
+                        ? 'border-info/50 bg-info/15 text-info'
                         : 'border-border bg-muted/40 text-muted-foreground hover:text-foreground'
                     )}
                   >
@@ -413,7 +413,7 @@ export function SettingsConnectTab() {
             <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Connected Services &amp; Remote MCPs
             </h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">
+            <p className="mt-0.5 text-micro text-muted-foreground">
               Manually attach any REST webhook, external API, or remote MCP server for Eva to use.
             </p>
           </div>
@@ -439,7 +439,7 @@ export function SettingsConnectTab() {
                 className={cn(
                   'flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors',
                   svcKind === 'http'
-                    ? 'border-sky-500/50 bg-sky-500/12 text-sky-600 dark:text-sky-300'
+                    ? 'border-info/50 bg-info/12 text-info'
                     : 'border-border text-muted-foreground hover:text-foreground'
                 )}
               >
@@ -452,7 +452,7 @@ export function SettingsConnectTab() {
                 className={cn(
                   'flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors',
                   svcKind === 'mcp'
-                    ? 'border-sky-500/50 bg-sky-500/12 text-sky-600 dark:text-sky-300'
+                    ? 'border-info/50 bg-info/12 text-info'
                     : 'border-border text-muted-foreground hover:text-foreground'
                 )}
               >
@@ -463,7 +463,7 @@ export function SettingsConnectTab() {
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label className="block text-[11px] font-medium text-foreground">Service Name</label>
+                <label className="block text-micro font-medium text-foreground">Service Name</label>
                 <input
                   type="text"
                   required
@@ -474,7 +474,7 @@ export function SettingsConnectTab() {
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-medium text-foreground">Endpoint URL</label>
+                <label className="block text-micro font-medium text-foreground">Endpoint URL</label>
                 <input
                   type="url"
                   required
@@ -488,7 +488,7 @@ export function SettingsConnectTab() {
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label className="block text-[11px] font-medium text-foreground">
+                <label className="block text-micro font-medium text-foreground">
                   Auth Header Name <span className="text-muted-foreground">(optional)</span>
                 </label>
                 <input
@@ -500,7 +500,7 @@ export function SettingsConnectTab() {
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-medium text-foreground">
+                <label className="block text-micro font-medium text-foreground">
                   Token / API Key <span className="text-muted-foreground">(optional)</span>
                 </label>
                 <input
@@ -515,7 +515,7 @@ export function SettingsConnectTab() {
             </div>
 
             <div>
-              <label className="block text-[11px] font-medium text-foreground">
+              <label className="block text-micro font-medium text-foreground">
                 Description / Instructions for Eva
               </label>
               <input
@@ -529,7 +529,7 @@ export function SettingsConnectTab() {
 
             {svcKind === 'mcp' && (
               <div>
-                <label className="block text-[11px] font-medium text-foreground">
+                <label className="block text-micro font-medium text-foreground">
                   MCP Tool Names <span className="text-muted-foreground">(comma-separated)</span>
                 </label>
                 <input
@@ -566,17 +566,17 @@ export function SettingsConnectTab() {
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="text-[13px] font-medium text-foreground">{item.name}</span>
-                    <span className="rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] uppercase text-muted-foreground">
+                    <span className="text-ui font-medium text-foreground">{item.name}</span>
+                    <span className="rounded bg-muted px-1.5 py-0.5 font-mono text-micro uppercase text-muted-foreground">
                       {item.kind === 'mcp' ? `MCP · ${item.mode}` : 'HTTP'}
                     </span>
                     {item.authSecretMasked && (
-                      <span className="font-mono text-[10px] text-emerald-600 dark:text-emerald-400">
+                      <span className="font-mono text-micro text-success ">
                         key {item.authSecretMasked}
                       </span>
                     )}
                   </div>
-                  <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
+                  <p className="mt-0.5 truncate text-micro text-muted-foreground">
                     {item.endpoint || item.description}
                   </p>
                 </div>
@@ -589,7 +589,7 @@ export function SettingsConnectTab() {
                       onClick={() =>
                         void postConnect({ action: 'test_service', id: item.id, kind: item.kind })
                       }
-                      className="rounded-md border border-border px-2 py-1 text-[11px] font-medium text-foreground transition-colors hover:bg-muted disabled:opacity-50"
+                      className="rounded-md border border-border px-2 py-1 text-micro font-medium text-foreground transition-colors hover:bg-muted disabled:opacity-50"
                     >
                       Test
                     </button>
@@ -606,9 +606,9 @@ export function SettingsConnectTab() {
                       })
                     }
                     className={cn(
-                      'rounded-md border px-2 py-1 text-[11px] font-medium transition-colors disabled:opacity-50',
+                      'rounded-md border px-2 py-1 text-micro font-medium transition-colors disabled:opacity-50',
                       item.enabled
-                        ? 'border-emerald-500/40 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
+                        ? 'border-success/40 bg-success/12 text-success'
                         : 'border-border bg-muted/40 text-muted-foreground'
                     )}
                   >

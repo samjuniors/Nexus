@@ -37,7 +37,7 @@ export function CoucouWardrobePicker({
       className="mt-2 space-y-2 rounded-xl border border-border bg-background/90 p-2.5 text-left"
     >
       <div className="flex items-center justify-between gap-1">
-        <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+        <span className="inline-flex items-center gap-1 font-mono text-micro uppercase tracking-wider text-muted-foreground">
           <Shirt className="h-3 w-3" /> Coucou Wardrobe
         </span>
         <button
@@ -45,9 +45,9 @@ export function CoucouWardrobePicker({
           onClick={onToggleDance}
           aria-pressed={dancing}
           className={cn(
-            'inline-flex items-center gap-1 rounded border px-1.5 py-0.5 font-mono text-[9.5px] transition-colors',
+            'inline-flex items-center gap-1 rounded border px-1.5 py-0.5 font-mono text-micro transition-colors',
             dancing
-              ? 'border-sky-400/50 bg-sky-400/15 text-sky-400'
+              ? 'border-info/50 bg-info/15 text-info'
               : 'border-border bg-card text-muted-foreground hover:text-foreground'
           )}
         >
@@ -66,9 +66,9 @@ export function CoucouWardrobePicker({
               onClick={() => onSelectOutfit(sel)}
               aria-pressed={active}
               className={cn(
-                'truncate rounded-md border px-2 py-1 text-left text-[10.5px] transition-colors',
+                'truncate rounded-md border px-2 py-1 text-left text-micro transition-colors',
                 active
-                  ? 'border-sky-400/50 bg-sky-400/15 font-medium text-sky-400'
+                  ? 'border-info/50 bg-info/15 font-medium text-info'
                   : 'border-border/70 bg-card/50 text-muted-foreground hover:bg-muted hover:text-foreground'
               )}
             >
@@ -79,7 +79,7 @@ export function CoucouWardrobePicker({
       </div>
 
       <div className="border-t border-border/70 pt-2">
-        <div className="mb-1 flex items-center gap-1 font-mono text-[9.5px] uppercase tracking-wider text-muted-foreground">
+        <div className="mb-1 flex items-center gap-1 font-mono text-micro uppercase tracking-wider text-muted-foreground">
           <Sparkles className="h-2.5 w-2.5" /> Emotes
         </div>
         <div className="flex flex-wrap gap-1">
@@ -88,7 +88,7 @@ export function CoucouWardrobePicker({
               key={em.name}
               type="button"
               onClick={() => onEmote(em.name)}
-              className="rounded border border-border bg-card px-1.5 py-0.5 text-[10px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              className="rounded border border-border bg-card px-1.5 py-0.5 text-micro text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
             >
               {em.label}
             </button>

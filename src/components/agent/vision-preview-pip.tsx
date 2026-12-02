@@ -15,7 +15,7 @@ function FaceTrackingReticle({
   box: NormalizedFaceBox
   target: GazeFocusTarget
 }) {
-  const colorClass = target === 'hand' ? 'border-amber-400/90' : 'border-sky-400/90'
+  const colorClass = target === 'hand' ? 'border-warning/90' : 'border-info/90'
   return (
     <div
       aria-hidden="true"
@@ -87,15 +87,15 @@ function StreamThumb({
           />
           {faceBox && <FaceTrackingReticle box={faceBox} target={gazeTarget ?? 'face'} />}
         </div>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center gap-1 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-2 py-1 text-[10px] font-medium text-white">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center gap-1 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-2 py-1 text-micro font-medium text-white">
           <span
             className={cn(
               'h-1.5 w-1.5 shrink-0 rounded-full',
               gazeTarget === 'hand'
-                ? 'bg-amber-400'
+                ? 'bg-warning'
                 : gazeTarget === 'face'
-                  ? 'bg-emerald-400'
-                  : 'bg-sky-400/75'
+                  ? 'bg-success'
+                  : 'bg-info/75'
             )}
           />
           <span className="truncate">{label}</span>
@@ -126,7 +126,7 @@ function StreamThumb({
   }
 
   return (
-    <div className="relative flex items-center gap-2 rounded-lg border border-sky-500/35 bg-background/90 p-1.5 pr-2">
+    <div className="relative flex items-center gap-2 rounded-lg border border-info/35 bg-background/90 p-1.5 pr-2">
       <div className="relative h-10 w-16 shrink-0 overflow-hidden rounded bg-black">
         <video
           ref={videoRef}
@@ -141,11 +141,11 @@ function StreamThumb({
         {faceBox && <FaceTrackingReticle box={faceBox} target={gazeTarget ?? 'face'} />}
       </div>
       <div className="min-w-0">
-        <div className="flex items-center gap-1 text-[11px] font-medium text-foreground">
-          <Icon className="h-3 w-3 text-sky-500" />
+        <div className="flex items-center gap-1 text-micro font-medium text-foreground">
+          <Icon className="h-3 w-3 text-info" />
           <span>{label}</span>
         </div>
-        <div className="text-[10px] text-muted-foreground">{sublabel ?? 'Eva sees you live'}</div>
+        <div className="text-micro text-muted-foreground">{sublabel ?? 'Eva sees you live'}</div>
       </div>
       {onFlip && (
         <button
@@ -224,16 +224,16 @@ export function VisionPreviewStrip({
           <div
             role="alert"
             data-vision-error="1"
-            className="pointer-events-auto absolute top-2.5 left-1/2 z-30 flex w-[min(calc(100%-1.5rem),24rem)] -translate-x-1/2 items-start gap-2.5 rounded-2xl border border-amber-500/35 bg-card/95 px-3.5 py-2.5 text-xs text-foreground shadow-lg backdrop-blur-md lg:top-14"
+            className="pointer-events-auto absolute top-2.5 left-1/2 z-30 flex w-[min(calc(100%-1.5rem),24rem)] -translate-x-1/2 items-start gap-2.5 rounded-2xl border border-warning/35 bg-card/95 px-3.5 py-2.5 text-xs text-foreground shadow-lg backdrop-blur-md lg:top-14"
           >
-            <Camera className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
+            <Camera className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
             <div className="min-w-0 flex-1">
               <p className="leading-snug text-foreground">{vision.visionError}</p>
               <div className="mt-2 flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => void vision.toggleCamera()}
-                  className="inline-flex h-7 items-center gap-1 rounded-lg bg-foreground px-2.5 text-[11px] font-medium text-background transition-opacity hover:opacity-90"
+                  className="inline-flex h-7 items-center gap-1 rounded-lg bg-foreground px-2.5 text-micro font-medium text-background transition-opacity hover:opacity-90"
                 >
                   <RefreshCw className="h-3 w-3" />
                   Allow Camera
@@ -241,7 +241,7 @@ export function VisionPreviewStrip({
                 <button
                   type="button"
                   onClick={vision.clearVisionError}
-                  className="inline-flex h-7 items-center rounded-lg px-2 text-[11px] text-muted-foreground hover:bg-muted hover:text-foreground"
+                  className="inline-flex h-7 items-center rounded-lg px-2 text-micro text-muted-foreground hover:bg-muted hover:text-foreground"
                 >
                   Dismiss
                 </button>
@@ -280,12 +280,12 @@ export function VisionPreviewStrip({
         />
       )}
       {vision.visionError && (
-        <div className="flex flex-wrap items-center gap-2 text-[11px] text-amber-600 dark:text-amber-300">
+        <div className="flex flex-wrap items-center gap-2 text-micro text-warning ">
           <span>{vision.visionError}</span>
           <button
             type="button"
             onClick={() => void vision.toggleCamera()}
-            className="inline-flex h-6 items-center gap-1 rounded border border-amber-500/40 px-2 text-[10.5px] font-medium hover:bg-amber-500/10"
+            className="inline-flex h-6 items-center gap-1 rounded border border-warning/40 px-2 text-micro font-medium hover:bg-warning/10"
           >
             <RefreshCw className="h-2.5 w-2.5" />
             Retry

@@ -50,20 +50,20 @@ export function PermissionPopup() {
       aria-labelledby="eva-perm-title"
       aria-describedby="eva-perm-desc"
       data-eva-permission-popup="1"
-      className="fixed right-4 bottom-20 z-[65] w-[min(24rem,calc(100vw-2rem))] rounded-xl border border-amber-400/35 bg-popover p-4 text-popover-foreground shadow-2xl md:right-6 md:bottom-24"
+      className="fixed right-4 bottom-20 z-[65] w-[min(24rem,calc(100vw-2rem))] rounded-xl border border-warning/35 bg-popover p-4 text-popover-foreground shadow-2xl md:right-6 md:bottom-24"
     >
       <div className="flex items-start gap-3">
         <MochiEyes expression="curious" archetype="eva" size="sm" trackGaze={false} />
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-amber-500 dark:text-amber-300">
+            <span className="inline-flex items-center gap-1 font-mono text-micro uppercase tracking-wider text-warning ">
               <ShieldAlert className="h-3 w-3" />
               Permission Request{pending.length > 1 ? ` · 1/${pending.length}` : ''}
             </span>
             <button
               type="button"
               onClick={() => openSplit('permissions', 'Permissions Vault')}
-              className="font-mono text-[10px] text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
+              className="font-mono text-micro text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
             >
               Vault
             </button>
@@ -78,13 +78,13 @@ export function PermissionPopup() {
       </div>
 
       <div className="mt-3 rounded-lg border border-border bg-muted/40 px-3 py-2">
-        <div className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+        <div className="font-mono text-micro uppercase tracking-wider text-muted-foreground">
           {current.actor} wants to run
         </div>
         <div className="mt-0.5 break-words font-mono text-xs text-foreground">
           {current.actionSummary}
         </div>
-        <div className="mt-1 font-mono text-[10px] text-muted-foreground" title={current.actionHash}>Action SHA-256: {current.actionHash?.slice(0, 16)}</div>
+        <div className="mt-1 font-mono text-micro text-muted-foreground" title={current.actionHash}>Action SHA-256: {current.actionHash?.slice(0, 16)}</div>
       </div>
 
       <div className={cn('mt-3.5 grid gap-2', requiresSingleUseApproval(current.capability) ? 'grid-cols-2' : 'grid-cols-1 min-[360px]:grid-cols-3')}>
@@ -93,7 +93,7 @@ export function PermissionPopup() {
           disabled={submitting}
           onClick={() => void decide('always')}
           className={cn(
-            'inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-2 py-2 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-500/25 dark:text-emerald-200',
+            'inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-success/40 bg-success/15 px-2 py-2 text-xs font-medium text-success transition-colors hover:bg-success/25',
             submitting && 'opacity-50'
           )}
         >
