@@ -9,6 +9,7 @@ import { brainCache, refineStats, coachLessonsFor, coachBlock, coachReviewRun, g
 import { appBrainAnswerMessages, routeWithAppBrain } from '@/lib/agent/app-brain'
 import { reasoningChain } from '@/lib/agent/reasoning-chain'
 import { getActiveCompanyPromptContext } from '@/lib/agent/paperclip-company'
+import { getCompanyScope, scopeEmployees } from '@/lib/agent/company-scope'
 import type {
   AgentPlan,
   CapabilityRef,
@@ -452,6 +453,53 @@ export async function stepRun(runId: string): Promise<StepResponse> {
   }
 }
 
+/** Drive a mission run from planning through tool execution and final synthesis. */
+export async function executeRunLoop(
+  runId: string,
+  opts: { maxSteps?: number; pollMs?: number } = {}
+): Promise<{
+  finalAnswer: string
+  stepErr: string
+  status: 'success' | 'error'
+  toolCallCount: number
+}> {
+  const maxSteps = opts.maxSteps ?? 36
+  const pollMs = opts.pollMs ?? 500
+  let finalAnswer = ''
+  let stepErr = ''
+  let status: 'success' | 'error' = 'success'
+
+  for (let guard = 0; guard < maxSteps; guard++) {
+    const step = await stepRun(runId)
+    for (const ev of step.events) {
+      if (ev.type === 'final' && typeof ev.data.answer === 'string') {
+        finalAnswer = ev.data.answer
+      }
+    }
+    if (!step.ok && step.error) {
+      stepErr = step.error
+      status = 'error'
+      break
+    }
+    if (step.busy) {
+      await new Promise((r) => setTimeout(r, pollMs))
+      continue
+    }
+    if (['done', 'error', 'stopped'].includes(step.status)) {
+      if (step.status === 'error') status = 'error'
+      break
+    }
+  }
+
+  const latest = await db.run.findUnique({ where: { id: runId } }).catch(() => null)
+  return {
+    finalAnswer,
+    stepErr,
+    status,
+    toolCallCount: latest?.toolCallCount ?? 0,
+  }
+}
+
 // ---------- planning ----------
 
 async function doPlan(run: { id: string; conversationId: string; userMessage: string }): Promise<StepResponse> {
@@ -460,7 +508,7 @@ async function doPlan(run: { id: string; conversationId: string; userMessage: st
     getEffectiveTools(),
     db.plugin.findMany({ where: { installed: true, enabled: true } }),
     db.mcpServer.findMany({ where: { status: 'connected', enabled: true } }),
-    db.aiEmployee.findMany({ where: { status: 'active' }, orderBy: { name: 'asc' } }),
+    db.aiEmployee.findMany({ where: { status: 'active' }, orderBy: { name: 'asc' } }).then(scopeEmployees),
   ])
   const [memoryBlock, historyBlock] = await Promise.all([
     getMemoriesBlock(),
@@ -617,7 +665,8 @@ RULES:
 Respond ONLY with minified JSON:
 {"analysis":"one or two sentences of mission analysis","capabilities":[{"type":"skill|tool|plugin|mcp|memory","name":"<exact name from the lists>","reason":"<short reason>"}],"steps":[{"description":"<what to do>","assignee":"${LEAD}|<SubagentName>","uses":["<tool_slug>"]}],"subagents":[{"name":"<SubagentName>","role":"<specialty description>"}]}`
 
-  const activeCompanyBlock = getActiveCompanyPromptContext()
+  // Company heartbeats plan only with their own company's context, never the globally active one.
+  const activeCompanyBlock = getActiveCompanyPromptContext(getCompanyScope()?.companyId)
 
   const user = `APP MEMORY (what you already remember about the user and past missions):
 ${memoryBlock}
@@ -855,7 +904,7 @@ async function doExecuteStep(
   const subagentDef = plan.subagents.find((s) => s.name.toLowerCase() === step.assignee.toLowerCase())
   const [tools, orgEmployees] = await Promise.all([
     getEffectiveTools(),
-    db.aiEmployee.findMany({ where: { status: 'active' } }),
+    db.aiEmployee.findMany({ where: { status: 'active' } }).then(scopeEmployees),
   ])
   const matchedEmployee = isSubagent
     ? orgEmployees.find((e) => e.name.toLowerCase() === step.assignee.toLowerCase())

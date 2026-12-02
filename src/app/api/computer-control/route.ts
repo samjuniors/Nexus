@@ -155,6 +155,7 @@ export async function POST(req: Request) {
           capability: 'workspace_shell',
           actionSummary: 'Execute a command on the paired desktop',
           actor: 'Nexus owner',
+          singleUse: true, // a desktop shell is never confined to agent-workspace/
           ...actionBinding,
         })
         if (!shellPermission.allowed || !verifyActionHash(shellPermission.actionHash, actionBinding)) {
