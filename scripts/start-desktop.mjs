@@ -3,13 +3,19 @@
  * and launches the native Electron desktop shell once ready.
  */
 import { spawn } from 'node:child_process'
+import fs from 'node:fs'
 import http from 'node:http'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import nextEnv from '@next/env'
 
+const { loadEnvConfig } = nextEnv
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const rootDir = path.resolve(__dirname, '..')
 const electronDir = path.join(rootDir, 'electron')
+
+const isProd = process.argv.includes('--prod') || process.env.NEXUS_DESKTOP_MODE === 'production'
+loadEnvConfig(rootDir, !isProd)
 
 const PORT = Number(process.env.PORT || 3000)
 const HEALTH_URL = `http://127.0.0.1:${PORT}/api/health`
@@ -65,20 +71,40 @@ async function main() {
   console.log('       Nexus Agent OS — Desktop Launcher      ')
   console.log('==============================================')
 
+  if (isProd) {
+    const buildIdPath = path.join(rootDir, '.next', 'BUILD_ID')
+    if (!fs.existsSync(buildIdPath)) {
+      console.error('[Nexus] Production build missing (.next/BUILD_ID). Run "npm run build" first.')
+      process.exit(1)
+    }
+    const token = (process.env.NEXUS_OWNER_TOKEN || '').trim()
+    if (token.length < 32 || token.length > 512) {
+      console.error('[Nexus] NEXUS_OWNER_TOKEN (32-512 chars) is required in production mode. Run "npm run setup:standalone" or set it in .env.')
+      process.exit(1)
+    }
+  }
+
   let serverProcess = null
   const alreadyRunning = await checkHealth()
 
   if (alreadyRunning) {
     console.log(`[Nexus] Backend server is already running on port ${PORT}.`)
   } else {
-    console.log(`[Nexus] Starting backend server on http://127.0.0.1:${PORT}...`)
+    console.log(`[Nexus] Starting ${isProd ? 'production' : 'development'} backend server on http://127.0.0.1:${PORT}...`)
     const npmCmd = process.platform === 'win32' ? 'npm.cmd' : 'npm'
-    serverProcess = spawn(npmCmd, ['run', 'dev'], {
-      cwd: rootDir,
-      stdio: 'inherit',
-      shell: true,
-      env: { ...process.env, PORT: String(PORT) },
-    })
+    const serverArgs = ['run', isProd ? 'start' : 'dev']
+    serverProcess =
+      process.platform === 'win32'
+        ? spawn(process.env.ComSpec || 'cmd.exe', ['/d', '/c', npmCmd, ...serverArgs], {
+            cwd: rootDir,
+            stdio: 'inherit',
+            env: { ...process.env, PORT: String(PORT) },
+          })
+        : spawn(npmCmd, serverArgs, {
+            cwd: rootDir,
+            stdio: 'inherit',
+            env: { ...process.env, PORT: String(PORT) },
+          })
 
     serverProcess.on('error', (err) => {
       console.error('[Nexus] Failed to spawn server:', err)
@@ -94,15 +120,14 @@ async function main() {
   }
 
   console.log('[Nexus] Launching Electron desktop shell...')
-  const electronBin =
+  const electronExe =
     process.platform === 'win32'
-      ? path.join(electronDir, 'node_modules', '.bin', 'electron.cmd')
+      ? path.join(electronDir, 'node_modules', 'electron', 'dist', 'electron.exe')
       : path.join(electronDir, 'node_modules', '.bin', 'electron')
 
-  const electronProcess = spawn(electronBin, ['.'], {
+  const electronProcess = spawn(electronExe, ['.'], {
     cwd: electronDir,
     stdio: 'inherit',
-    shell: process.platform === 'win32',
     env: { ...process.env, NEXUS_APP_URL: `http://127.0.0.1:${PORT}` },
   })
 

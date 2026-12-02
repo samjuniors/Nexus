@@ -110,6 +110,16 @@ function createWindow() {
   })
 
   mainWindow.loadURL(APP_URL)
+  mainWindow.webContents.on('did-fail-load', (_event, errorCode, errorDescription, validatedURL, isMainFrame) => {
+    if (!isMainFrame || errorCode === -3) return
+    const safeUrl = TRUSTED_ORIGIN.replace(/"/g, '&quot;')
+    const safeDesc = String(errorDescription || 'Unable to connect to Nexus backend').replace(/[<>&]/g, '')
+    mainWindow.loadURL(
+      `data:text/html;charset=utf-8,${encodeURIComponent(
+        `<!doctype html><html lang="en"><meta charset="utf-8"><title>Nexus Desktop</title><body style="font:15px system-ui;background:#0e1014;color:#e4e7ec;display:grid;min-height:90vh;place-items:center;margin:0"><main style="max-width:420px;padding:24px"><h1 style="font-size:18px;margin:0 0 8px">Nexus backend unavailable</h1><p style="color:#9ca3af;margin:0 0 16px">${safeDesc} (${safeUrl})</p><a href="${safeUrl}" style="display:inline-block;padding:8px 14px;background:#e4e7ec;color:#0e1014;border-radius:8px;text-decoration:none;font-weight:600">Retry connection</a></main></body></html>`
+      )}`
+    )
+  })
   mainWindow.webContents.on('will-navigate', (event, url) => {
     if (safeOrigin(url) !== TRUSTED_ORIGIN) event.preventDefault()
   })

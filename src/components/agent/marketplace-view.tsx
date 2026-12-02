@@ -582,8 +582,8 @@ export function MarketplaceView() {
               </p>
             )}
             <div className="grid gap-3 sm:grid-cols-2">
-              {officialServers?.map((s) => (
-                <div key={s.name} className="flex flex-col rounded-xl border border-border bg-card p-4">
+              {officialServers?.map((s, idx) => (
+                <div key={`${s.name}:${s.version || idx}`} className="flex flex-col rounded-xl border border-border bg-card p-4">
                   <div className="flex items-start gap-3">
                     <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-foreground/10 bg-foreground/4">
                       <Server className="h-4.5 w-4.5 text-foreground/85" />
@@ -810,8 +810,8 @@ export function MarketplaceView() {
               </p>
             )}
             <div className="grid gap-3 sm:grid-cols-2">
-              {smServers?.map((s) => (
-                <div key={s.qualifiedName} className="flex flex-col rounded-xl border border-border bg-card p-4">
+              {smServers?.map((s, idx) => (
+                <div key={`${s.qualifiedName}:${idx}`} className="flex flex-col rounded-xl border border-border bg-card p-4">
                   <div className="flex items-start gap-3">
                     <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-foreground/10 bg-foreground/4">
                       {s.iconUrl ? (

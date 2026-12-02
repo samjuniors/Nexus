@@ -52,7 +52,20 @@ const eslintConfig = [...nextCoreWebVitals, ...nextTypescript, {
     "@typescript-eslint/no-require-imports": "off",
   },
 }, {
-  ignores: ["node_modules/**", ".next/**", "out/**", "build/**", "next-env.d.ts", "examples/**", "skills", "brain/gbrain/vendor/**"]
+  ignores: [
+    "node_modules/**",
+    ".next/**",
+    ".claude/**",
+    ".ui-audit/**",
+    "agent-workspace/**",
+    "android/**",
+    "out/**",
+    "build/**",
+    "next-env.d.ts",
+    "examples/**",
+    "skills",
+    "brain/gbrain/vendor/**",
+  ]
 }];
 
 export default eslintConfig;

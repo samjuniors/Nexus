@@ -11,7 +11,7 @@ echo [1/2] Checking environment and launching backend server...
 echo [2/2] Launching native Electron desktop shell...
 echo.
 
-node scripts\start-desktop.mjs
+node scripts\start-desktop.mjs %*
 
 if %ERRORLEVEL% NEQ 0 (
   echo.

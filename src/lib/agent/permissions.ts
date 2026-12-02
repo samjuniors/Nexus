@@ -1,27 +1,23 @@
-import { AsyncLocalStorage } from 'node:async_hooks'
 import { randomUUID } from 'node:crypto'
 import { db } from '@/lib/db'
 import { computeActionHash } from '@/lib/agent/action-binding'
 import { requiresSingleUseApproval } from '@/lib/agent/permission-policy'
 export { requiresSingleUseApproval } from '@/lib/agent/permission-policy'
 import { controlBus, type PermissionDecision, type PermissionRequestPayload } from '@/lib/agent/control-bus'
-
-export interface PermissionExecutionContext {
-  automationId?: string
-  runId?: string
-  deferWhenOffline?: boolean
+import {
+  getPermissionExecutionContext,
+  isBackgroundRunContext,
+  runWithPermissionContext,
+  type PermissionExecutionContext,
+} from '@/lib/agent/permission-context'
+export {
+  getPermissionExecutionContext,
+  isBackgroundRunContext,
+  runWithPermissionContext,
+  type PermissionExecutionContext,
 }
 
-const permissionContextStorage = new AsyncLocalStorage<PermissionExecutionContext>()
 const DEFERRED_LEASE_TTL_MS = 15 * 60_000
-
-/** Runs an async block under a scoped automation/run context so offline requests defer cleanly. */
-export function runWithPermissionContext<T>(
-  ctx: PermissionExecutionContext,
-  fn: () => Promise<T>
-): Promise<T> {
-  return permissionContextStorage.run(ctx, fn)
-}
 
 export type CapabilityKey =
   | 'app_ui'
@@ -600,7 +596,7 @@ export async function requireCapabilityPermission(opts: {
     return { allowed: true, decision: 'once', actionHash }
   }
 
-  const ctx = permissionContextStorage.getStore()
+  const ctx = getPermissionExecutionContext()
   const shouldDeferOffline = Boolean(ctx?.automationId || ctx?.deferWhenOffline || opts.deferWhenOffline)
 
   // Policy is 'ask' -> request interactive one-time decision or queue a deferred approval for unattended runs

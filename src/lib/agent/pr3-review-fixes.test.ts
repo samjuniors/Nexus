@@ -439,3 +439,29 @@ test('company snapshots and agent-config responses never expose the BYOA signing
     setActiveCompanyContext(originalActiveId, null)
   }
 })
+
+test('background heartbeats and automations do not hijack live UI with focus-seizing commands', async () => {
+  const { controlBus } = await import('./control-bus')
+  const sent: string[] = []
+  const fakeWs = {
+    readyState: 1,
+    send: (msg: string) => sent.push(msg),
+    on: () => {},
+  } as unknown as import('ws').WebSocket
+
+  controlBus.registerUiClient(fakeWs)
+  sent.length = 0 // discard control:init
+
+  await runWithPermissionContext({ runId: 'hb_bg_1', deferWhenOffline: true }, async () => {
+    controlBus.broadcastUiCommand({ command: 'open_split', mode: 'terminal', title: 'Terminal' })
+  })
+  await runWithCompanyScope({ companyId: 'co_bg_1', employeeIds: [] }, async () => {
+    controlBus.broadcastUiCommand({ command: 'navigate_tab', tab: 'company' })
+  })
+  assert.equal(sent.length, 0)
+
+  // Interactive UI-triggered commands still reach connected clients
+  controlBus.broadcastUiCommand({ command: 'open_split', mode: 'browser', title: 'Live Browser' })
+  assert.equal(sent.length, 1)
+  assert.match(sent[0], /"command":"open_split"/)
+})
