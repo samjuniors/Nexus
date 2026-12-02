@@ -59,16 +59,22 @@ export function shellCommandStaysInWorkspace(command: string, cwd: string): bool
   return tokens.every((raw) => {
     let token = raw
     if (token.startsWith('-')) {
-      // flags are fine, but `--out=/etc/x` style values are still paths
+      // flags are fine, but `--out=/etc/x`, `-OutFile:C:\x`, or `-C/etc` style values are still paths
       const eq = token.indexOf('=')
-      if (eq < 0) return true
-      token = token.slice(eq + 1)
+      const colon = eq < 0 ? token.indexOf(':') : -1
+      const sep = eq >= 0 ? eq : colon
+      if (sep < 0) {
+        return !/[\\/~]|\.\./.test(token)
+      }
+      token = token.slice(sep + 1)
       if (!token) return true
     }
-    if (/^[a-z][a-z0-9+.-]*:\/\//i.test(token)) return true // URLs are network targets, not host paths
+    if (/^https?:\/\//i.test(token)) return true // HTTP(S) URLs are network targets, not host paths
+    if (/^[a-z][a-z0-9+.-]*:\/\//i.test(token)) return false // file:// and other schemes can target host paths
     if (/^(~|[A-Za-z]:|[\\/])/.test(token)) return false
     if (/(^|[\\/])\.\.([\\/]|$)/.test(token)) return false
-    return isWithin(path.resolve(WORKSPACE_DIR), path.resolve(cwd, token))
+    const resolvedToken = path.resolve(cwd, token)
+    return isWithin(path.resolve(WORKSPACE_DIR), resolvedToken) && !hasUnsafeExistingComponent(resolvedToken)
   })
 }
 

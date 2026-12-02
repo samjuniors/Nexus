@@ -3418,6 +3418,13 @@ export async function executeTool(
         // ---- Custom plugins, connected HTTP services & MCP tools ----
         const plugin = await db.plugin.findFirst({ where: { toolSlug: slug, installed: true } })
         if (plugin) {
+          if (!plugin.enabled) {
+            return {
+              ok: false,
+              summary: `${plugin.name} is paused`,
+              raw: `${plugin.name} is currently disabled. Enable it in Settings > Connect or Plugins.`,
+            }
+          }
           let cfg: {
             type?: string
             instructions?: string
@@ -3430,7 +3437,7 @@ export async function executeTool(
           } catch { /* ignore */ }
           const input = str(args.input ?? args.text ?? args.query ?? JSON.stringify(args))
           if (cfg.type === 'http' && cfg.endpoint) {
-            if (plugin.source === 'connect') {
+            if (plugin.source === 'connect' || Boolean(cfg.authHeaderValue)) {
               const svcBinding = { actionName: `connect.${plugin.slug}`, target: cfg.endpoint, payload: args }
               const perm = await requireCapabilityPermission({
                 capability: 'self_install',
@@ -3500,6 +3507,13 @@ export async function executeTool(
           const servers = await db.mcpServer.findMany()
           const server = servers.find((s) => s.slug === prefix)
           if (server) {
+            if (!server.enabled) {
+              return {
+                ok: false,
+                summary: `${server.name} is paused`,
+                raw: `${server.name} is currently disabled. Enable it in Settings > Connect or MCPs.`,
+              }
+            }
             let tools: { slug: string; name: string; description: string }[] = []
             try {
               tools = JSON.parse(server.toolsJson) as typeof tools
