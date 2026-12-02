@@ -289,8 +289,8 @@ export async function hasPendingPermissionForRun(runId: string): Promise<boolean
 export async function getRunPermissionOutcome(runId: string): Promise<'pending' | 'approved' | 'denied' | null> {
   if (await hasPendingPermissionForRun(runId)) return 'pending'
   const rows = await db.permissionRequest.findMany({ where: { runId } })
-  if (rows.some((r) => r.status === 'approved')) return 'approved'
   if (rows.some((r) => r.status === 'denied')) return 'denied'
+  if (rows.some((r) => r.status === 'approved')) return 'approved'
   return null
 }
 
