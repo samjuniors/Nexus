@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "tsx server.ts",
     "build": "next build",
-    "start": "NODE_ENV=production tsx server.ts",
+    "start": "node --import tsx -e \"process.env.NODE_ENV='production'; await import('./server.ts')\"",
     "desktop": "node scripts/start-desktop.mjs",
     "desktop:prod": "node scripts/start-desktop.mjs --prod",
     "setup:standalone": "node scripts/setup-standalone.mjs",

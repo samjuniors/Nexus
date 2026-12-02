@@ -91,20 +91,15 @@ async function main() {
     console.log(`[Nexus] Backend server is already running on port ${PORT}.`)
   } else {
     console.log(`[Nexus] Starting ${isProd ? 'production' : 'development'} backend server on http://127.0.0.1:${PORT}...`)
-    const npmCmd = process.platform === 'win32' ? 'npm.cmd' : 'npm'
-    const serverArgs = ['run', isProd ? 'start' : 'dev']
-    serverProcess =
-      process.platform === 'win32'
-        ? spawn(process.env.ComSpec || 'cmd.exe', ['/d', '/c', npmCmd, ...serverArgs], {
-            cwd: rootDir,
-            stdio: 'inherit',
-            env: { ...process.env, PORT: String(PORT) },
-          })
-        : spawn(npmCmd, serverArgs, {
-            cwd: rootDir,
-            stdio: 'inherit',
-            env: { ...process.env, PORT: String(PORT) },
-          })
+    serverProcess = spawn(process.execPath, ['--import', 'tsx', 'server.ts'], {
+      cwd: rootDir,
+      stdio: 'inherit',
+      env: {
+        ...process.env,
+        PORT: String(PORT),
+        ...(isProd ? { NODE_ENV: 'production' } : {}),
+      },
+    })
 
     serverProcess.on('error', (err) => {
       console.error('[Nexus] Failed to spawn server:', err)
