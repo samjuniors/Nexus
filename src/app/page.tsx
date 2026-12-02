@@ -265,7 +265,7 @@ function ShellContent() {
             </Panel>
             <PanelResizeHandle
               aria-label="Resize split workspace"
-              className="w-1.5 cursor-col-resize bg-border/60 transition-colors hover:bg-sky-400/60 active:bg-sky-400"
+              className="w-1.5 cursor-col-resize bg-border/60 transition-colors hover:bg-nx-accent/60 active:bg-nx-accent"
             />
             <Panel
               defaultSize={splitExpanded ? 68 : 46}

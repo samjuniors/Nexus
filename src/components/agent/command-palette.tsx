@@ -453,7 +453,7 @@ export function CommandPalette({
                     )}
                   >
                     <span className="flex min-w-0 items-center gap-2.5">
-                      <Icon className="h-4 w-4 shrink-0 text-sky-500" />
+                      <Icon className="h-4 w-4 shrink-0 text-nx-accent" />
                       <span className="truncate text-xs font-medium text-foreground">{item.label}</span>
                     </span>
                     <span className="shrink-0 text-[10.5px] text-muted-foreground">{item.hint}</span>
@@ -465,10 +465,10 @@ export function CommandPalette({
                 <button
                   type="button"
                   onClick={sendDirectToEva}
-                  className="mt-1 flex w-full items-center justify-between gap-3 rounded-lg border border-sky-500/30 bg-sky-500/8 px-3 py-2 text-left text-xs text-foreground transition-colors hover:bg-sky-500/15"
+                  className="mt-1 flex w-full items-center justify-between gap-3 rounded-lg border border-nx-accent/30 bg-nx-accent/8 px-3 py-2 text-left text-xs text-foreground transition-colors hover:bg-nx-accent/15"
                 >
                   <span className="flex min-w-0 items-center gap-2">
-                    <Send className="h-3.5 w-3.5 shrink-0 text-sky-500" />
+                    <Send className="h-3.5 w-3.5 shrink-0 text-nx-accent" />
                     <span className="truncate">Ask Eva: &ldquo;{query.trim()}&rdquo;</span>
                   </span>
                   <span className="shrink-0 font-mono text-[10px] text-muted-foreground">Enter</span>

@@ -325,6 +325,8 @@ export function KnowledgeGraphSection() {
           className="h-7 gap-1 px-2 text-[11px]"
           onClick={() => void load()}
           disabled={loading}
+          aria-label="Refresh knowledge graph"
+          title="Refresh knowledge graph"
         >
           {loading ? <Loader2 className="h-3 w-3 animate-spin" /> : <RefreshCw className="h-3 w-3" />}
         </Button>
