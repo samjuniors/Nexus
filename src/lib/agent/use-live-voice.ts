@@ -5,14 +5,19 @@ import { useApp } from '@/lib/agent/store'
 import type { EventOutDTO, MessageDTO } from '@/lib/agent/client'
 
 import {
+  DEFAULT_LIVE_MODEL,
+  isValidLiveModel,
   type ActiveVoiceTool,
+  type LiveModelMode,
   type VoiceAgentState,
   type VoiceName,
   type VoiceStatus,
   deriveVoiceAgentState,
 } from '@/lib/agent/voice-state'
 
-export type { ActiveVoiceTool, VoiceAgentState, VoiceName, VoiceStatus }
+export type { ActiveVoiceTool, LiveModelMode, VoiceAgentState, VoiceName, VoiceStatus }
+
+const LIVE_MODEL_STORAGE_KEY = 'nexus-live-model'
 
 interface LiveServerEvent {
   type: string
@@ -139,7 +144,32 @@ export function useLiveVoice(options?: {
   const [status, setStatus] = useState<VoiceStatus>('idle')
   const [muted, setMuted] = useState(false)
   const [voiceName, setVoiceName] = useState<VoiceName>('Zephyr')
+  const [liveModel, setLiveModelState] = useState<LiveModelMode>(DEFAULT_LIVE_MODEL)
+  const [activeLiveModel, setActiveLiveModel] = useState<LiveModelMode>(DEFAULT_LIVE_MODEL)
+  const activeLiveModelRef = useRef<LiveModelMode>(DEFAULT_LIVE_MODEL)
+  activeLiveModelRef.current = activeLiveModel
   const [isSpeaking, setIsSpeaking] = useState(false)
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(LIVE_MODEL_STORAGE_KEY)
+      if (isValidLiveModel(saved)) {
+        setLiveModelState(saved)
+      }
+    } catch {
+      /* ignore storage access errors */
+    }
+  }, [])
+
+  const setLiveModel = useCallback((model: LiveModelMode) => {
+    const next = isValidLiveModel(model) ? model : DEFAULT_LIVE_MODEL
+    setLiveModelState(next)
+    try {
+      window.localStorage.setItem(LIVE_MODEL_STORAGE_KEY, next)
+    } catch {
+      /* ignore storage access errors */
+    }
+  }, [])
   const [isUserSpeaking, setIsUserSpeaking] = useState(false)
   const [isThinking, setIsThinking] = useState(false)
   const [micLevel, setMicLevel] = useState(0)
@@ -483,7 +513,7 @@ export function useLiveVoice(options?: {
     if (target === 'artifacts') void store.refreshArtifacts()
   }, [])
 
-  const startVoice = useCallback(async (overrideConvId?: string | null, overrideVoice?: VoiceName) => {
+  const startVoice = useCallback(async (overrideConvId?: string | null, overrideVoice?: VoiceName, overrideModel?: LiveModelMode) => {
     if (statusRef.current === 'connecting' || statusRef.current === 'connected') return
     statusRef.current = 'connecting'
     closingIntentRef.current = false
@@ -497,6 +527,9 @@ export function useLiveVoice(options?: {
 
     const activeConvId = overrideConvId !== undefined ? overrideConvId : useApp.getState().activeConvId
     const chosenVoice = overrideVoice ?? voiceName
+    const chosenModel = overrideModel && isValidLiveModel(overrideModel) ? overrideModel : liveModel
+    setActiveLiveModel(chosenModel)
+    activeLiveModelRef.current = chosenModel
 
     const tryResumeAudioCtx = async (ctx: AudioContext) => {
       if (ctx.state !== 'suspended') return
@@ -531,7 +564,7 @@ export function useLiveVoice(options?: {
       await tryResumeAudioCtx(outputCtx)
 
       const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
-      const wsUrl = `${proto}//${window.location.host}/api/live?conversationId=${encodeURIComponent(activeConvId ?? '')}&voice=${encodeURIComponent(chosenVoice)}`
+      const wsUrl = `${proto}//${window.location.host}/api/live?conversationId=${encodeURIComponent(activeConvId ?? '')}&voice=${encodeURIComponent(chosenVoice)}&model=${encodeURIComponent(chosenModel)}`
       const ws = new WebSocket(wsUrl)
       wsRef.current = ws
 
@@ -544,6 +577,10 @@ export function useLiveVoice(options?: {
         }
 
         if (msg.type === 'session_ready') {
+          if (isValidLiveModel(msg.model)) {
+            setActiveLiveModel(msg.model)
+            activeLiveModelRef.current = msg.model
+          }
           setStatus('connected')
           if (msg.conversationId) {
             void useApp.getState().ensureConversationForVoice(msg.conversationId)
@@ -797,7 +834,7 @@ export function useLiveVoice(options?: {
       onErrorRef.current?.(msg)
       teardown()
     }
-  }, [bumpUserSpeech, clearSpeechTimer, enqueueAudio, resetOutputTurnClock, stopOutputPlayback, syncCapabilities, teardown, voiceName])
+  }, [bumpUserSpeech, clearSpeechTimer, enqueueAudio, liveModel, resetOutputTurnClock, stopOutputPlayback, syncCapabilities, teardown, voiceName])
 
   const stopVoice = useCallback(() => {
     closingIntentRef.current = true
@@ -825,6 +862,8 @@ export function useLiveVoice(options?: {
       const trimmed = text.trim()
       const ws = wsRef.current
       if (!trimmed || !ws || ws.readyState !== WebSocket.OPEN) return false
+      // Duplex 1 rejects mid-session discrete text inputs; returning false lets callers route to standard chat.
+      if (activeLiveModelRef.current === 'gemini-live-duplex-1') return false
       clearSpeechTimer()
       setIsUserSpeaking(false)
       setIsThinking(true)
@@ -838,6 +877,7 @@ export function useLiveVoice(options?: {
   const sendWakeAck = useCallback((): boolean => {
     const ws = wsRef.current
     if (!ws || ws.readyState !== WebSocket.OPEN) return false
+    if (activeLiveModelRef.current === 'gemini-live-duplex-1') return false
     clearSpeechTimer()
     setIsUserSpeaking(false)
     setIsThinking(true)
@@ -878,6 +918,9 @@ export function useLiveVoice(options?: {
     muted,
     voiceName,
     setVoiceName,
+    liveModel,
+    setLiveModel,
+    activeLiveModel,
     isSpeaking,
     isUserSpeaking,
     isThinking,

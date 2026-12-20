@@ -1,4 +1,4 @@
-import { GoogleGenAI, ThinkingLevel } from '@google/genai'
+import { GoogleGenAI } from '@google/genai'
 import ZAI from 'z-ai-web-dev-sdk'
 import type { ChatMessage } from 'z-ai-web-dev-sdk'
 
@@ -87,9 +87,10 @@ export interface LLMOptions {
 
 // ---------------------------------------------------------------- Gemini path (@google/genai)
 
-function createGeminiClient(apiKey: string): GoogleGenAI {
+function createGeminiClient(apiKey: string, apiVersion?: 'v1' | 'v1beta'): GoogleGenAI {
   return new GoogleGenAI({
     apiKey,
+    ...(apiVersion ? { apiVersion } : {}),
     httpOptions: {
       headers: {
         'User-Agent': 'aistudio-build',
@@ -98,22 +99,68 @@ function createGeminiClient(apiKey: string): GoogleGenAI {
   })
 }
 
-function toGeminiPayload(messages: ChatMessage[]) {
+export function createAudioGeminiClient(apiKey: string): GoogleGenAI {
+  return createGeminiClient(apiKey, 'v1beta')
+}
+
+type InteractionTextBlock = { type: 'text'; text: string }
+type InteractionStep =
+  | { type: 'user_input'; content: InteractionTextBlock[] }
+  | { type: 'model_output'; content: InteractionTextBlock[] }
+
+function toInteractionPayload(messages: ChatMessage[]): {
+  systemInstruction: string | undefined
+  input: string | InteractionStep[]
+} {
   const systemParts = messages
     .filter((m) => m.role === 'system')
     .map((m) => m.content)
     .filter(Boolean)
   const systemInstruction = systemParts.length > 0 ? systemParts.join('\n\n') : undefined
 
-  const turns = messages
-    .filter((m) => m.role !== 'system')
-    .map((m) => ({
-      role: m.role === 'assistant' ? ('model' as const) : ('user' as const),
-      parts: [{ text: m.content }],
-    }))
+  const nonSystem = messages.filter((m) => m.role !== 'system' && m.content.trim().length > 0)
+  if (nonSystem.length === 0) {
+    return { systemInstruction, input: 'Hello' }
+  }
+  if (nonSystem.length === 1 && nonSystem[0].role !== 'assistant') {
+    return { systemInstruction, input: nonSystem[0].content }
+  }
 
-  const contents = turns.length > 0 ? turns : [{ role: 'user' as const, parts: [{ text: 'Hello' }] }]
-  return { systemInstruction, contents }
+  const steps: InteractionStep[] = []
+  for (const m of nonSystem) {
+    const stepType = m.role === 'assistant' ? 'model_output' : 'user_input'
+    const last = steps[steps.length - 1]
+    if (last && last.type === stepType) {
+      last.content.push({ type: 'text', text: m.content })
+    } else {
+      const content: InteractionTextBlock[] = [{ type: 'text', text: m.content }]
+      steps.push(stepType === 'model_output' ? { type: 'model_output', content } : { type: 'user_input', content })
+    }
+  }
+  if (steps[0]?.type !== 'user_input') {
+    steps.unshift({ type: 'user_input', content: [{ type: 'text', text: 'Continue.' }] })
+  }
+  return { systemInstruction, input: steps }
+}
+
+function extractInteractionText(interaction: {
+  output_text?: string
+  steps?: Array<{ type?: string; content?: Array<{ type?: string; text?: string }> }>
+}): string {
+  if (typeof interaction.output_text === 'string' && interaction.output_text.trim().length > 0) {
+    return interaction.output_text
+  }
+  const chunks: string[] = []
+  for (const step of interaction.steps ?? []) {
+    if (step?.type === 'model_output' && Array.isArray(step.content)) {
+      for (const block of step.content) {
+        if (block?.type === 'text' && typeof block.text === 'string' && block.text.length > 0) {
+          chunks.push(block.text)
+        }
+      }
+    }
+  }
+  return chunks.join('')
 }
 
 function formatGeminiError(err: unknown): Error {
@@ -134,7 +181,7 @@ function formatGeminiError(err: unknown): Error {
 }
 
 function isTransientGeminiError(msg: string): boolean {
-  return /503|timed out|busy|unavailable|overloaded|high demand|429|quota|rate limit|ECONNRESET|ETIMEDOUT|fetch failed/i.test(
+  return /503|timed out|busy|unavailable|overloaded|high demand|429|quota|rate limit|empty completion|empty stream|ECONNRESET|ETIMEDOUT|fetch failed/i.test(
     msg
   )
 }
@@ -163,19 +210,14 @@ function handleGeminiAttemptError(model: string, configuredModel: string, msg: s
   return { stop: false, transient }
 }
 
-function geminiThinkingConfig(model: string, level: ThinkingLevel) {
-  if (/^gemini-[34]/i.test(model) && !/image|tts|live|transcribe|embedding|omni/i.test(model)) {
-    return { thinkingConfig: { thinkingLevel: level } }
+function interactionGenerationConfig(
+  model: string,
+  level: 'low' | 'medium' | 'high'
+): { thinking_level: 'low' | 'medium' | 'high' } | undefined {
+  if (/^gemini-4-/i.test(model) && !/image|tts|live|transcribe|embedding|omni/i.test(model)) {
+    return { thinking_level: level }
   }
-  return {}
-}
-
-function geminiTemperatureConfig(model: string, temperature?: number) {
-  // Gemini 4 models prohibit deprecated sampling parameters (temperature, topP, topK)
-  if (/^gemini-4-/i.test(model) || typeof temperature !== 'number') {
-    return {}
-  }
-  return { temperature }
+  return undefined
 }
 
 function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
@@ -186,7 +228,7 @@ function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise
 }
 
 let geminiPrimaryCooldownUntil = 0
-const GEMINI_FALLBACK_MODEL = 'gemini-3.1-flash-lite'
+const GEMINI_FALLBACK_MODEL = 'gemini-3.5-flash-lite'
 const GEMINI_COOLDOWN_MS = 90_000
 
 function activeGeminiModel(configuredModel: string, forceFallback = false): string {
@@ -198,8 +240,8 @@ function activeGeminiModel(configuredModel: string, forceFallback = false): stri
 }
 
 /**
- * Shared server-side Gemini generateContent wrapper with automatic 503/busy/timeout
- * failover from `gemini-4-hydrogen` to `gemini-3.1-flash-lite` plus exponential backoff.
+ * Shared server-side Gemini generateContent wrapper with automatic 503/empty/timeout
+ * failover from `gemini-4-hydrogen` to `gemini-3.5-flash-lite` plus exponential backoff.
  */
 export async function generateGeminiWithFallback(
   params: {
@@ -208,9 +250,10 @@ export async function generateGeminiWithFallback(
     contents: Parameters<GoogleGenAI['models']['generateContent']>[0]['contents']
     config?: Parameters<GoogleGenAI['models']['generateContent']>[0]['config']
     timeoutMs?: number
+    apiVersion?: 'v1' | 'v1beta'
   }
 ) {
-  const ai = createGeminiClient(params.apiKey)
+  const ai = createGeminiClient(params.apiKey, params.apiVersion)
   const configured = params.model || process.env.GEMINI_MODEL?.trim() || 'gemini-4-hydrogen'
   const timeoutMs = params.timeoutMs ?? 32_000
   const candidates =
@@ -234,7 +277,10 @@ export async function generateGeminiWithFallback(
         delete sanitizedConfig.topP
         delete sanitizedConfig.topK
       }
-      return await withTimeout(
+      if (sanitizedConfig && model === GEMINI_FALLBACK_MODEL) {
+        delete sanitizedConfig.thinkingConfig
+      }
+      const res = await withTimeout(
         ai.models.generateContent({
           model,
           contents: params.contents,
@@ -243,6 +289,16 @@ export async function generateGeminiWithFallback(
         timeoutMs,
         `Gemini (${model})`
       )
+      const expectsAudio = Boolean(
+        sanitizedConfig?.responseModalities?.some((m) => String(m).toUpperCase() === 'AUDIO')
+      )
+      const hasInlineAudio = Boolean(
+        res.candidates?.[0]?.content?.parts?.some((pt) => pt.inlineData?.data)
+      )
+      if (!expectsAudio && (!res.text || res.text.trim().length === 0) && !hasInlineAudio) {
+        throw new Error('Empty completion content from Gemini')
+      }
+      return res
     } catch (rawErr) {
       const formatted = formatGeminiError(rawErr)
       lastErr = formatted
@@ -263,32 +319,35 @@ async function geminiComplete(
 ): Promise<string> {
   const ai = createGeminiClient(p.key)
   const model = overrideModel ?? p.model
-  const { systemInstruction, contents } = toGeminiPayload(messages)
-  const level =
+  const { systemInstruction, input } = toInteractionPayload(messages)
+  const level: 'low' | 'medium' | 'high' =
     opts.thinkingLevel === 'low'
-      ? ThinkingLevel.LOW
+      ? 'low'
       : opts.thinkingLevel === 'high'
-        ? ThinkingLevel.HIGH
+        ? 'high'
         : opts.maxTokens && opts.maxTokens <= 300
-          ? ThinkingLevel.LOW
-          : ThinkingLevel.MEDIUM
-  const timeoutMs = opts.timeoutMs ?? (level === ThinkingLevel.LOW ? 30_000 : 42_000)
+          ? 'low'
+          : 'medium'
+  const timeoutMs = opts.timeoutMs ?? (level === 'low' ? 30_000 : 42_000)
+  const genConfig = interactionGenerationConfig(model, level)
+
   try {
-    const response = await withTimeout(
-      ai.models.generateContent({
+    const interaction = await withTimeout(
+      ai.interactions.create({
         model,
-        contents,
-        config: {
-          ...(systemInstruction ? { systemInstruction } : {}),
-          ...geminiTemperatureConfig(model, opts.temperature),
-          ...geminiThinkingConfig(model, level),
-        },
+        input,
+        store: false,
+        ...(systemInstruction ? { system_instruction: systemInstruction } : {}),
+        ...(genConfig ? { generation_config: genConfig } : {}),
       }),
       timeoutMs,
       `Gemini (${model})`
     )
-    const text = response.text
-    if (typeof text === 'string' && text.trim().length > 0) return text
+    const text = extractInteractionText(interaction)
+    if (text.trim().length > 0) return text
+    if (interaction.status === 'failed') {
+      throw new Error('Gemini interaction returned failed status without output')
+    }
     throw new Error('Empty completion content from Gemini')
   } catch (err) {
     throw formatGeminiError(err)
@@ -305,7 +364,7 @@ async function geminiStream(
   const primary = activeGeminiModel(p.model)
   const modelsToTry =
     primary === GEMINI_FALLBACK_MODEL ? [GEMINI_FALLBACK_MODEL] : [primary, GEMINI_FALLBACK_MODEL]
-  const { systemInstruction, contents } = toGeminiPayload(messages)
+  const { systemInstruction, input } = toInteractionPayload(messages)
 
   let lastErr: Error | null = null
   for (let i = 0; i < modelsToTry.length; i++) {
@@ -315,23 +374,29 @@ async function geminiStream(
       await new Promise((r) => setTimeout(r, 300 + Math.floor(Math.random() * 200)))
     }
     try {
+      const genConfig = interactionGenerationConfig(model, opts.thinkingLevel ?? 'low')
       const stream = await withTimeout(
-        ai.models.generateContentStream({
+        ai.interactions.create({
           model,
-          contents,
-          config: {
-            ...(systemInstruction ? { systemInstruction } : {}),
-            ...geminiThinkingConfig(model, ThinkingLevel.LOW),
-          },
+          input,
+          store: false,
+          stream: true,
+          ...(systemInstruction ? { system_instruction: systemInstruction } : {}),
+          ...(genConfig ? { generation_config: genConfig } : {}),
         }),
         35_000,
         `Gemini stream (${model})`
       )
-      for await (const chunk of stream) {
-        const piece = chunk.text
-        if (typeof piece === 'string' && piece.length > 0) {
-          full += piece
-          onToken(piece)
+      for await (const event of stream) {
+        if (event.event_type === 'step.delta' && event.delta?.type === 'text') {
+          const piece = event.delta.text
+          if (typeof piece === 'string' && piece.length > 0) {
+            full += piece
+            onToken(piece)
+          }
+        } else if (event.event_type === 'error' && !full.trim()) {
+          const errMsg = event.error?.message || 'Gemini interaction stream error'
+          throw new Error(errMsg)
         }
       }
       if (full.trim().length > 0) return full

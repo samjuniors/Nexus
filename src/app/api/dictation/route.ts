@@ -1,20 +1,11 @@
 import { NextResponse } from 'next/server'
-import { GoogleGenAI, ThinkingLevel } from '@google/genai'
-import { generateGeminiWithFallback } from '@/lib/agent/zai'
+import { ThinkingLevel } from '@google/genai'
+import { createAudioGeminiClient, generateGeminiWithFallback } from '@/lib/agent/zai'
 
 export const dynamic = 'force-dynamic'
 
 function getGeminiKey(): string | null {
   return process.env.GEMINI_API_KEY?.trim() || null
-}
-
-function getGemini(apiKey: string) {
-  return new GoogleGenAI({
-    apiKey,
-    httpOptions: {
-      headers: { 'User-Agent': 'aistudio-build' },
-    },
-  })
 }
 
 /**
@@ -43,7 +34,7 @@ export async function POST(req: Request) {
     let transcript = (body.rawText ?? '').trim()
 
     if (!transcript && body.audioBase64) {
-      const ai = getGemini(apiKey)
+      const ai = createAudioGeminiClient(apiKey)
       const cleanBase64 = body.audioBase64.replace(/^data:[^;]+;base64,/, '')
       const mimeType = body.mimeType || 'audio/webm'
       const asrRes = await ai.models.generateContent({

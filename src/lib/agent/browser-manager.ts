@@ -1,28 +1,21 @@
 import { computeActionHash } from '@/lib/agent/action-binding'
 import fs from 'fs'
 import path from 'path'
-import { GoogleGenAI } from '@google/genai'
 import type { Browser, BrowserContext, Page } from 'playwright-core'
 import { controlBus, type BrowserElementHint, type BrowserFramePayload } from '@/lib/agent/control-bus'
 import { provisionAgentEmail, waitForVerificationCode } from '@/lib/agent/agent-identity'
 import { reasoningChain } from '@/lib/agent/reasoning-chain'
 import { automationSession } from '@/lib/agent/computer-control'
 import { resolvePublicExternalUrl } from '@/lib/agent/product-source-ingest'
+import { generateGeminiWithFallback } from '@/lib/agent/zai'
 
 const VIEWPORT_W = 1280
 const VIEWPORT_H = 800
 const DESKTOP_CHROME_UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
 
-function createAutopilotGemini(): GoogleGenAI | null {
-  const apiKey = process.env.GEMINI_API_KEY?.trim()
-  if (!apiKey) return null
-  return new GoogleGenAI({
-    apiKey,
-    httpOptions: {
-      headers: { 'User-Agent': 'aistudio-build' },
-    },
-  })
+function getAutopilotGeminiKey(): string | null {
+  return process.env.GEMINI_API_KEY?.trim() || null
 }
 
 /**
@@ -478,10 +471,11 @@ class LiveBrowserManager {
           pivotStrategy: 'Query Gemini Google Search Grounding for the canonical youtube.com/watch URL.',
         },
       })
-      const gemini = createAutopilotGemini()
-      if (gemini) {
+      const geminiKey = getAutopilotGeminiKey()
+      if (geminiKey) {
         try {
-          const resp = await gemini.models.generateContent({
+          const resp = await generateGeminiWithFallback({
+            apiKey: geminiKey,
             model: 'gemini-4-hydrogen',
             contents: `Find the official YouTube video URL (youtube.com/watch?v=...) for: ${cleaned}. Reply with the exact YouTube URL and title.`,
             config: {
@@ -868,8 +862,8 @@ class LiveBrowserManager {
       })
     }
 
-    const gemini = createAutopilotGemini()
-    if (!gemini) {
+    const geminiKey = getAutopilotGeminiKey()
+    if (!geminiKey) {
       reasoningChain.completeChain(chain.id, {
         ok: current.ok,
         verificationDetail: 'Autopilot LLM unavailable; opened target page directly.',
@@ -955,7 +949,8 @@ Rules:
 
       let decision: AutopilotDecision | null = null
       try {
-        const resp = await gemini.models.generateContent({
+        const resp = await generateGeminiWithFallback({
+          apiKey: geminiKey,
           model: 'gemini-4-hydrogen',
           contents: prompt,
         })

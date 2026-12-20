@@ -1,12 +1,12 @@
 import { NextResponse } from 'next/server'
-import { GoogleGenAI } from '@google/genai'
+import { createAudioGeminiClient, generateGeminiWithFallback } from '@/lib/agent/zai'
 import { DEFAULT_WAKE_PHRASE, matchSleepCommand, matchWakeWord } from '@/lib/agent/wake-word'
 
 export const runtime = 'nodejs'
 
 const MAX_AUDIO_BASE64_LEN = 1_400_000 // ~1MB audio clip max (~30s at 16kHz mono PCM16)
 // Dedicated Gemini audio transcription model first, with flash-lite fallback
-const WAKE_MODELS = ['gemini-3.5-transcribe', 'gemini-3.1-flash-lite'] as const
+const WAKE_MODELS = ['gemini-3.5-transcribe', 'gemini-3.5-flash-lite'] as const
 
 const MIN_WAV_RMS_THRESHOLD = 0.003
 
@@ -88,32 +88,28 @@ export async function POST(request: Request) {
       })
     }
 
-    const ai = new GoogleGenAI({
-      apiKey,
-      httpOptions: {
-        headers: { 'User-Agent': 'aistudio-build' },
-      },
-    })
+    const audioAi = createAudioGeminiClient(apiKey)
 
     let transcript = ''
     for (const model of WAKE_MODELS) {
       try {
-        const resp = await ai.models.generateContent({
-          model,
-          contents: {
-            parts: [
-              {
-                inlineData: {
-                  mimeType,
-                  data: audioBase64,
-                },
+        const contents = {
+          parts: [
+            {
+              inlineData: {
+                mimeType,
+                data: audioBase64,
               },
-              {
-                text: 'Transcribe ONLY clear human speech in this audio clip verbatim as plain text. Do not guess words from tones, music, clicks, or room noise. If there is no clear human speech, output exactly: NONE',
-              },
-            ],
-          },
-        })
+            },
+            {
+              text: 'Transcribe ONLY clear human speech in this audio clip verbatim as plain text. Do not guess words from tones, music, clicks, or room noise. If there is no clear human speech, output exactly: NONE',
+            },
+          ],
+        }
+        const resp =
+          model === 'gemini-3.5-transcribe'
+            ? await audioAi.models.generateContent({ model, contents })
+            : await generateGeminiWithFallback({ apiKey, model, contents })
         const raw = (resp.text ?? '').replace(/^["'\s]+|["'\s]+$/g, '').trim()
         const cleaned = /^(\[?(none|silence|no speech|inaudible|background noise|music|tone|beep)\]?|\(?silence\)?)$/i.test(raw)
           ? ''

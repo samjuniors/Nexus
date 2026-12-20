@@ -18,8 +18,55 @@ import {
 import { getActiveCompanyPromptContext } from '@/lib/agent/paperclip-company'
 import type { EventOut, RunEventData, ToolResultDisplay } from '@/lib/agent/types'
 
-const LIVE_MODEL = 'gemini-3.8-live'
+export const LIVE_MODEL = 'gemini-4-live'
+export const DUPLEX_LIVE_MODEL = 'gemini-live-duplex-1'
 const VALID_VOICES = new Set(['Zephyr', 'Puck', 'Charon', 'Kore', 'Fenrir'])
+const VALID_LIVE_MODELS = new Set([LIVE_MODEL, DUPLEX_LIVE_MODEL])
+
+function normalizeJsonSchemaForInteractions(node: unknown): unknown {
+  if (Array.isArray(node)) return node.map(normalizeJsonSchemaForInteractions)
+  if (!node || typeof node !== 'object') return node
+  const out: Record<string, unknown> = {}
+  for (const [k, v] of Object.entries(node as Record<string, unknown>)) {
+    if (k === 'type' && typeof v === 'string') {
+      out[k] = v.toLowerCase()
+    } else {
+      out[k] = normalizeJsonSchemaForInteractions(v)
+    }
+  }
+  return out
+}
+
+function toInteractionsTools(declarations: FunctionDeclaration[]) {
+  return declarations.map((decl) => ({
+    type: 'function' as const,
+    name: decl.name ?? 'execute_tool',
+    ...(decl.description ? { description: decl.description } : {}),
+    ...(decl.parameters
+      ? { parameters: normalizeJsonSchemaForInteractions(decl.parameters) as Record<string, unknown> }
+      : {}),
+  }))
+}
+
+// Live API (BidiGenerateContent) requires v1beta (SDK 3.0+ defaults to v1).
+let cachedLiveAi: { apiKey: string; client: GoogleGenAI } | null = null
+
+function getLiveAi(apiKey: string): GoogleGenAI {
+  if (cachedLiveAi && cachedLiveAi.apiKey === apiKey) {
+    return cachedLiveAi.client
+  }
+  const client = new GoogleGenAI({
+    apiKey,
+    apiVersion: 'v1beta',
+    httpOptions: {
+      headers: {
+        'User-Agent': 'aistudio-build',
+      },
+    },
+  })
+  cachedLiveAi = { apiKey, client }
+  return client
+}
 
 const LIVE_FUNCTION_DECLARATIONS: FunctionDeclaration[] = [
   {
@@ -1185,6 +1232,8 @@ export async function handleLiveSocket(ws: WebSocket, req: IncomingMessage): Pro
     const requestedConvId = url.searchParams.get('conversationId')?.trim() || null
     const requestedVoice = url.searchParams.get('voice')?.trim() || 'Zephyr'
     const voiceName = VALID_VOICES.has(requestedVoice) ? requestedVoice : 'Zephyr'
+    const requestedModel = url.searchParams.get('model')?.trim() || LIVE_MODEL
+    const selectedModel = VALID_LIVE_MODELS.has(requestedModel) ? requestedModel : LIVE_MODEL
 
     let conv = requestedConvId ? await db.conversation.findUnique({ where: { id: requestedConvId } }) : null
     if (!conv) {
@@ -1194,15 +1243,7 @@ export async function handleLiveSocket(ws: WebSocket, req: IncomingMessage): Pro
 
     const { instruction, brainConnected } = await buildLiveSystemInstruction(conversationId)
 
-    const ai = new GoogleGenAI({
-      apiKey,
-      apiVersion: 'v1alpha',
-      httpOptions: {
-        headers: {
-          'User-Agent': 'aistudio-build',
-        },
-      },
-    })
+    const liveAi = getLiveAi(apiKey)
 
     let userTranscriptBuf = ''
     let liveAssistantTranscriptBuf = ''
@@ -1324,7 +1365,280 @@ export async function handleLiveSocket(ws: WebSocket, req: IncomingMessage): Pro
       handleClientMessage(str)
     })
 
-    session = await ai.live.connect({
+    if (selectedModel === DUPLEX_LIVE_MODEL) {
+      let duplexConn: Awaited<ReturnType<GoogleGenAI['interactions']['connect']>> | null = null
+      let duplexReady = false
+      const transcriptSources = new Map<string, string>()
+
+      const closeDuplex = () => {
+        if (!duplexConn) return
+        const ref = duplexConn
+        duplexConn = null
+        void ref.complete().catch(() => {
+          try {
+            ref.detach()
+          } catch {
+            /* ignore */
+          }
+        })
+      }
+
+      ws.removeAllListeners('close')
+      ws.on('close', () => {
+        closed = true
+        clearInterval(pingTimer)
+        void flushTurn()
+        closeDuplex()
+      })
+
+      const handleDuplexClientMessage = (rawStr: string) => {
+        if (closed || !duplexConn) return
+        try {
+          const msg = JSON.parse(rawStr) as {
+            type?: string
+            audio?: string
+            image?: string
+            mimeType?: string
+          }
+          if (msg.type === 'audio' && typeof msg.audio === 'string' && msg.audio.length > 0) {
+            void duplexConn.send({ event_type: 'input.audio.append', data: msg.audio }).catch(() => {})
+          } else if (msg.type === 'video' && typeof msg.image === 'string' && msg.image.length > 0) {
+            void duplexConn
+              .send({
+                event_type: 'input.video.append',
+                data: msg.image,
+                mime_type: msg.mimeType || 'image/jpeg',
+              })
+              .catch(() => {})
+          } else if (msg.type === 'stop') {
+            closed = true
+            void flushTurn()
+            closeDuplex()
+            ws.close()
+          }
+          // Note: gemini-live-duplex-1 rejects mid-session discrete text inputs;
+          // the client routes typed messages through standard chat when Duplex is active.
+        } catch {
+          /* ignore malformed ws frame */
+        }
+      }
+
+      ws.removeAllListeners('message')
+      ws.on('message', (raw) => {
+        const str = raw.toString()
+        if (!duplexReady) {
+          pendingClientMessages.push(str)
+          return
+        }
+        handleDuplexClientMessage(str)
+      })
+
+      try {
+        const created = await liveAi.interactions.create({
+          model: DUPLEX_LIVE_MODEL,
+          store: false,
+          system_instruction: instruction,
+          generation_config: {
+            speech_config: [{ voice: voiceName }],
+          },
+          tools: toInteractionsTools(LIVE_FUNCTION_DECLARATIONS),
+        })
+
+        if (closed) return
+
+        duplexConn = await liveAi.interactions.connect(created.id, { transport: 'websocket' })
+
+        if (closed) {
+          closeDuplex()
+          return
+        }
+
+        const markDuplexReady = () => {
+          if (duplexReady || closed) return
+          duplexReady = true
+          safeSend(ws, {
+            type: 'session_ready',
+            conversationId,
+            voiceName,
+            model: DUPLEX_LIVE_MODEL,
+            brainConnected,
+          })
+          for (const queued of pendingClientMessages.splice(0)) {
+            handleDuplexClientMessage(queued)
+          }
+        }
+
+        void (async () => {
+          let flushOnAudioStop = false
+          try {
+            const activeConn = duplexConn
+            if (!activeConn) return
+            for await (const ev of activeConn.receive()) {
+              if (closed) break
+              const eventType = (ev as { event_type?: string }).event_type
+
+              if (eventType === 'interaction.connected') {
+                markDuplexReady()
+                continue
+              }
+
+              if (eventType === 'output.audio.append') {
+                markDuplexReady()
+                const data = (ev as { data?: string }).data
+                if (data) {
+                  safeSend(ws, { type: 'audio', audio: data })
+                }
+                continue
+              }
+
+              if (eventType === 'output.audio.stop') {
+                safeSend(ws, { type: 'output_generation_complete' })
+                if (flushOnAudioStop || savedAssistantTranscriptBuf.trim() || userTranscriptBuf.trim()) {
+                  flushOnAudioStop = false
+                  void flushTurn()
+                }
+                continue
+              }
+
+              if (eventType === 'output.transcript.start') {
+                const tEv = ev as { transcript_id?: string; source?: string }
+                if (tEv.transcript_id && tEv.source) {
+                  transcriptSources.set(tEv.transcript_id, tEv.source)
+                }
+                continue
+              }
+
+              if (eventType === 'output.transcript.delta') {
+                const tEv = ev as { transcript_id?: string; text?: string }
+                const piece = typeof tEv.text === 'string' ? tEv.text : ''
+                if (!piece) continue
+                const source = tEv.transcript_id ? transcriptSources.get(tEv.transcript_id) : 'model'
+                if (source === 'user') {
+                  userTranscriptBuf += piece
+                  safeSend(ws, { type: 'input_transcript', text: userTranscriptBuf, delta: piece })
+                } else {
+                  liveAssistantTranscriptBuf += piece
+                  savedAssistantTranscriptBuf += piece
+                  safeSend(ws, { type: 'output_transcript', text: liveAssistantTranscriptBuf, delta: piece })
+                }
+                continue
+              }
+
+              if (eventType === 'output.transcript.stop') {
+                const tEv = ev as { transcript_id?: string }
+                const source = tEv.transcript_id ? transcriptSources.get(tEv.transcript_id) : undefined
+                if (tEv.transcript_id) transcriptSources.delete(tEv.transcript_id)
+                if (source === 'model') {
+                  flushOnAudioStop = true
+                  safeSend(ws, { type: 'output_generation_complete' })
+                  void flushTurn()
+                }
+                continue
+              }
+
+              if (eventType === 'output.interrupted') {
+                liveAssistantTranscriptBuf = ''
+                safeSend(ws, { type: 'interrupted' })
+                continue
+              }
+
+              if (eventType === 'function_call') {
+                const fEv = ev as {
+                  call_id?: string
+                  name?: string
+                  arguments?: Record<string, unknown>
+                }
+                const callName = fEv.name ?? 'execute_tool'
+                const callArgs = fEv.arguments && typeof fEv.arguments === 'object' ? fEv.arguments : {}
+                const callId = fEv.call_id
+                if (liveAssistantTranscriptBuf.trim()) {
+                  liveAssistantTranscriptBuf = ''
+                  if (savedAssistantTranscriptBuf && !/\s$/.test(savedAssistantTranscriptBuf)) {
+                    savedAssistantTranscriptBuf += ' '
+                  }
+                }
+                void (async () => {
+                  safeSend(ws, { type: 'tool_status', active: true, tool: callName, args: callArgs })
+                  let result: Record<string, unknown>
+                  let isError = false
+                  try {
+                    result = await runLiveToolCall(ws, conversationId, callName, callArgs)
+                  } catch (err) {
+                    isError = true
+                    result = { ok: false, error: err instanceof Error ? err.message : String(err) }
+                  }
+                  safeSend(ws, { type: 'tool_status', active: false, tool: callName })
+                  if (!closed && duplexConn) {
+                    safeSend(ws, { type: 'output_segment_reset' })
+                    await duplexConn
+                      .send({
+                        event_type: 'function_result',
+                        ...(callId ? { call_id: callId } : {}),
+                        name: callName,
+                        is_error: isError,
+                        result,
+                      })
+                      .catch(() => {})
+                  }
+                })()
+                continue
+              }
+
+              if (eventType === 'interaction.requires_reconnection') {
+                if (!closed) {
+                  void flushTurn()
+                  safeSend(ws, {
+                    type: 'session_closed',
+                    code: 1000,
+                    reason: 'Duplex session requires reconnection',
+                  })
+                  ws.close()
+                }
+                break
+              }
+
+              if (eventType === 'error') {
+                const errObj = (ev as { error?: { message?: string } }).error
+                const errMsg = errObj?.message || 'Gemini Live Duplex error'
+                safeSend(ws, { type: 'error', error: errMsg })
+                continue
+              }
+
+              if (eventType === 'interaction.completed' || eventType === 'interaction.cancelled') {
+                if (!closed) {
+                  void flushTurn()
+                  safeSend(ws, { type: 'session_closed', code: 1000, reason: eventType })
+                }
+                break
+              }
+            }
+          } catch (err) {
+            if (!closed) {
+              const msg = err instanceof Error ? err.message : String(err)
+              safeSend(ws, { type: 'error', error: `Gemini Live Duplex error: ${msg}` })
+            }
+          } finally {
+            closeDuplex()
+            if (!closed) {
+              void flushTurn()
+              safeSend(ws, { type: 'session_closed', code: 1000, reason: 'duplex_stream_ended' })
+            }
+          }
+        })()
+
+        setTimeout(() => {
+          if (!closed && !duplexReady && duplexConn) {
+            markDuplexReady()
+          }
+        }, 600)
+        return
+      } catch (err) {
+        closeDuplex()
+        throw err
+      }
+    }
+
+    session = await liveAi.live.connect({
       model: LIVE_MODEL,
       config: {
         responseModalities: [Modality.AUDIO],

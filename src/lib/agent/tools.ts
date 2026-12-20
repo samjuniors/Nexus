@@ -2,9 +2,9 @@ import { promises as fs } from 'fs'
 import os from 'node:os'
 import vm from 'node:vm'
 import path from 'path'
-import { GoogleGenAI } from '@google/genai'
+import { ThinkingLevel } from '@google/genai'
 import { db } from '@/lib/db'
-import { chatText, getZAI } from '@/lib/agent/zai'
+import { chatText, createAudioGeminiClient, generateGeminiWithFallback, getZAI } from '@/lib/agent/zai'
 import { controlBus } from '@/lib/agent/control-bus'
 import { liveBrowser } from '@/lib/agent/browser-manager'
 import { getCapabilityPolicy, requireCapabilityPermission } from '@/lib/agent/permissions'
@@ -44,16 +44,6 @@ import {
 } from '@/lib/agent/product-source-ingest'
 import type { EffectiveTool, ToolExecResult } from '@/lib/agent/types'
 
-function createServerGemini(): GoogleGenAI | null {
-  const apiKey = process.env.GEMINI_API_KEY?.trim()
-  if (!apiKey) return null
-  return new GoogleGenAI({
-    apiKey,
-    httpOptions: {
-      headers: { 'User-Agent': 'aistudio-build' },
-    },
-  })
-}
 
 // Canonical prompt-facing specs for built-in tools
 const BUILTIN_TOOL_SPECS: Record<string, { name: string; description: string; argSpec: string }> =
@@ -616,10 +606,11 @@ export async function executeTool(
 
         // Primary zero-config live web search: Gemini Google Search Grounding
         if (items.length === 0) {
-          const gemini = createServerGemini()
-          if (gemini) {
+          const geminiKey = process.env.GEMINI_API_KEY?.trim()
+          if (geminiKey) {
             try {
-              const resp = await gemini.models.generateContent({
+              const resp = await generateGeminiWithFallback({
+                apiKey: geminiKey,
                 model: 'gemini-4-hydrogen',
                 contents: `Search the live web for: ${query}\nProvide a concise, factual summary of the top current findings.`,
                 config: {
@@ -1058,9 +1049,10 @@ export async function executeTool(
           : 'Zephyr'
 
         // 1) Primary zero-config TTS: Gemini 3.8 Flash Lite TTS (unary returns complete 24kHz WAV)
-        const gemini = createServerGemini()
-        if (gemini) {
+        const ttsApiKey = process.env.GEMINI_API_KEY?.trim()
+        if (ttsApiKey) {
           try {
+            const gemini = createAudioGeminiClient(ttsApiKey)
             const resp = await gemini.models.generateContent({
               model: 'gemini-3.8-flash-lite-tts',
               contents: [{ role: 'user', parts: [{ text: text.slice(0, 1500) }] }],
@@ -2850,12 +2842,6 @@ export async function executeTool(
             }
           }
 
-          const { GoogleGenAI, ThinkingLevel } = await import('@google/genai')
-          const ai = new GoogleGenAI({
-            apiKey,
-            httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
-          })
-
           const parts: Array<{ inlineData: { mimeType: string; data: string } } | { text: string }> = []
           const loadedNames: string[] = []
           for (const file of imageFiles) {
@@ -2892,7 +2878,8 @@ export async function executeTool(
           }
 
           parts.push({ text: analysisPrompt })
-          const visionRes = await ai.models.generateContent({
+          const visionRes = await generateGeminiWithFallback({
+            apiKey,
             model: 'gemini-4-hydrogen',
             contents: { parts },
             config: { thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } },

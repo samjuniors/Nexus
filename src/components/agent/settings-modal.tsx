@@ -34,7 +34,7 @@ import { useEvaControl } from '@/lib/agent/eva-control-store'
 import { useApp } from '@/lib/agent/store'
 import { CAPTION_ANIMATION_OPTIONS } from '@/lib/agent/caption-animation'
 import { VOICE_VISUALIZER_OPTIONS } from '@/lib/agent/voice-visualizer'
-import { VOICES, type VoiceName } from '@/lib/agent/voice-state'
+import { LIVE_MODEL_OPTIONS, VOICES, type LiveModelMode, type VoiceName } from '@/lib/agent/voice-state'
 import { WAKE_PHRASE_PRESETS } from '@/lib/agent/wake-word'
 import { OUTFIT_SELECTIONS, type OutfitSelection } from '@/lib/coucou/wardrobe'
 import {
@@ -531,6 +531,30 @@ export function SettingsModal() {
                     Eva Voice &amp; Always-On Ear
                   </h3>
                   <div className="mt-2.5 divide-y divide-border/70 rounded-xl border border-border/80 bg-background/60">
+                    <div className="flex items-center justify-between gap-4 px-3.5 py-3">
+                      <div className="min-w-0">
+                        <div className="text-ui font-medium text-foreground">Live Voice Model</div>
+                        <div className="text-micro text-muted-foreground">
+                          {LIVE_MODEL_OPTIONS.find((opt) => opt.id === voice.liveModel)?.description}
+                          {voice.isActive && voice.activeLiveModel !== voice.liveModel
+                            ? ' Applies on next voice session.'
+                            : ''}
+                        </div>
+                      </div>
+                      <select
+                        aria-label="Eva live voice model"
+                        value={voice.liveModel}
+                        onChange={(e) => voice.setLiveModel(e.target.value as LiveModelMode)}
+                        className="h-8 shrink-0 rounded-lg border border-border bg-background px-2.5 text-xs text-foreground outline-none focus:border-ring"
+                      >
+                        {LIVE_MODEL_OPTIONS.map((opt) => (
+                          <option key={opt.id} value={opt.id}>
+                            {opt.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
                     <div className="flex items-center justify-between gap-4 px-3.5 py-3">
                       <div>
                         <div className="text-ui font-medium text-foreground">Live Voice Timbre</div>

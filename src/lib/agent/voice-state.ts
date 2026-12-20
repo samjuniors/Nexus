@@ -1,4 +1,5 @@
 export type VoiceName = 'Zephyr' | 'Puck' | 'Charon' | 'Kore' | 'Fenrir'
+export type LiveModelMode = 'gemini-4-live' | 'gemini-live-duplex-1'
 export type VoiceStatus = 'idle' | 'connecting' | 'connected' | 'error'
 export type WakeWordStatus = 'armed' | 'awaiting-mic' | 'sleeping' | 'off' | 'unsupported' | 'error'
 export type VoiceAgentState =
@@ -15,6 +16,36 @@ export type VoiceAgentState =
   | 'error'
 
 export const VOICES: VoiceName[] = ['Zephyr', 'Puck', 'Charon', 'Kore', 'Fenrir']
+
+export const DEFAULT_LIVE_MODEL: LiveModelMode = 'gemini-4-live'
+
+export interface LiveModelOption {
+  id: LiveModelMode
+  label: string
+  description: string
+  recommended?: boolean
+  supportsMidSessionText: boolean
+}
+
+export const LIVE_MODEL_OPTIONS: LiveModelOption[] = [
+  {
+    id: 'gemini-4-live',
+    label: 'Gemini 4 Live (Recommended)',
+    description: 'Best overall — fast audio/video, reliable tool calling, and mixed typed + voice turns.',
+    recommended: true,
+    supportsMidSessionText: true,
+  },
+  {
+    id: 'gemini-live-duplex-1',
+    label: 'Gemini Live Duplex 1',
+    description: 'Experimental full-duplex model for overlapping speech, barge-ins, and active-listening cues. Voice/video only mid-session.',
+    supportsMidSessionText: false,
+  },
+]
+
+export function isValidLiveModel(value: unknown): value is LiveModelMode {
+  return value === 'gemini-4-live' || value === 'gemini-live-duplex-1'
+}
 
 export const VOICE_AGENT_STATES: VoiceAgentState[] = [
   'idle',
